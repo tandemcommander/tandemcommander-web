@@ -101,3 +101,23 @@ test("PAD size, date and change info must match the facts and the record", async
   assert.match(problems[1], /File_Size_Bytes is "8000000", expected "8013936"/);
   assert.match(problems[2], /Program_Change_Info differs from the record/);
 });
+
+test("from 0.4.0 on the home page must link the portable ZIP of the version", async () => {
+  const { verifySite } = await load();
+  const files = fixtureFiles();
+  const withZip = { ...site, portableSizeBytes: 10975933 };
+  const run = (f) => verifySite({ files: Object.keys(f), read: (rel) => f[rel], site: withZip, record, languages });
+  const problems = check(run(files), "home-shows-version").problems;
+  assert.ok(problems.includes("index.html does not link tandemcommander-0.1.9-x64-portable.zip"));
+  for (const rel of ["index.html", "cs/index.html"]) files[rel] += '<a href="tandemcommander-0.1.9-x64-portable.zip">zip</a>';
+  assert.equal(check(run(files), "home-shows-version").ok, true);
+});
+
+test("a link to another version's portable ZIP fails, naming the file", async () => {
+  const result = await verify((f) => {
+    f["index.html"] += '<a href="tandemcommander-0.1.8-x64-portable.zip">old</a>';
+    return f;
+  });
+  assert.deepEqual(check(result, "no-previous-installer").problems,
+    ["index.html links tandemcommander-0.1.8-x64-portable.zip"]);
+});

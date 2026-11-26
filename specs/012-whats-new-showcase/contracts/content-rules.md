@@ -13,7 +13,8 @@ identically. Every failure throws with the file / scene and the reason.
 |----|------|---------------------------|
 | S1 | The record `X.Y.0` of the site version `X.Y.Z` exists | `releases: no record for main release X.Y.0 (current version X.Y.Z) - create content/releases/X.Y.0.json` |
 | S3 | From 0.2.0 on, a patch (`Z > 0`) has kind `bugfix`, `maintenance` or `installer` | `releases: X.Y.Z.json: kind "<kind>" is not allowed for a patch release - new features belong to a main release X.Y.0` |
-| S4 | The showcase lists every main-release highlight exactly once (blocks + compact) | internal invariant, unit-tested |
+| S4 | The showcase lists every main-release highlight exactly once (lead + blocks + compact) | internal invariant, unit-tested |
+| S5 | The first highlight is never compact: without a published scene it is the `lead`, a text panel above the blocks with a link to the download (added for 0.4.0, the portable edition) | internal rule, unit-tested |
 
 ## Scene rules
 
@@ -30,6 +31,7 @@ Text output gains one line after `older`:
 
 ```text
   home page    0.2.0 - 2 panels (quick-search, tabs-configuration), 4 compact
+  home page    0.4.0 - lead portable-edition, 1 panel (panel-tabs), 2 compact
   home page    unchanged - 0.2.1 is a patch of 0.2.0
   home page    0.3.0 - no record yet
 ```

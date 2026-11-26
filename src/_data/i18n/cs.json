@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Tandem Commander - dvoupanelový správce souborů pro Windows",
-    "description": "Rychlý dvoupanelový správce souborů pro Windows 11, zrozený z kódu Open Salamanderu - záložky v panelech, plný Unicode a dlouhé cesty, SFTP, prohlížeč kódu a Markdownu, odznaky cloudové synchronizace, světlý i tmavý motiv. Zdarma pod licencí GPLv2.",
+    "description": "Rychlý dvoupanelový správce souborů pro Windows 11, instalovaný i portable, zrozený z kódu Open Salamanderu - záložky v panelech, plný Unicode a dlouhé cesty, SFTP, prohlížeč kódu a Markdownu, odznaky cloudové synchronizace, světlý i tmavý motiv. Zdarma pod licencí GPLv2.",
     "ogImageAlt": "Tandem Commander - dvoupanelový správce souborů pro Windows"
   },
   "metaReleases": {
@@ -24,10 +24,11 @@
   "hero": {
     "lockupAlt": "Tandem Commander - dvoupanelový správce souborů",
     "title": "Znovuzrození <br>dvoupanelové&nbsp;<span class=\"accent\">legendy</span>",
-    "lead": "Dva panely, funkční klávesové zkratky a pluginy - pracovní styl, na který jsou zvyklí tisíce uživatelů. Znovuzrozené z otevřeného kódu Open Salamander, dnes plně podporuje Unicode, zvládá dlouhé cesty, drží adresáře v záložkách panelů, připojí se přes SFTP, na F3 zobrazí zdrojový kód i Markdown, ukazuje stav cloudové synchronizace - a přináší i experimentální tmavý motiv. Projekt je živý a průběžně vylepšován.",
+    "lead": "Dva panely, funkční klávesové zkratky a pluginy - pracovní styl, na který jsou zvyklí tisíce uživatelů. Znovuzrozené z otevřeného kódu Open Salamander, dnes plně podporuje Unicode, zvládá dlouhé cesty, drží adresáře v záložkách panelů, připojí se přes SFTP, na F3 zobrazí zdrojový kód i Markdown, ukazuje stav cloudové synchronizace - a přináší i experimentální tmavý motiv. Nainstalujete ho, nebo ho jako portable verzi nosíte na USB disku. Projekt je živý a průběžně vylepšován.",
     "ctaDownload": "Stáhnout pro Windows",
     "ctaSource": "Prohlédnout zdrojový kód",
-    "note": "Instalátor pro Windows · Windows 11 · x64 · zdarma pod GPLv2"
+    "note": "Instalátor nebo portable ZIP · Windows 11 · x64 · zdarma pod GPLv2",
+    "portableNew": "Novinka: portable verze - bez instalace"
   },
   "gallery": {
     "kicker": "Podívejte se",
@@ -46,6 +47,7 @@
     "title": "Co je nového v Tandem Commanderu.",
     "lead": "Co přinesla aktuální verze - ukázané přímo v programu. Všechna dřívější vydání najdete v historii vydání.",
     "currentLine": "Verze {version} · {date}",
+    "leadCta": "Stáhněte si verzi {version}",
     "alsoIn": "Také ve verzi {version}",
     "seeIt": "Ukázka →",
     "allReleases": "Všechna vydání →"
@@ -94,6 +96,18 @@
     "installerDesc": "Verze {version} pro Windows 11, x64.",
     "installerReleased": "Vydáno {date}",
     "installerButton": "Stáhnout instalátor",
+    "installerText": "Klasická instalace do Windows.",
+    "installerPoint1": "Integrace s Průzkumníkem",
+    "installerPoint2": "Aktualizace se instalují jedním kliknutím",
+    "installerPoint3": "Instalace přes předchozí verzi zachová nastavení",
+    "portableTitle": "Portable verze",
+    "portableBadge": "Novinka",
+    "portableDesc": "Bez instalace: ZIP rozbalte kamkoli - na USB disk, do složky, na síťové sdílení - a spusťte `tandemcommander.exe`.",
+    "portablePoint1": "Nastavení, historie i uložená hesla zůstávají ve složce `settings`, nic v registru",
+    "portablePoint2": "Na novou verzi upozorní, sám ji nikdy neinstaluje",
+    "portablePoint3": "Běží vedle nainstalované verze",
+    "portableButton": "Stáhnout portable ZIP",
+    "sizeMB": "{size} MB",
     "meta": "Windows 11 · x64 · GPLv2 nebo novější",
     "metaAllReleases": "všechna vydání",
     "metaReportIssue": "nahlásit problém",

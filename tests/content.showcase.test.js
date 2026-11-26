@@ -46,21 +46,38 @@ test("a scene already shown by a block makes a later highlight compact", () => {
   assert.equal(s.compact[0].scene.id, "s1");
 });
 
-test("without captures every highlight is compact and none carries a scene", () => {
+test("without captures nothing carries a scene: the first highlight is the lead, the rest compact", () => {
   const s = content.buildShowcase(main([highlight("a", "s1"), highlight("b")]), gallery(["s1"], false));
   assert.deepEqual(s.blocks, []);
-  assert.deepEqual(ids(s.compact), ["a", "b"]);
+  assert.equal(s.lead.id, "a");
+  assert.equal(s.lead.scene, undefined);
+  assert.deepEqual(ids(s.compact), ["b"]);
   assert.ok(s.compact.every((c) => c.scene === undefined));
 });
 
 test("every highlight of the main release appears exactly once (S4)", () => {
   const hs = ["a", "b", "c", "d", "e", "f"].map((id, i) => highlight(id, i % 2 ? undefined : `s${i}`));
   const s = content.buildShowcase(main(hs), gallery(["s0", "s2", "s4"]));
-  assert.deepEqual([...ids(s.blocks), ...ids(s.compact)].sort(), ["a", "b", "c", "d", "e", "f"]);
+  assert.deepEqual([...(s.lead ? [s.lead.id] : []), ...ids(s.blocks), ...ids(s.compact)].sort(), ["a", "b", "c", "d", "e", "f"]);
 });
 
 test("a main release without highlights yields an empty showcase", () => {
   const s = content.buildShowcase(main([]), gallery(["s1"]));
+  assert.equal(s.lead, null);
   assert.deepEqual(s.blocks, []);
   assert.deepEqual(s.compact, []);
+});
+
+test("a first highlight without a picture is the lead, never compact (release 0.4.0)", () => {
+  const s = content.buildShowcase(
+    main([highlight("portable"), highlight("more"), highlight("tabs", "s1"), highlight("desktop")]), gallery(["s1"]));
+  assert.equal(s.lead.id, "portable");
+  assert.deepEqual(ids(s.blocks), ["tabs"]);
+  assert.deepEqual(ids(s.compact), ["more", "desktop"]);
+});
+
+test("a first highlight with a picture is a block and there is no lead", () => {
+  const s = content.buildShowcase(main([highlight("a", "s1"), highlight("b")]), gallery(["s1"]));
+  assert.equal(s.lead, null);
+  assert.deepEqual(ids(s.blocks), ["a"]);
 });

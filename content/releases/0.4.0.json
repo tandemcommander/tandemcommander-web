@@ -1,0 +1,57 @@
+{
+  "version": "0.4.0",
+  "date": "2026-11-26",
+  "build": 197,
+  "kind": "feature",
+  "summary": {
+    "en": "Tandem Commander now also comes as a portable edition: unpack the ZIP anywhere, even on a USB stick, and it keeps all its settings in its own folder. Panel tabs can be square or rounded, your choice.",
+    "cs": "Tandem Commander je nově i v portable verzi: ZIP rozbalíte kamkoli, třeba na USB disk, a všechna nastavení si drží ve vlastní složce. Záložky panelů mohou být hranaté, nebo oblé - podle vás."
+  },
+  "highlights": [
+    {
+      "id": "portable-edition",
+      "title": {
+        "en": "Portable edition",
+        "cs": "Portable verze"
+      },
+      "text": {
+        "en": "Unpack the portable ZIP anywhere you can write - a USB stick, a folder, a network share - and run it. Settings, histories and saved passwords stay in its `settings` folder, nothing goes to the registry.",
+        "cs": "Portable ZIP rozbalte kamkoli, kam lze zapisovat - na USB disk, do složky, na síťové sdílení - a spusťte. Nastavení, historie i uložená hesla zůstávají v jeho složce `settings`, nic nejde do registru."
+      }
+    },
+    {
+      "id": "portable-carry",
+      "title": {
+        "en": "Your setup travels with the folder",
+        "cs": "Nastavení cestuje se složkou"
+      },
+      "text": {
+        "en": "Copy the folder to another PC and everything comes along; paths inside it keep working when the drive letter changes. Copies in different folders and an installed Tandem Commander run side by side.",
+        "cs": "Zkopírujte složku na jiný počítač a vše jde s ní; cesty uvnitř fungují i po změně písmene disku. Kopie v různých složkách i nainstalovaný Tandem Commander běží vedle sebe."
+      }
+    },
+    {
+      "id": "tab-style",
+      "title": {
+        "en": "Square or rounded tabs",
+        "cs": "Hranaté, nebo oblé záložky"
+      },
+      "text": {
+        "en": "Panel tabs can be square or rounded - choose what suits you in Configuration ▸ Appearance ▸ Tab style. Square is the new default: the active tab runs straight into the directory line.",
+        "cs": "Záložky panelů mohou být hranaté, nebo oblé - vyberte si, co vám vyhovuje, v Konfiguraci ▸ Vzhled ▸ Styl záložek. Nově jsou výchozí hranaté a aktivní záložka plynule přechází do řádku s cestou."
+      },
+      "scene": "panel-tabs"
+    },
+    {
+      "id": "desktop-item",
+      "title": {
+        "en": "Desktop in the drive menu",
+        "cs": "Plocha v menu disků"
+      },
+      "text": {
+        "en": "`Alt+F1` / `Alt+F2` and the drive bar have a real Desktop item right after Documents: it opens your Desktop folder as an ordinary folder, also one redirected to OneDrive.",
+        "cs": "`Alt+F1` / `Alt+F2` i lišta disků mají hned za Dokumenty skutečnou položku Plocha: otevře vaši složku Plochy jako běžnou složku, i když je přesměrovaná na OneDrive."
+      }
+    }
+  ]
+}

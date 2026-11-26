@@ -1,8 +1,9 @@
 {
   "name": "Tandem Commander",
-  "version": "0.3.0",
-  "releaseDate": "2026-11-08",
-  "installerSizeBytes": 8433120,
+  "version": "0.4.0",
+  "releaseDate": "2026-11-26",
+  "installerSizeBytes": 8454472,
+  "portableSizeBytes": 10975933,
   "platform": "Windows 11 · x64",
   "license": "GPLv2 or later",
   "toolchain": "Visual Studio 2022",

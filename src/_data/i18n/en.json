@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Tandem Commander - two-pane file manager for Windows",
-    "description": "A fast, keyboard-friendly two-pane file manager for Windows 11, born from the Open Salamander codebase - panel tabs, full Unicode and long paths, SFTP, Code and Markdown viewers, cloud sync badges, light and dark themes. Free under GPLv2.",
+    "description": "A fast, keyboard-friendly two-pane file manager for Windows 11, installed or portable, born from the Open Salamander codebase - panel tabs, full Unicode and long paths, SFTP, Code and Markdown viewers, cloud sync badges, light and dark themes. Free under GPLv2.",
     "ogImageAlt": "Tandem Commander - two-pane file manager for Windows"
   },
   "metaReleases": {
@@ -24,10 +24,11 @@
   "hero": {
     "lockupAlt": "Tandem Commander - two-pane file manager",
     "title": "The two-pane <br>legend&nbsp;<span class=\"accent\">reborn</span>",
-    "lead": "Two panels, function keys along the bottom, a plugin for everything - the working style power users build their habits on, running natively on Windows 11. Born from the open source Open Salamander codebase and written in C++, it now speaks full Unicode, handles long paths, keeps directories open in panel tabs, connects over SFTP, shows source code and Markdown on F3, mirrors your cloud sync status - and ships in a dark theme as well as the light one.",
+    "lead": "Two panels, function keys along the bottom, a plugin for everything - the working style power users build their habits on, running natively on Windows 11. Born from the open source Open Salamander codebase and written in C++, it now speaks full Unicode, handles long paths, keeps directories open in panel tabs, connects over SFTP, shows source code and Markdown on F3, mirrors your cloud sync status - and ships in a dark theme as well as the light one. Install it, or carry it on a USB stick as a portable edition.",
     "ctaDownload": "Download for Windows",
     "ctaSource": "Browse the source",
-    "note": "Windows installer · Windows 11 · x64 · free under GPLv2"
+    "note": "Installer or portable ZIP · Windows 11 · x64 · free under GPLv2",
+    "portableNew": "New: portable edition - no installation needed"
   },
   "gallery": {
     "kicker": "See it working",
@@ -46,6 +47,7 @@
     "title": "What's new in Tandem Commander.",
     "lead": "What the current version brought - shown in the program. Every earlier release is in the release history.",
     "currentLine": "Version {version} · {date}",
+    "leadCta": "Download version {version}",
     "alsoIn": "Also in {version}",
     "seeIt": "See it →",
     "allReleases": "All releases →"
@@ -94,6 +96,18 @@
     "installerDesc": "Version {version} for Windows 11, x64.",
     "installerReleased": "Released {date}",
     "installerButton": "Download installer",
+    "installerText": "The classic installation into Windows.",
+    "installerPoint1": "Explorer integration",
+    "installerPoint2": "Updates install with one click",
+    "installerPoint3": "Installing over the previous version keeps your settings",
+    "portableTitle": "Portable edition",
+    "portableBadge": "New",
+    "portableDesc": "No installation: unpack the ZIP anywhere - a USB stick, a folder, a network share - and run `tandemcommander.exe`.",
+    "portablePoint1": "Settings, histories and saved passwords stay in the `settings` folder, nothing in the registry",
+    "portablePoint2": "Tells you about a new version, never installs one by itself",
+    "portablePoint3": "Runs side by side with an installed copy",
+    "portableButton": "Download portable ZIP",
+    "sizeMB": "{size} MB",
     "meta": "Windows 11 · x64 · GPLv2 or later",
     "metaAllReleases": "all releases",
     "metaReportIssue": "report an issue",

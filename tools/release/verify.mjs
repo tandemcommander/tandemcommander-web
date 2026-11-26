@@ -7,8 +7,9 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const content = require("../../lib/content.js");
 
-const INSTALLER_RE = /tandemcommander-(\d+\.\d+\.\d+)-x64-setup\.exe/g;
+const INSTALLER_RE = /tandemcommander-(\d+\.\d+\.\d+)-x64-(setup\.exe|portable\.zip)/g;
 const installerName = (version) => `tandemcommander-${version}-x64-setup.exe`;
+const portableName = (version) => `tandemcommander-${version}-x64-portable.zip`;
 
 const decodeXml = (text) =>
   text.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'")
@@ -38,13 +39,15 @@ export function verifySite({ files, read, site, record, languages }) {
     const html = read(rel);
     if (!html.includes(`v${version}`)) home.push(`${rel} does not show v${version}`);
     if (!html.includes(installerName(version))) home.push(`${rel} does not link ${installerName(version)}`);
+    // site.json carries portableSizeBytes from 0.4.0 on, when every release has the ZIP
+    if (site.portableSizeBytes && !html.includes(portableName(version))) home.push(`${rel} does not link ${portableName(version)}`);
   }
   add("home-shows-version", home);
 
   const stale = [];
   for (const rel of files.filter((r) => /\.(html|xml)$/.test(r))) {
-    const others = new Set([...read(rel).matchAll(INSTALLER_RE)].map((m) => m[1]).filter((v) => v !== version));
-    for (const other of others) stale.push(`${rel} links ${installerName(other)}`);
+    const others = new Set([...read(rel).matchAll(INSTALLER_RE)].filter((m) => m[1] !== version).map((m) => m[0]));
+    for (const other of others) stale.push(`${rel} links ${other}`);
   }
   add("no-previous-installer", stale);
 

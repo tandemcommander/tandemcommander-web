@@ -10,6 +10,9 @@
       <a href="#download" class="btn btn--primary">{{ lang | t("hero.ctaDownload") }}<span class="btn-badge">v{{ site.version }}</span></a>
       <a href="{{ site.github.repoUrl }}" class="btn btn--secondary">{{ lang | t("hero.ctaSource") }}</a>
     </div>
+    {%- if installer.portable and installer.portable.isNew %}
+    <p class="hero-new"><a href="#download-portable" class="hero-new-link"><span class="hero-new-dot" aria-hidden="true"></span>{{ lang | t("hero.portableNew") }}<span aria-hidden="true"> →</span></a></p>
+    {%- endif %}
     <p class="hero-note">{{ lang | t("hero.note") }}</p>
   </div>
 </section>

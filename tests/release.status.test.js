@@ -103,3 +103,11 @@ test("home page: a main release without its record says so", async () => {
   assert.deepEqual(buildStatus(input({ version: "0.3.0", gallery: showcaseGallery })).homePage,
     { main: "0.3.0", isPatch: false, missing: true });
 });
+
+test("home page: a first highlight without a picture is named as the lead", async () => {
+  const { buildStatus } = await load();
+  const record = { ...mainRecord, highlights: [{ id: "portable" }, ...mainRecord.highlights] };
+  const s = buildStatus(input({ version: "0.3.0", record, gallery: showcaseGallery }));
+  assert.deepEqual(s.homePage,
+    { main: "0.3.0", isPatch: false, lead: "portable", blocks: ["quick-search", "panel-tabs"], compact: 2 });
+});

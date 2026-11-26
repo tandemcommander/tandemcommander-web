@@ -16,8 +16,8 @@ export function recordState(record) {
 
 // What the home page's "What's new" will show for <version> (spec 012,
 // data-model §5): a patch leaves it at its main release X.Y.0; a main release
-// lists the scenes of the highlights that become picture panels and how many
-// highlights are compact. Same rule as the build (content.buildShowcase).
+// names the headline without a picture (lead), lists the scenes of the
+// highlights that become picture panels and how many highlights are compact. Same rule as the build (content.buildShowcase).
 export function homePageOf(version, mainRecord, gallery) {
   const main = content.mainVersionOf(version);
   if (main !== version) return { main, isPatch: true };
@@ -26,6 +26,7 @@ export function homePageOf(version, mainRecord, gallery) {
   return {
     main,
     isPatch: false,
+    ...(showcase.lead ? { lead: showcase.lead.id } : {}),
     blocks: showcase.blocks.map((b) => b.scene.id),
     compact: showcase.compact.length,
   };

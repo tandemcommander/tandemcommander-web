@@ -37,8 +37,11 @@ const GITHUB_API = "https://api.github.com/repos/tandemcommander/tandemcommander
 const VERSION_RE = /^\d+\.\d+\.\d+$/;
 
 const readSite = () => JSON.parse(fs.readFileSync(SITE_FILE, "utf8"));
-// The same rule as src/_data/installer.js — the two must never disagree.
+// The same rules as src/_data/installer.js — the two must never disagree.
 const installerName = (version) => `tandemcommander-${version}-x64-setup.exe`;
+const portableName = (version) => `tandemcommander-${version}-x64-portable.zip`;
+// Every release from this one on also offers the portable ZIP (changelog 0.4.0).
+const PORTABLE_SINCE = "0.4.0";
 
 function parseArgs(argv) {
   const args = { _: [] };
@@ -65,6 +68,7 @@ async function gatherFacts(version) {
 
   // Published release + installer asset
   let installer = null;
+  let portable = null;
   let publishedAt = null;
   try {
     const res = await fetch(`${GITHUB_API}/releases/tags/v${version}`, {
@@ -82,6 +86,11 @@ async function gatherFacts(version) {
       const asset = (release.assets || []).find((a) => a.name === installerName(version));
       if (!asset) problems.push(`release v${version} has no asset named ${installerName(version)}`);
       else installer = { name: asset.name, bytes: asset.size, url: asset.browser_download_url };
+      const zip = (release.assets || []).find((a) => a.name === portableName(version));
+      if (zip) portable = { name: zip.name, bytes: zip.size, url: zip.browser_download_url };
+      else if (content.compareVersions(version, PORTABLE_SINCE) >= 0) {
+        problems.push(`release v${version} has no asset named ${portableName(version)}`);
+      }
     }
   } catch (err) {
     problems.push(`cannot reach GitHub (${err.message}) — installer size cannot be determined`);
@@ -123,6 +132,7 @@ async function gatherFacts(version) {
       date: section.date,
       build: section.build,
       installer: { name: installer.name, bytes: installer.bytes },
+      portable: portable ? { name: portable.name, bytes: portable.bytes } : null,
       changelogFile: path.relative(REPO_ROOT, changelogFile).replace(/\\/g, "/"),
       changelogSource,
       kindHint: kindHint(section),
@@ -149,6 +159,7 @@ async function cmdFacts(args) {
     console.log(`  date        ${facts.date}`);
     console.log(`  build       ${facts.build ?? "(not stated)"}`);
     console.log(`  installer   ${facts.installer.name}  ${facts.installer.bytes} bytes`);
+    if (facts.portable) console.log(`  portable    ${facts.portable.name}  ${facts.portable.bytes} bytes`);
     console.log(`  kind hint   ${facts.kindHint}`);
     console.log(`  changelog   ${facts.changelogFile}  (from ${facts.changelogSource})`);
     for (const w of facts.warnings) console.log(`  ! ${w}`);
@@ -157,9 +168,14 @@ async function cmdFacts(args) {
 }
 
 // Replaces one top-level scalar in site.json without reformatting the file.
-function setJsonValue(text, key, value) {
+// A key that is not there yet is inserted after the key `after`, if given.
+function setJsonValue(text, key, value, after) {
   const re = new RegExp(`("${key}"\\s*:\\s*)("[^"]*"|-?\\d+)`);
-  if (!re.test(text)) throw new Error(`site.json: key "${key}" not found`);
+  if (!re.test(text)) {
+    const anchor = after && new RegExp(`(\\n([ \\t]*)"${after}"\\s*:\\s*(?:"[^"]*"|-?\\d+),)`);
+    if (!anchor || !anchor.test(text)) throw new Error(`site.json: key "${key}" not found`);
+    return text.replace(anchor, (m, line, indent) => `${line}\n${indent}"${key}": ${JSON.stringify(value)},`);
+  }
   return text.replace(re, `$1${JSON.stringify(value)}`);
 }
 
@@ -174,9 +190,11 @@ async function cmdApply(args) {
   siteText = setJsonValue(siteText, "version", facts.version);
   siteText = setJsonValue(siteText, "releaseDate", facts.date);
   siteText = setJsonValue(siteText, "installerSizeBytes", facts.installer.bytes);
+  if (facts.portable) siteText = setJsonValue(siteText, "portableSizeBytes", facts.portable.bytes, "installerSizeBytes");
   if (siteText !== before) {
     fs.writeFileSync(SITE_FILE, siteText);
-    console.log(`site.json      version ${facts.version}, releaseDate ${facts.date}, installerSizeBytes ${facts.installer.bytes}`);
+    const zip = facts.portable ? `, portableSizeBytes ${facts.portable.bytes}` : "";
+    console.log(`site.json      version ${facts.version}, releaseDate ${facts.date}, installerSizeBytes ${facts.installer.bytes}${zip}`);
   } else {
     console.log("site.json      already up to date");
   }
@@ -258,8 +276,9 @@ function releaseStatus(version) {
 function homePageLine(home, version) {
   if (home.isPatch) return `unchanged - ${version} is a patch of ${home.main}`;
   if (home.missing) return `${home.main} - no record yet`;
+  const lead = home.lead ? `lead ${home.lead}, ` : "";
   const blocks = home.blocks.length ? ` (${home.blocks.join(", ")})` : "";
-  return `${home.main} - ${home.blocks.length} panel${home.blocks.length === 1 ? "" : "s"}${blocks}, ${home.compact} compact`;
+  return `${home.main} - ${lead}${home.blocks.length} panel${home.blocks.length === 1 ? "" : "s"}${blocks}, ${home.compact} compact`;
 }
 
 // Read-only: where the release of <version> stands (contracts/release-cli.md).

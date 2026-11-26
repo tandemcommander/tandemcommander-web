@@ -2,7 +2,8 @@
     main release X.Y.0 of the current version - patches live only on the
     release history page. Each highlight with a published scene is one panel:
     title and text on the left, the scene's picture on the right, exactly the
-    size of a gallery picture (at most three panels). The other highlights form
+    size of a gallery picture (at most three panels); the first highlight
+    without a picture is the lead, a text panel above them. The other highlights form
     a compact list; older releases are one link away. Every picture opens in
     the PhotoSwipe viewer. Generated from content/releases/ and content/gallery/. -#}
 {%- import "components/gallery-card.njk" as cards -%}
@@ -20,8 +21,17 @@
       <p class="whats-new-version">{{ lang | t("whatsNew.currentLine") | replace("{version}", show.version) | replace("{date}", show.date | releaseDate(locale.intl)) }}</p>
       <p class="whats-new-summary">{{ show.summary[lang] | inline | safe }}</p>
     </div>
-    {%- if show.blocks.length or show.compact.length %}
+    {%- if show.lead or show.blocks.length or show.compact.length %}
     <div class="showcase" data-showcase>
+      {#- the release's headline without a picture: a text panel above the
+          picture panels, with the way to the download (release 0.4.0) -#}
+      {%- if show.lead %}
+      <article class="showcase-lead" id="new-{{ show.lead.id }}">
+        <h3 class="showcase-lead-title">{{ show.lead.title[lang] }}</h3>
+        <p class="showcase-lead-body">{{ show.lead.text[lang] | inline | safe }}</p>
+        <a href="#download" class="btn btn--primary showcase-lead-cta">{{ lang | t("whatsNew.leadCta") | replace("{version}", site.version) }}</a>
+      </article>
+      {%- endif %}
       {%- for item in show.blocks %}
       <article class="showcase-block" id="new-{{ item.id }}">
         <div class="showcase-text">

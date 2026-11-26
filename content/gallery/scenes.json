@@ -155,16 +155,16 @@
   {
     "id": "panel-tabs",
     "title": {
-      "en": "Tabs with the Windows 11 look",
-      "cs": "Záložky ve stylu Windows 11"
+      "en": "Panel tabs, square or rounded",
+      "cs": "Záložky hranaté, nebo oblé"
     },
     "caption": {
-      "en": "Rounded tabs, each with an icon for its content: drive, folder, archive or plug-in. Middle-click a folder to open it in a background tab.",
-      "cs": "Oblé záložky, každá s ikonou podle obsahu: disk, složka, archiv nebo plugin. Prostřední tlačítko otevře složku v záložce na pozadí."
+      "en": "Square or rounded tabs - choose what suits you - each with an icon for its content. Middle-click a folder to open it in a background tab.",
+      "cs": "Hranaté, nebo oblé záložky - vyberte si, co vám vyhovuje - každá s ikonou podle obsahu. Prostřední tlačítko otevře složku v záložce na pozadí."
     },
     "alt": {
-      "en": "The main window with three rounded directory tabs above the left panel, each with a folder icon; the active tab carries a close button and a plus button follows the last tab.",
-      "cs": "Hlavní okno se třemi oblými záložkami adresářů nad levým panelem, každá s ikonou složky; aktivní záložka má tlačítko pro zavření a za poslední záložkou je tlačítko plus."
+      "en": "The main window with three square directory tabs above the left panel, each with a folder icon; the active tab carries a close button and a plus button follows the last tab.",
+      "cs": "Hlavní okno se třemi hranatými záložkami adresářů nad levým panelem, každá s ikonou složky; aktivní záložka má tlačítko pro zavření a za poslední záložkou je tlačítko plus."
     },
     "themes": [
       "light"
