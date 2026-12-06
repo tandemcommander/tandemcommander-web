@@ -22,8 +22,8 @@
     "gallery": "Gallery"
   },
   "hero": {
-    "lockupAlt": "Tandem Commander - two-pane file manager",
-    "title": "The two-pane <br>legend&nbsp;<span class=\"accent\">reborn</span>",
+    "title": "Tandem <span class=\"accent\">Commander</span>",
+    "subtitle": "the modern two-pane file manager",
     "lead": "Two panels, function keys along the bottom, a plugin for everything - the working style power users build their habits on, running natively on Windows 11. Born from the open source Open Salamander codebase and written in C++, it now speaks full Unicode, handles long paths, keeps directories open in panel tabs, connects over SFTP, shows source code and Markdown on F3, mirrors your cloud sync status - and ships in a dark theme as well as the light one. Install it, or carry it on a USB stick as a portable edition.",
     "ctaDownload": "Download for Windows",
     "ctaSource": "Browse the source",

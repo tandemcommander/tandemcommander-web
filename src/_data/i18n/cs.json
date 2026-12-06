@@ -22,8 +22,8 @@
     "gallery": "Galerie"
   },
   "hero": {
-    "lockupAlt": "Tandem Commander - dvoupanelový správce souborů",
-    "title": "Znovuzrození <br>dvoupanelové&nbsp;<span class=\"accent\">legendy</span>",
+    "title": "Tandem <span class=\"accent\">Commander</span>",
+    "subtitle": "moderní dvoupanelový správce souborů",
     "lead": "Dva panely, funkční klávesové zkratky a pluginy - pracovní styl, na který jsou zvyklí tisíce uživatelů. Znovuzrozené z otevřeného kódu Open Salamander, dnes plně podporuje Unicode, zvládá dlouhé cesty, drží adresáře v záložkách panelů, připojí se přes SFTP, na F3 zobrazí zdrojový kód i Markdown, ukazuje stav cloudové synchronizace - a přináší i experimentální tmavý motiv. Nainstalujete ho, nebo ho jako portable verzi nosíte na USB disku. Projekt je živý a průběžně vylepšován.",
     "ctaDownload": "Stáhnout pro Windows",
     "ctaSource": "Prohlédnout zdrojový kód",

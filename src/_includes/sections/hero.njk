@@ -1,18 +1,36 @@
+{#- Hero: the name and one line on what it is, next to the main window in both
+    themes - two windows overlapping in 3D (CSS perspective). The window of the
+    current site theme comes to the front; at phone width, where the picture
+    sits under the heading, the windows lie flat. The pictures are the
+    "main-window" (light) and "dark-theme" (dark) gallery scenes, so every
+    screenshot run refreshes them (gallery.hero, src/_data/gallery.js). -#}
 <section id="top" class="hero">
   <div class="hero-inner">
-    <div class="hero-lockup">
-      <img src="/assets/tandem-commander-lockup-light.svg" alt="{{ lang | t("hero.lockupAlt") }}" class="lockup lockup--light">
-      <img src="/assets/tandem-commander-lockup-dark.svg" alt="" aria-hidden="true" class="lockup lockup--dark">
+    <div class="hero-copy">
+      <img src="/assets/tandem-commander-icon.svg" alt="" aria-hidden="true" class="hero-icon" width="64" height="64">
+      <h1 class="hero-title">{{ lang | t("hero.title") | safe }}<span class="hero-sub">{{ lang | t("hero.subtitle") }}</span></h1>
+      <p class="hero-lead">{{ lang | t("hero.lead") }}</p>
+      <div class="hero-cta">
+        <a href="#download" class="btn btn--primary">{{ lang | t("hero.ctaDownload") }}<span class="btn-badge">v{{ site.version }}</span></a>
+        <a href="{{ site.github.repoUrl }}" class="btn btn--secondary">{{ lang | t("hero.ctaSource") }}</a>
+      </div>
+      {%- if installer.portable and installer.portable.isNew %}
+      <p class="hero-new"><a href="#download-portable" class="hero-new-link"><span class="hero-new-dot" aria-hidden="true"></span>{{ lang | t("hero.portableNew") }}<span aria-hidden="true"> →</span></a></p>
+      {%- endif %}
+      <p class="hero-note">{{ lang | t("hero.note") }}</p>
     </div>
-    <h1 class="hero-title">{{ lang | t("hero.title") | safe }}</h1>
-    <p class="hero-lead">{{ lang | t("hero.lead") }}</p>
-    <div class="hero-cta">
-      <a href="#download" class="btn btn--primary">{{ lang | t("hero.ctaDownload") }}<span class="btn-badge">v{{ site.version }}</span></a>
-      <a href="{{ site.github.repoUrl }}" class="btn btn--secondary">{{ lang | t("hero.ctaSource") }}</a>
+    {%- if gallery.hero %}
+    <div class="hero-visual">
+      <div class="hero-stage">
+        {%- for win in gallery.hero %}
+        <img class="hero-win hero-win--{{ win.theme }}"
+             src="{{ win.image.full }}" srcset="{{ win.image.card }} {{ win.image.cardWidth }}w, {{ win.image.full }} {{ win.image.width }}w"
+             sizes="(min-width: 980px) 620px, 92vw"
+             width="{{ win.image.width }}" height="{{ win.image.height }}"
+             alt="{{ win.alt[lang] }}" loading="eager" fetchpriority="high" decoding="async">
+        {%- endfor %}
+      </div>
     </div>
-    {%- if installer.portable and installer.portable.isNew %}
-    <p class="hero-new"><a href="#download-portable" class="hero-new-link"><span class="hero-new-dot" aria-hidden="true"></span>{{ lang | t("hero.portableNew") }}<span aria-hidden="true"> →</span></a></p>
     {%- endif %}
-    <p class="hero-note">{{ lang | t("hero.note") }}</p>
   </div>
 </section>

@@ -350,46 +350,110 @@ button { font-family: inherit; }
 /* ==========================================================================
    Hero
    ========================================================================== */
-.hero { background-image: var(--glow); padding: 78px 32px 20px; scroll-margin-top: 88px; }
-.hero-inner { max-width: 1160px; margin: 0 auto; text-align: center; }
-.hero-lockup {
-  position: relative;
-  width: min(560px, 100%);
-  aspect-ratio: 900 / 200;
-  margin: 0 auto 34px;
-  transform: translateX(-1.33%);
+.hero { background-image: var(--glow); padding: 64px 32px 72px; scroll-margin-top: 88px; overflow: hidden; }
+.hero-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
 }
-.lockup {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-.lockup--light { opacity: var(--light-op); }
-.lockup--dark { opacity: var(--dark-op); }
+.hero-copy { min-width: 0; }
+.hero-icon { width: 64px; height: 64px; margin: 0 0 22px; }
 .hero-title {
-  font-size: clamp(32px, 5.6vw, 54px);
+  font-size: clamp(40px, 5.4vw, 64px);
   font-weight: 800;
   letter-spacing: -.032em;
-  line-height: 1.02;
+  line-height: 1;
   color: var(--fg);
-  margin: 0 auto;
-  max-width: 900px;
+  margin: 0;
+}
+.hero-sub {
+  display: block;
+  margin-top: 14px;
+  font-size: clamp(21px, 2.3vw, 28px);
+  font-weight: 600;
+  letter-spacing: -.015em;
+  line-height: 1.2;
+  color: var(--fg-2);
 }
 .hero-lead {
-  font-size: 19.5px;
-  line-height: 1.6;
+  font-size: 17px;
+  line-height: 1.62;
   color: var(--fg-2);
-  max-width: 680px;
-  margin: 26px auto 0;
+  max-width: 560px;
+  margin: 24px 0 0;
 }
 .hero-cta {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 14px;
-  margin-top: 40px;
+  margin-top: 32px;
+}
+
+/* Hero picture: the main window in both themes, overlapping in 3D. Both
+   windows share one tilted plane (.hero-stage) and differ only in depth
+   (translateZ); the window of the current site theme comes to the front.
+   Under 980px the picture sits below the heading and the windows lie flat. */
+.hero-visual { perspective: 2200px; perspective-origin: 30% 40%; margin-right: -110px; }
+.hero-stage {
+  position: relative;
+  aspect-ratio: 1200 / 900;
+  transform-style: preserve-3d;
+  transform: rotateX(9deg) rotateY(-24deg) rotateZ(1.5deg);
+  transition: transform .8s cubic-bezier(.2,.7,.2,1);
+}
+.hero-visual:hover .hero-stage { transform: rotateX(6deg) rotateY(-17deg) rotateZ(1deg); }
+.hero-win {
+  position: absolute;
+  width: 86%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(10,20,36,.14);
+  transition: transform .7s cubic-bezier(.2,.7,.2,1), box-shadow .7s ease, filter .7s ease;
+}
+.hero-win--dark {
+  top: 0; right: 0;
+  border-color: rgba(255,255,255,.10);
+  transform: translateZ(-90px);
+  box-shadow: 0 40px 80px -20px rgba(10,20,36,.45), 0 12px 24px -8px rgba(10,20,36,.25);
+  filter: brightness(.97);
+}
+.hero-win--light {
+  bottom: 0; left: 0;
+  transform: translateZ(70px);
+  box-shadow: 0 50px 100px -24px rgba(10,20,36,.40), 0 16px 32px -10px rgba(10,20,36,.22);
+}
+[data-theme="dark"] .hero-win--dark {
+  top: auto; right: auto; bottom: 0; left: 0;
+  z-index: 1;
+  transform: translateZ(70px);
+  box-shadow: 0 50px 100px -24px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.06);
+  filter: none;
+}
+[data-theme="dark"] .hero-win--light {
+  bottom: auto; left: auto; top: 0; right: 0;
+  transform: translateZ(-90px);
+  box-shadow: 0 40px 80px -20px rgba(0,0,0,.7);
+  filter: brightness(.82);
+}
+@media (max-width: 979.98px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 0; text-align: center; }
+  /* the picture goes right under the heading, before the long lead */
+  .hero-copy { display: contents; }
+  .hero-icon { margin: 0 auto 20px; }
+  .hero-icon, .hero-title { order: 1; }
+  .hero-visual { order: 2; width: 100%; max-width: 720px; margin: 36px auto 8px; }
+  .hero-lead, .hero-cta, .hero-new, .hero-note { order: 3; }
+  .hero-lead { margin-left: auto; margin-right: auto; }
+  .hero-cta { justify-content: center; }
+  .hero-stage, .hero-visual:hover .hero-stage, .hero-win { transform: none !important; }
+  .hero-win { filter: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-stage, .hero-win { transition: none; }
 }
 /* "New: portable edition" (release 0.4.0): a chip under the buttons that leads
    to the portable card (#download-portable, see .dl-anchor); rendered while
@@ -1132,7 +1196,7 @@ html:not([data-theme="dark"]) .gallery-link--dark { display: none; }
   .nav-toggle { display: inline-flex; }
 
   .header-inner { padding: 0 20px; }
-  .hero { padding: 56px 20px 12px; }
+  .hero { padding: 44px 20px 40px; }
   .section,
   .section--roomy,
   .section--download { padding: 64px 20px 72px; }

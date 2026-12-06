@@ -51,7 +51,7 @@ if(target){location.replace(target+location.search+location.hash);}
 <link rel="preload" href="/fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 
 <link rel="stylesheet" href="/js/vendor/photoswipe/photoswipe.css">
-<link rel="stylesheet" href="/css/main.css?v=915edcef00">
+<link rel="stylesheet" href="/css/main.css?v=47a8e15b9e">
 <script defer src="/js/main.js?v=5bce32de68" data-gallery-module="/js/gallery.js?v=ac511016ba"></script>
 </head>
 <body>
@@ -100,18 +100,31 @@ if(target){location.replace(target+location.search+location.hash);}
 <main>
 <section id="top" class="hero">
   <div class="hero-inner">
-    <div class="hero-lockup">
-      <img src="/assets/tandem-commander-lockup-light.svg" alt="Tandem Commander - two-pane file manager" class="lockup lockup--light">
-      <img src="/assets/tandem-commander-lockup-dark.svg" alt="" aria-hidden="true" class="lockup lockup--dark">
+    <div class="hero-copy">
+      <img src="/assets/tandem-commander-icon.svg" alt="" aria-hidden="true" class="hero-icon" width="64" height="64">
+      <h1 class="hero-title">Tandem <span class="accent">Commander</span><span class="hero-sub">the modern two-pane file manager</span></h1>
+      <p class="hero-lead">Two panels, function keys along the bottom, a plugin for everything - the working style power users build their habits on, running natively on Windows 11. Born from the open source Open Salamander codebase and written in C++, it now speaks full Unicode, handles long paths, keeps directories open in panel tabs, connects over SFTP, shows source code and Markdown on F3, mirrors your cloud sync status - and ships in a dark theme as well as the light one. Install it, or carry it on a USB stick as a portable edition.</p>
+      <div class="hero-cta">
+        <a href="#download" class="btn btn--primary">Download for Windows<span class="btn-badge">v0.4.0</span></a>
+        <a href="https://github.com/tandemcommander/tandemcommander" class="btn btn--secondary">Browse the source</a>
+      </div>
+      <p class="hero-new"><a href="#download-portable" class="hero-new-link"><span class="hero-new-dot" aria-hidden="true"></span>New: portable edition - no installation needed<span aria-hidden="true"> →</span></a></p>
+      <p class="hero-note">Installer or portable ZIP · Windows 11 · x64 · free under GPLv2</p>
     </div>
-    <h1 class="hero-title">The two-pane <br>legend&nbsp;<span class="accent">reborn</span></h1>
-    <p class="hero-lead">Two panels, function keys along the bottom, a plugin for everything - the working style power users build their habits on, running natively on Windows 11. Born from the open source Open Salamander codebase and written in C++, it now speaks full Unicode, handles long paths, keeps directories open in panel tabs, connects over SFTP, shows source code and Markdown on F3, mirrors your cloud sync status - and ships in a dark theme as well as the light one. Install it, or carry it on a USB stick as a portable edition.</p>
-    <div class="hero-cta">
-      <a href="#download" class="btn btn--primary">Download for Windows<span class="btn-badge">v0.4.0</span></a>
-      <a href="https://github.com/tandemcommander/tandemcommander" class="btn btn--secondary">Browse the source</a>
+    <div class="hero-visual">
+      <div class="hero-stage">
+        <img class="hero-win hero-win--dark"
+             src="/assets/gallery/dark-theme-dark.627ecdd4ee.webp" srcset="/assets/gallery/dark-theme-dark-640.129b1593de.webp 640w, /assets/gallery/dark-theme-dark.627ecdd4ee.webp 1200w"
+             sizes="(min-width: 980px) 620px, 92vw"
+             width="1200" height="800"
+             alt="The Tandem Commander main window in its dark theme, showing the same two panels with light text on a dark background." loading="eager" fetchpriority="high" decoding="async">
+        <img class="hero-win hero-win--light"
+             src="/assets/gallery/main-window-light.7cac662486.webp" srcset="/assets/gallery/main-window-light-640.774c786ed5.webp 640w, /assets/gallery/main-window-light.7cac662486.webp 1200w"
+             sizes="(min-width: 980px) 620px, 92vw"
+             width="1200" height="800"
+             alt="The Tandem Commander main window in its light theme: two file panels side by side, each with a strip of directory tabs above it, function keys along the bottom." loading="eager" fetchpriority="high" decoding="async">
+      </div>
     </div>
-    <p class="hero-new"><a href="#download-portable" class="hero-new-link"><span class="hero-new-dot" aria-hidden="true"></span>New: portable edition - no installation needed<span aria-hidden="true"> →</span></a></p>
-    <p class="hero-note">Installer or portable ZIP · Windows 11 · x64 · free under GPLv2</p>
   </div>
 </section>
 
