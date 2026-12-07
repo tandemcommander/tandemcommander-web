@@ -126,12 +126,12 @@
   --bg: #FFFFFF; --bg-alt: #F7F8FA; --surface: #FFFFFF; --surface-alt: #F2F5F9;
   --line: #E4E9F1; --line-strong: #CBD8E8;
   --fg: #0A1424; --fg-2: #44546C; --fg-3: #5D82B8;
-  --brand: #EA6A0B; --brand-solid: #F97316; --brand-hover: #EA6A0B;
+  --brand: #EA6A0B; --brand-solid: #D2692E; --brand-hover: #C2612A;
   --chip-bg: #FFF3E7; --chip-fg: #B85306; --chip-line: #FBDCC0;
   --header-bg: rgba(255,255,255,.84);
   --shadow-sm: 0 1px 2px rgba(10,20,36,.05), 0 8px 24px rgba(10,20,36,.05);
   --shadow-lg: 0 2px 4px rgba(10,20,36,.06), 0 24px 60px rgba(10,20,36,.11);
-  --glow: radial-gradient(60% 60% at 50% 0%, rgba(249,115,22,.10), rgba(249,115,22,0) 70%);
+  --glow: radial-gradient(60% 60% at 50% 0%, rgba(210,105,46,.10), rgba(210,105,46,0) 70%);
   --code-bg: #0F1828; --code-fg: #EAF2FB;
   --seg-l-bg: var(--fg); --seg-l-fg: var(--bg); --seg-d-bg: transparent; --seg-d-fg: var(--fg-3);
   --light-op: 1; --dark-op: 0;
@@ -140,12 +140,12 @@
   --bg: #0A1424; --bg-alt: #070E1A; --surface: #131C2E; --surface-alt: #0F1828;
   --line: #1F2B41; --line-strong: #2C3D59;
   --fg: #EAF2FB; --fg-2: #A9BCD4; --fg-3: #8FA6C4;
-  --brand: #F97316; --brand-solid: #F97316; --brand-hover: #FFB35C;
-  --chip-bg: rgba(249,115,22,.12); --chip-fg: #FFB35C; --chip-line: rgba(249,115,22,.26);
+  --brand: #F97316; --brand-solid: #D2692E; --brand-hover: #DE7A42;
+  --chip-bg: rgba(210,105,46,.12); --chip-fg: #FFB35C; --chip-line: rgba(210,105,46,.26);
   --header-bg: rgba(10,20,36,.84);
   --shadow-sm: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.30);
   --shadow-lg: 0 2px 4px rgba(0,0,0,.45), 0 28px 64px rgba(0,0,0,.5);
-  --glow: radial-gradient(60% 60% at 50% 0%, rgba(249,115,22,.16), rgba(249,115,22,0) 70%);
+  --glow: radial-gradient(60% 60% at 50% 0%, rgba(210,105,46,.16), rgba(210,105,46,0) 70%);
   --code-bg: #060C17; --code-fg: #EAF2FB;
   --seg-l-bg: transparent; --seg-l-fg: var(--fg-3); --seg-d-bg: var(--fg); --seg-d-fg: var(--bg);
   --light-op: 0; --dark-op: 1;
@@ -324,7 +324,7 @@ button { font-family: inherit; }
 .btn--primary {
   background: var(--brand-solid);
   color: #FFFFFF;
-  box-shadow: 0 6px 20px rgba(249,115,22,.28);
+  box-shadow: 0 6px 20px rgba(210,105,46,.28);
 }
 .btn--primary:hover {
   background: var(--brand-hover);
@@ -479,7 +479,7 @@ button { font-family: inherit; }
   width: 8px; height: 8px;
   border-radius: 50%;
   background: var(--brand-solid);
-  box-shadow: 0 0 0 4px rgba(249,115,22,.18);
+  box-shadow: 0 0 0 4px rgba(210,105,46,.18);
 }
 .hero-note {
   font-family: 'IBM Plex Mono', monospace;
@@ -1008,7 +1008,7 @@ html:not([data-theme="dark"]) .gallery-link--dark { display: none; }
   border-top: 1px solid var(--line);
   background: var(--surface-alt);
 }
-.dl-card--portable .dl-action { border-top-color: var(--chip-line); background: rgba(249,115,22,.05); }
+.dl-card--portable .dl-action { border-top-color: var(--chip-line); background: rgba(210,105,46,.05); }
 .dl-action .btn--download { width: 100%; }
 .btn--download {
   justify-content: center;
