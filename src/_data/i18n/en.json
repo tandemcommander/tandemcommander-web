@@ -181,7 +181,7 @@
     "adsText": "If you came through an ad of this site in Google Ads, the click identifier is stored, so that a download can be credited to that ad. This is how the author sees which ads are worth paying for.",
     "personalizationText": "Google may add your browser to a list of visitors of this site, so that the site's ads can be shown to you again on other websites (remarketing). This needs ad measurement as well.",
     "pingsTitle": "Without your consent",
-    "pingsText": "Google's tag is loaded on every page even before you decide. Until you consent, and if you refuse, it sends Google only anonymous signals without cookies or any identifier: which page was opened, when, the type of browser and that consent was not given. Google uses them only in aggregate to estimate visits and ad results it could not measure. The legal basis is the author's legitimate interest in knowing the reach of the site and of its ads; you can object by writing to the address above.",
+    "pingsText": "Google's tag is loaded on every page even before you decide. Until you consent, and if you refuse, it sends Google only anonymous signals without cookies or any identifier: which page was opened, when, the type of browser and that consent was not given. Google uses them only in aggregate to estimate visits and ad results it could not measure.",
     "recipientsTitle": "Who receives the data",
     "recipientsText": "Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Ireland), the provider of Google Analytics and Google Ads. Google may also process the data in the USA through Google LLC, which is certified under the EU-US Data Privacy Framework.",
     "googleLink": "How Google uses data from sites that use its services",
