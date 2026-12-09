@@ -49,18 +49,28 @@ else{
 var pref=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();
 for(var code in locales){if(locales[code]&&pref.indexOf(code)===0){target=locales[code];break;}}
 }
-if(target){location.replace(target+location.search+location.hash);}
+/* The flag stops measurement and the consent banner on this page: it keeps
+   running until the new page commits (spec 013, research R5). The query
+   string carries ad-click IDs and must survive (FR-014). */
+if(target){window.tcRedirecting=true;location.replace(target+location.search+location.hash);}
 }catch(e){}})();</script>
 {% endif %}
-
+{% if analytics.enabled %}{#- Measurement with consent (spec 013): page config, then the bootstrap
+    that sets Google's consent defaults before the tag loads. After the
+    routing above, so a redirected page is never measured. -#}
+<script id="tc-analytics" type="application/json">{{ analytics.config(lang) | dump | safe }}</script>
+<script>{% include "scripts/analytics-head.js" %}</script>
+{% endif %}
 <link rel="preload" href="/fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 {% if not locale.default %}<link rel="preload" href="/fonts/archivo-latin-ext-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 {% endif %}
 {% if pagePath == "gallery/" or pagePath == "" or pagePath == "releases/" %}<link rel="stylesheet" href="/js/vendor/photoswipe/photoswipe.css">
 {% endif %}<link rel="stylesheet" href="{{ "/css/main.css" | assetUrl }}">
 <script defer src="{{ "/js/main.js" | assetUrl }}" data-gallery-module="{{ "/js/gallery.js" | assetUrl }}"></script>
-</head>
+{% if analytics.enabled %}<script defer src="{{ "/js/consent.js" | assetUrl }}"></script>
+{% endif %}</head>
 <body>
 {{ content | safe }}
-</body>
+{% if analytics.enabled %}{% include "components/consent.njk" %}
+{% endif %}</body>
 </html>

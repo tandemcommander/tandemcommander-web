@@ -1,4 +1,5 @@
 [
   { "path": "", "priority": "1.0" },
-  { "path": "releases/", "priority": "0.7" }
+  { "path": "releases/", "priority": "0.7" },
+  { "path": "privacy/", "priority": "0.3" }
 ]

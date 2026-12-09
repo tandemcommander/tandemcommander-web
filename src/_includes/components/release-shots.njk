@@ -5,7 +5,7 @@
     picture opens in PhotoSwipe, one set per gallery ([data-release-shots]).
     releaseShots(shots, version, lang, modifier) - shots from releaseShots(). -#}
 {%- macro releaseShots(shots, version, lang, modifier = "") -%}
-<details class="release-shots{% if modifier %} release-shots--{{ modifier }}{% endif %}">
+<details class="release-shots{% if modifier %} release-shots--{{ modifier }}{% endif %}" data-version="{{ version }}">
   <summary class="release-shots-toggle">{{ lang | t("releases.shots") | replace("{count}", shots.length) }}</summary>
   <div class="release-shots-grid" data-release-shots>
     {%- for s in shots %}

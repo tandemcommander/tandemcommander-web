@@ -130,7 +130,9 @@
     "linkLicense": "Licence GPLv2",
     "linkLinkedin": "LinkedIn",
     "note": "Svobodný software, vyvíjený otevřeně. Issues i pull requesty jsou vítány.",
-    "linkReleases": "Historie vydání"
+    "linkReleases": "Historie vydání",
+    "privacy": "Ochrana soukromí",
+    "cookieSettings": "Nastavení cookies"
   },
   "pad": {
     "keywords": "správce souborů, dvoupanelový správce souborů, commander, záložky v panelech, Windows 11, x64, Unicode, dlouhé cesty, SFTP, prohlížeč kódu, zvýraznění syntaxe, prohlížeč Markdownu, tmavý motiv, Open Salamander, open source, zdarma, GPL",
@@ -139,5 +141,102 @@
     "desc250": "Rychlý dvoupanelový správce souborů pro Windows 11, zrozený z kódu Open Salamanderu: záložky v panelech, plný Unicode, dlouhé cesty, SFTP, prohlížeč kódu se zvýrazněním syntaxe, prohlížeč Markdownu a tmavý motiv. Zdarma pod GPLv2 nebo novější.",
     "desc450": "Tandem Commander je rychlý dvoupanelový správce souborů pro Windows 11, zrozený z otevřeného kódu Open Salamanderu. Každý panel udrží několik adresářů v záložkách, názvy jsou plně v Unicode a cesty smějí přesáhnout 260 znaků. Připojí se k linuxovým serverům přes SFTP, na F3 zobrazí zdrojový kód se zvýrazněním syntaxe i vykreslený Markdown, ukazuje odznaky cloudové synchronizace a má světlý i tmavý motiv. Zdarma pod GPLv2 nebo novější.",
     "desc2000": "Tandem Commander je rychlý dvoupanelový správce souborů pro Windows 11 ovládaný především klávesnicí. Navazuje na klasický pracovní styl ortodoxních správců souborů: zdrojový panel vlevo, cílový vpravo, funkční klávesy podél spodního okraje, zkratka na všechno a příkazová řádka přesně tam, kde už vaše ruce jsou. Každý panel umí držet několik adresářů v záložkách jako prohlížeč: každá záložka si pamatuje vlastní zobrazení, řazení, filtr, výběr i historii a celá sada se po startu obnoví. Program se zrodil z otevřeného kódu Open Salamanderu a dnes běží na vlastním modernizovaném jádře postaveném pro Windows 11: názvy a cesty jsou Unicode od začátku do konce, takže diakritika i nelatinková písma se všude vykreslují správně a cesty přesahující starý limit 260 znaků prostě fungují. Plugin SFTP dá linuxový server do jednoho panelu a váš disk do druhého, s přihlášením heslem nebo privátním klíčem, ověřením klíče serveru a unixovými oprávněními přímo v panelu. Klávesa F3 na zdrojovém nebo konfiguračním souboru otevře prohlížeč kódu se zvýrazněním syntaxe pro více než 200 jazyků a formátů ve dvanácti barevných schématech; na souboru Markdown otevře vykreslený náhled s nadpisy, seznamy, tabulkami a bloky kódu; prohlížeč obrázků a rychlé, správně otočené náhledy si poradí i s velkými složkami fotek. Ve složkách synchronizovaných s cloudem ukazují panely stejné stavové odznaky jako Průzkumník Windows a vedle nich odznaky TortoiseGit a TortoiseSVN. Klávesa Command Shell otevře shell podle vaší volby - Příkazový řádek, PowerShell, Windows Terminal, Git Bash nebo libovolný program. Průvodce importem převezme oblíbené cesty, FTP spojení, uživatelské menu a nastavení pluginů z Altap i Open Salamanderu. Klasický světlý vzhled zůstává výchozí a tmavý motiv nabízí stejné rozložení i hustotu informací. Tandem Commander je svobodný software s otevřeným kódem pod GPLv2 nebo novější; úplný zdrojový kód, hlášení chyb i všechna vydání najdete na GitHubu."
+  },
+  "consent": {
+    "title": "Cookies na tomto webu",
+    "text": "Pokud souhlasíte, použije tento web cookies Google Analytics a Google Ads, aby spočítal návštěvy a stažení a ukázal, které reklamy sem lidi přivádějí. Svou volbu můžete kdykoli změnit v „Nastavení cookies“ dole na každé stránce.",
+    "privacyLink": "Ochrana soukromí",
+    "acceptAll": "Přijmout vše",
+    "rejectAll": "Odmítnout vše",
+    "settings": "Nastavení",
+    "settingsLegend": "Vyberte, co smí web používat",
+    "save": "Uložit volbu",
+    "close": "Zavřít",
+    "alwaysOn": "vždy zapnuto",
+    "necessary": "Nezbytné",
+    "necessaryText": "Pamatuje si barevný motiv, jazyk a tuto volbu. Ukládá se jen ve vašem prohlížeči.",
+    "analytics": "Analytika",
+    "analyticsText": "Počítá návštěvy, zobrazené stránky a stažení, aby bylo vidět, co funguje. (Google Analytics)",
+    "ads": "Měření reklam",
+    "adsText": "Pozná, že návštěva přišla z reklamy tohoto webu, a připíše jí stažení. (Google Ads)",
+    "personalization": "Personalizace reklam",
+    "personalizationText": "Umožní znovu ukázat reklamy tohoto webu na jiných webech lidem, kteří ho už navštívili (remarketing). Vyžaduje měření reklam."
+  },
+  "metaPrivacy": {
+    "title": "Ochrana soukromí - Tandem Commander",
+    "description": "Co web Tandem Commanderu ukládá ve vašem prohlížeči a co měří, kdo data dostává a jak změnit souhlas s cookies."
+  },
+  "privacy": {
+    "kicker": "Soukromí",
+    "pageTitle": "Ochrana soukromí a cookies",
+    "pageLead": "Co tento web ukládá ve vašem prohlížeči, co a proč měří a jak to můžete ovlivnit.",
+    "whoTitle": "Kdo web provozuje",
+    "whoText": "Web tandemcommander.org provozuje {name}, autor Tandem Commanderu, jako soukromá osoba; provozovatel je správcem údajů, o kterých je tu řeč. S čímkoli, co se týká vašich údajů, pište na {email}.",
+    "basicTitle": "Co web dělá bez ptaní",
+    "basicText": "Když přepnete barevný motiv nebo jazyk, prohlížeč si volbu zapamatuje, aby další stránka vypadala stejně; stejně se pamatuje i vaše volba cookies. Tyto údaje zůstávají ve vašem prohlížeči a nikam se neposílají. Poskytovatel hostingu, Cloudflare, zpracovává technické údaje, například vaši IP adresu, aby stránky doručil, a vede souhrnné statistiky požadavků bez cookies.",
+    "offText": "Web neměří návštěvnost a nenastavuje žádné cookies.",
+    "consentTitle": "S vaším souhlasem",
+    "consentIntro": "Jen pokud to povolíte v nastavení cookies, a to zvlášť pro každý z těchto účelů:",
+    "analyticsText": "Google Analytics počítá návštěvy, zobrazené stránky, jazyk stránky a kliknutí na stažení, na příkaz winget, na odkazy na GitHub a na snímky obrazovky. Používá cookies s náhodným identifikátorem, aby poznal opakovanou návštěvu. Web nikdy neposílá vaše jméno, e-mail ani jiné osobní údaje.",
+    "adsText": "Pokud jste přišli přes reklamu tohoto webu v Google Ads, uloží se identifikátor kliknutí, aby bylo možné stažení připsat té reklamě. Tak autor pozná, které reklamy se vyplatí platit.",
+    "personalizationText": "Google může váš prohlížeč zařadit do seznamu návštěvníků tohoto webu, aby vám reklamy webu mohl znovu ukázat na jiných webech (remarketing). Vyžaduje to i měření reklam.",
+    "pingsTitle": "Bez vašeho souhlasu",
+    "pingsText": "Značka Googlu se načte na každé stránce ještě předtím, než se rozhodnete. Dokud souhlas nedáte, a když ho odmítnete, posílá Googlu jen anonymní signály bez cookies a bez jakéhokoli identifikátoru: kterou stránku jste otevřeli, kdy, typ prohlížeče a že souhlas nebyl udělen. Google je používá jen souhrnně k odhadu návštěv a výsledků reklam, které nemohl změřit. Právním základem je oprávněný zájem autora znát dosah webu a jeho reklam; proti tomu můžete vznést námitku na adrese výše.",
+    "recipientsTitle": "Kdo data dostává",
+    "recipientsText": "Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Irsko), poskytovatel Google Analytics a Google Ads. Google může data zpracovávat i v USA prostřednictvím společnosti Google LLC, která je certifikována podle rámce EU-US Data Privacy Framework.",
+    "googleLink": "Jak Google používá data z webů, které využívají jeho služby",
+    "storageTitle": "Cookies a úložiště prohlížeče",
+    "storageIntro": "Vše, co tento web ukládá ve vašem prohlížeči nebo co dovoluje uložit Googlu:",
+    "colName": "Název",
+    "colKind": "Typ",
+    "colProvider": "Ukládá",
+    "colPurpose": "Účel",
+    "colLifetime": "Doba uložení",
+    "colCategory": "Kategorie",
+    "kind": {
+      "localStorage": "úložiště prohlížeče",
+      "cookie": "cookie",
+      "thirdParty": "cookies Googlu"
+    },
+    "provider": {
+      "site": "tento web",
+      "google": "Google"
+    },
+    "category": {
+      "necessary": "Nezbytné",
+      "analytics": "Analytika",
+      "ads": "Měření reklam",
+      "personalization": "Personalizace reklam"
+    },
+    "storage": {
+      "theme": "Váš barevný motiv (světlý nebo tmavý), když si ho zvolíte.",
+      "lang": "Váš jazyk, když ho přepnete.",
+      "consent": "Vaše volba cookies a datum, kdy jste ji udělali.",
+      "ga": "Pozná opakovanou návštěvu stejného prohlížeče pro Google Analytics (náhodný identifikátor).",
+      "gaSession": "Uchovává stav probíhající návštěvy pro Google Analytics.",
+      "gclAu": "Propojuje kliknutí na reklamu se stažením pro Google Ads.",
+      "gclAw": "Ukládá identifikátor kliknutí na reklamu tohoto webu.",
+      "gclOther": "Další cookies Google Ads pro měření reklam.",
+      "googleAds": "Ukládá je Google na vlastních doménách pro zobrazování personalizovaných reklam (remarketing)."
+    },
+    "lifetime": {
+      "untilRemoved": "dokud ho neodstraníte",
+      "months12": "12 měsíců",
+      "year1": "1 rok",
+      "days90": "90 dní",
+      "google": "určuje Google"
+    },
+    "storageNote": "Cookies, které Google ukládá na vlastních doménách, spravuje Google; personalizaci reklam můžete nastavit ve svém nastavení reklam Google.",
+    "adSettingsLink": "Nastavení reklam Google",
+    "retentionTitle": "Jak dlouho se data uchovávají",
+    "retentionText": "Google Analytics uchovává data spojená s prohlížečem 14 měsíců; potom zůstanou jen souhrnné přehledy. Vaše volba cookies platí 12 měsíců; potom, nebo když se změní účely, se web zeptá znovu.",
+    "basisTitle": "Právní základ",
+    "basisText": "Analytika, měření reklam a personalizace reklam: váš souhlas, který můžete kdykoli odvolat (čl. 6 odst. 1 písm. a) GDPR; ukládání ve vašem prohlížeči se řídí zákonem o elektronických komunikacích). Anonymní signály bez souhlasu: oprávněný zájem (čl. 6 odst. 1 písm. f) GDPR). Zapamatování motivu, jazyka a vaší volby cookies: nezbytné pro funkci, o kterou jste si řekli.",
+    "rightsTitle": "Vaše práva",
+    "rightsText": "Máte právo na přístup ke svým údajům, na jejich opravu nebo výmaz, na omezení zpracování, vznést námitku a kdykoli odvolat souhlas - odvoláním se smažou měřicí cookies tohoto webu. Web neví, kdo jste, proto napište na adresu výše a autor vám pomůže. Stížnost můžete podat také u Úřadu pro ochranu osobních údajů (ÚOOÚ).",
+    "uoouLink": "uoou.gov.cz",
+    "changeTitle": "Změna volby",
+    "changeText": "V nastavení cookies můžete každý účel zapnout nebo vypnout. Vypnutím účelu se smažou jeho cookies na tomto webu.",
+    "updated": "Naposledy upraveno: {date}"
   }
 }

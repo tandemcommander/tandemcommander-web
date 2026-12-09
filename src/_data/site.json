@@ -20,6 +20,13 @@
     "upgradeCommand": "winget upgrade --id PavelStupka.TandemCommander -e",
     "available": true
   },
+  "analytics": {
+    "measurementId": "G-9BR9PWC6ZB",
+    "consentVersion": 1,
+    "consentMonths": 12,
+    "hosts": ["tandemcommander.org", "www.tandemcommander.org"],
+    "policyUpdated": "2026-12-09"
+  },
   "author": {
     "name": "Pavel Stupka",
     "email": "pavel.stupka@gmail.com",

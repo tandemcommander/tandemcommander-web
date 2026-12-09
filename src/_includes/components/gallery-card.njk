@@ -14,7 +14,7 @@
 {#- The picture part alone - also used by the "What's new" panels (spec 012),
     so a novelty's picture is exactly the size of a gallery picture. -#}
 {%- macro galleryShots(scene, lang, opts = {}) -%}
-<div class="gallery-shots">
+<div class="gallery-shots" data-scene="{{ scene.id }}">
   {%- for theme, image in scene.images %}
   <a class="gallery-link{% if scene.themes.length > 1 %} gallery-link--{{ theme }}{% else %} gallery-link--any{% endif %}"
      href="{{ image.full }}"

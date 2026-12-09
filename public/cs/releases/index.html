@@ -31,13 +31,51 @@
 
 <script>(function(){try{var t=localStorage.getItem('tc-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
 
+<script id="tc-analytics" type="application/json">{"id":"G-9BR9PWC6ZB","hosts":["tandemcommander.org","www.tandemcommander.org"],"cv":1,"months":12,"lang":"cs","domain":"tandemcommander.org","version":"0.4.0","repo":"https://github.com/tandemcommander/tandemcommander"}</script>
+<script>(function(){try{
+/* Measurement bootstrap (spec 013-analytics-consent, contracts/measurement-events.md).
+   Inlined after the language routing, only when a measurement ID is configured.
+   Google consent mode, advanced: the tag loads at once with every signal from the
+   visitor's stored choice - or "denied" - so without consent it sends only
+   anonymous, cookieless pings. Nothing runs off the production hosts or on a page
+   that is being redirected to another language (research R4, R5). */
+if(window.tcRedirecting){return;}
+var cfgEl=document.getElementById('tc-analytics');if(!cfgEl){return;}
+var cfg=JSON.parse(cfgEl.textContent);
+var allowed=false;for(var i=0;i<cfg.hosts.length;i++){if(cfg.hosts[i]===location.hostname){allowed=true;}}
+if(!allowed||!cfg.id){return;}
+/* Stored choice (data-model §3): same version, younger than cfg.months months. */
+var choice=null;
+try{
+var c=JSON.parse(localStorage.getItem('tc-consent'));
+var m=c&&typeof c.at==='string'&&/^(\d{4})-(\d{2})-(\d{2})$/.exec(c.at);
+if(m&&c.v===cfg.cv&&typeof c.analytics==='boolean'&&typeof c.ads==='boolean'&&typeof c.personalization==='boolean'){
+var until=new Date(Date.UTC(+m[1],+m[2]-1+cfg.months,+m[3]));
+if(!isNaN(until.getTime())&&new Date().getTime()<until.getTime()){choice=c;}
+}
+}catch(e){choice=null;}
+/* Global Privacy Control without an explicit choice = refusal; Do Not Track is ignored. */
+var a=!!(choice&&choice.analytics),p=!!(choice&&choice.personalization),ads=!!(choice&&(choice.ads||p));
+var g=function(on){return on?'granted':'denied';};
+window.dataLayer=window.dataLayer||[];
+var gtag=window.gtag=function(){window.dataLayer.push(arguments);};
+gtag('consent','default',{analytics_storage:g(a),ad_storage:g(ads),ad_user_data:g(ads),ad_personalization:g(p)});
+gtag('set','ads_data_redaction',true);
+gtag('js',new Date());
+gtag('config',cfg.id,{page_language:cfg.lang,cookie_expires:31536000,allow_google_signals:false});
+var s=document.createElement('script');s.async=true;
+s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(cfg.id);
+document.head.appendChild(s);
+}catch(e){}})();
+</script>
 
 <link rel="preload" href="/fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/archivo-latin-ext-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 
 <link rel="stylesheet" href="/js/vendor/photoswipe/photoswipe.css">
-<link rel="stylesheet" href="/css/main.css?v=92f26f7e7f">
+<link rel="stylesheet" href="/css/main.css?v=fb6596c2ab">
 <script defer src="/js/main.js?v=5bce32de68" data-gallery-module="/js/gallery.js?v=ac511016ba"></script>
+<script defer src="/js/consent.js?v=1b9dd9c2fd"></script>
 </head>
 <body>
 <header class="site-header">
@@ -120,7 +158,7 @@
             <span class="release-highlight-text"><span class="mono">Alt+F1</span> / <span class="mono">Alt+F2</span> i lišta disků mají hned za Dokumenty skutečnou položku Plocha: otevře vaši složku Plochy jako běžnou složku, i když je přesměrovaná na OneDrive.</span>
           </li>
         </ul>
-        <details class="release-shots">
+        <details class="release-shots" data-version="0.4.0">
   <summary class="release-shots-toggle">Screenshoty této verze (13)</summary>
   <div class="release-shots-grid" data-release-shots>
     <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/main-window-light.7cac662486.webp"
@@ -266,7 +304,7 @@
             <a class="card-link card-link--inline" href="/cs/#rename-in-place">Ukázka →</a>
           </li>
         </ul>
-        <details class="release-shots">
+        <details class="release-shots" data-version="0.3.0">
   <summary class="release-shots-toggle">Screenshoty této verze (11)</summary>
   <div class="release-shots-grid" data-release-shots>
     <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/archive/0.3.0/main-window-light.ddd06d6c86.webp"
@@ -398,7 +436,7 @@
             <span class="release-highlight-text">Při prvním spuštění se nastavení zkopíruje na místo, které se už s verzí nemění; původní zůstane jako záloha. Návrat k verzi 0.1.x potom není podporován.</span>
           </li>
         </ul>
-        <details class="release-shots">
+        <details class="release-shots" data-version="0.2.0">
   <summary class="release-shots-toggle">Screenshoty této verze (7)</summary>
   <div class="release-shots-grid" data-release-shots>
     <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/archive/0.2.0/main-window-light.1fc286527f.webp"
@@ -534,7 +572,7 @@
             <span class="release-highlight-text">Heslo napsané přímo v adrese typu <span class="mono">ftp://user:password@server</span> se už neukládá do historie - dosud leželo v registru jako čitelný text. Dokument Markdown už sám od sebe neotevře webovou stránku.</span>
           </li>
         </ul>
-        <details class="release-shots">
+        <details class="release-shots" data-version="0.1.9">
   <summary class="release-shots-toggle">Screenshoty této verze (5)</summary>
   <div class="release-shots-grid" data-release-shots>
     <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/archive/0.1.9/main-window-light.1586d42126.webp"
@@ -601,7 +639,7 @@
             <span class="release-highlight-text">Microsoft Visual C++ runtime je nově přímo ve složce programu. Na čistém počítači se starší verze nainstalovaly, ale nespustily - to už neplatí.</span>
           </li>
         </ul>
-        <details class="release-shots">
+        <details class="release-shots" data-version="0.1.8">
   <summary class="release-shots-toggle">Screenshoty této verze (8)</summary>
   <div class="release-shots-grid" data-release-shots>
     <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/archive/0.1.8/main-window-light.de02912ab2.webp"
@@ -893,12 +931,56 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p class="footer-legal">tandemcommander.org · GPLv2 or later</p>
+      <p class="footer-legal">tandemcommander.org · GPLv2 or later · <a href="/cs/privacy/" class="footer-legal-link">Ochrana soukromí</a> · <button type="button" class="footer-legal-link" data-consent-open hidden>Nastavení cookies</button></p>
       <p class="footer-note">Svobodný software, vyvíjený otevřeně. Issues i pull requesty jsou vítány.</p>
     </div>
   </div>
 </footer>
 
+
+<section class="consent" id="consent" role="region" aria-labelledby="consent-title" hidden>
+  <h2 class="consent-title" id="consent-title">Cookies na tomto webu</h2>
+  <div class="consent-view" data-consent-view="banner">
+    <p class="consent-text">Pokud souhlasíte, použije tento web cookies Google Analytics a Google Ads, aby spočítal návštěvy a stažení a ukázal, které reklamy sem lidi přivádějí. Svou volbu můžete kdykoli změnit v „Nastavení cookies“ dole na každé stránce. <a href="/cs/privacy/">Ochrana soukromí</a></p>
+    <div class="consent-actions">
+      <button type="button" class="consent-btn" data-consent-action="accept">Přijmout vše</button>
+      <button type="button" class="consent-btn" data-consent-action="reject">Odmítnout vše</button>
+      <button type="button" class="consent-btn" data-consent-action="settings" aria-expanded="false" aria-controls="consent-settings">Nastavení</button>
+    </div>
+  </div>
+  <div class="consent-view" id="consent-settings" data-consent-view="settings" hidden>
+    <fieldset class="consent-options">
+      <legend class="visually-hidden">Vyberte, co smí web používat</legend>
+      <label class="consent-option">
+        <input type="checkbox" checked disabled>
+        <span class="consent-option-body"><span class="consent-option-name">Nezbytné <span class="consent-option-note">(vždy zapnuto)</span></span>
+        <span class="consent-option-text">Pamatuje si barevný motiv, jazyk a tuto volbu. Ukládá se jen ve vašem prohlížeči.</span></span>
+      </label>
+      <label class="consent-option">
+        <input type="checkbox" name="analytics">
+        <span class="consent-option-body"><span class="consent-option-name">Analytika</span>
+        <span class="consent-option-text">Počítá návštěvy, zobrazené stránky a stažení, aby bylo vidět, co funguje. (Google Analytics)</span></span>
+      </label>
+      <label class="consent-option">
+        <input type="checkbox" name="ads">
+        <span class="consent-option-body"><span class="consent-option-name">Měření reklam</span>
+        <span class="consent-option-text">Pozná, že návštěva přišla z reklamy tohoto webu, a připíše jí stažení. (Google Ads)</span></span>
+      </label>
+      <label class="consent-option">
+        <input type="checkbox" name="personalization">
+        <span class="consent-option-body"><span class="consent-option-name">Personalizace reklam</span>
+        <span class="consent-option-text">Umožní znovu ukázat reklamy tohoto webu na jiných webech lidem, kteří ho už navštívili (remarketing). Vyžaduje měření reklam.</span></span>
+      </label>
+    </fieldset>
+    <p class="consent-text consent-text--small"><a href="/cs/privacy/">Ochrana soukromí</a></p>
+    <div class="consent-actions">
+      <button type="button" class="consent-btn" data-consent-action="save">Uložit volbu</button>
+      <button type="button" class="consent-btn" data-consent-action="accept">Přijmout vše</button>
+      <button type="button" class="consent-btn" data-consent-action="reject">Odmítnout vše</button>
+      <button type="button" class="consent-btn consent-btn--quiet" data-consent-action="close">Zavřít</button>
+    </div>
+  </div>
+</section>
 
 </body>
 </html>

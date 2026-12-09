@@ -52,7 +52,7 @@
             {%- if item.scene %}
             {%- for theme, image in item.scene.images %}
             <a class="card-link card-link--inline{% if item.scene.themes.length > 1 %} gallery-link--{{ theme }}{% endif %}"
-               href="{{ image.full }}"
+               href="{{ image.full }}" data-scene="{{ item.scene.id }}"
                data-pswp-width="{{ image.width }}" data-pswp-height="{{ image.height }}"
                data-pswp-title="{{ item.scene.title[lang] }}" data-pswp-caption="{{ item.scene.caption[lang] }}"
                target="_blank" rel="noopener">{{ lang | t("whatsNew.seeIt") }}</a>

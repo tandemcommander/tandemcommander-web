@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ochrana soukromí - Tandem Commander</title>
+<meta name="description" content="Co web Tandem Commanderu ukládá ve vašem prohlížeči a co měří, kdo data dostává a jak změnit souhlas s cookies.">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A1424" media="(prefers-color-scheme: dark)">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://tandemcommander.org/cs/privacy/">
+<link rel="alternate" hreflang="en" href="https://tandemcommander.org/privacy/">
+<link rel="alternate" hreflang="cs" href="https://tandemcommander.org/cs/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://tandemcommander.org/privacy/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tandem Commander">
+<meta property="og:url" content="https://tandemcommander.org/cs/privacy/">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Ochrana soukromí - Tandem Commander">
+<meta property="og:description" content="Co web Tandem Commanderu ukládá ve vašem prohlížeči a co měří, kdo data dostává a jak změnit souhlas s cookies.">
+<meta property="og:image" content="https://tandemcommander.org/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tandem Commander - dvoupanelový správce souborů pro Windows">
+<meta name="twitter:card" content="summary_large_image">
+
+<script>(function(){try{var t=localStorage.getItem('tc-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+
+<script id="tc-analytics" type="application/json">{"id":"G-9BR9PWC6ZB","hosts":["tandemcommander.org","www.tandemcommander.org"],"cv":1,"months":12,"lang":"cs","domain":"tandemcommander.org","version":"0.4.0","repo":"https://github.com/tandemcommander/tandemcommander"}</script>
+<script>(function(){try{
+/* Measurement bootstrap (spec 013-analytics-consent, contracts/measurement-events.md).
+   Inlined after the language routing, only when a measurement ID is configured.
+   Google consent mode, advanced: the tag loads at once with every signal from the
+   visitor's stored choice - or "denied" - so without consent it sends only
+   anonymous, cookieless pings. Nothing runs off the production hosts or on a page
+   that is being redirected to another language (research R4, R5). */
+if(window.tcRedirecting){return;}
+var cfgEl=document.getElementById('tc-analytics');if(!cfgEl){return;}
+var cfg=JSON.parse(cfgEl.textContent);
+var allowed=false;for(var i=0;i<cfg.hosts.length;i++){if(cfg.hosts[i]===location.hostname){allowed=true;}}
+if(!allowed||!cfg.id){return;}
+/* Stored choice (data-model §3): same version, younger than cfg.months months. */
+var choice=null;
+try{
+var c=JSON.parse(localStorage.getItem('tc-consent'));
+var m=c&&typeof c.at==='string'&&/^(\d{4})-(\d{2})-(\d{2})$/.exec(c.at);
+if(m&&c.v===cfg.cv&&typeof c.analytics==='boolean'&&typeof c.ads==='boolean'&&typeof c.personalization==='boolean'){
+var until=new Date(Date.UTC(+m[1],+m[2]-1+cfg.months,+m[3]));
+if(!isNaN(until.getTime())&&new Date().getTime()<until.getTime()){choice=c;}
+}
+}catch(e){choice=null;}
+/* Global Privacy Control without an explicit choice = refusal; Do Not Track is ignored. */
+var a=!!(choice&&choice.analytics),p=!!(choice&&choice.personalization),ads=!!(choice&&(choice.ads||p));
+var g=function(on){return on?'granted':'denied';};
+window.dataLayer=window.dataLayer||[];
+var gtag=window.gtag=function(){window.dataLayer.push(arguments);};
+gtag('consent','default',{analytics_storage:g(a),ad_storage:g(ads),ad_user_data:g(ads),ad_personalization:g(p)});
+gtag('set','ads_data_redaction',true);
+gtag('js',new Date());
+gtag('config',cfg.id,{page_language:cfg.lang,cookie_expires:31536000,allow_google_signals:false});
+var s=document.createElement('script');s.async=true;
+s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(cfg.id);
+document.head.appendChild(s);
+}catch(e){}})();
+</script>
+
+<link rel="preload" href="/fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/archivo-latin-ext-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="/css/main.css?v=fb6596c2ab">
+<script defer src="/js/main.js?v=5bce32de68" data-gallery-module="/js/gallery.js?v=ac511016ba"></script>
+<script defer src="/js/consent.js?v=1b9dd9c2fd"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/cs/#top" class="brand">
+      <img src="/assets/tandem-commander-icon.svg" alt="" aria-hidden="true" class="brand-mark">
+      <span class="brand-name">Tandem <span class="brand-accent">Commander</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Hlavní">
+      <a href="/cs/#new" class="nav-link">Novinky</a>
+      <a href="/cs/#gallery" class="nav-link">Galerie</a>
+      <a href="/cs/#project" class="nav-link">Projekt</a>
+      <a href="/cs/#download" class="nav-link">Stažení</a>
+      <div class="theme-toggle" role="group" aria-label="Motiv">
+        <button type="button" class="theme-btn theme-btn--light" data-set-theme="light">Světlý</button>
+        <button type="button" class="theme-btn theme-btn--dark" data-set-theme="dark">Tmavý</button>
+      </div>
+      <nav class="lang-toggle" aria-label="Jazyk">
+        <a href="/privacy/" hreflang="en" lang="en" data-set-lang="en" class="lang-link">EN</a>
+        <a href="/cs/privacy/" hreflang="cs" lang="cs" data-set-lang="cs" class="lang-link" aria-current="true">CS</a>
+      </nav>
+    </nav>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Nabídka">
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+    </button>
+  </div>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Hlavní nabídka">
+    <a href="/cs/#new" class="mobile-link">Novinky</a>
+    <a href="/cs/#gallery" class="mobile-link">Galerie</a>
+    <a href="/cs/#project" class="mobile-link">Projekt</a>
+    <a href="/cs/#download" class="mobile-link">Stažení</a>
+    <div class="theme-toggle theme-toggle--mobile" role="group" aria-label="Motiv">
+      <button type="button" class="theme-btn theme-btn--light" data-set-theme="light">Světlý</button>
+      <button type="button" class="theme-btn theme-btn--dark" data-set-theme="dark">Tmavý</button>
+    </div>
+    <nav class="lang-toggle lang-toggle--mobile" aria-label="Jazyk">
+      <a href="/privacy/" hreflang="en" lang="en" data-set-lang="en" class="lang-link">EN</a>
+      <a href="/cs/privacy/" hreflang="cs" lang="cs" data-set-lang="cs" class="lang-link" aria-current="true">CS</a>
+    </nav>
+  </nav>
+</header>
+
+<main>
+<section id="top" class="section section--page">
+  <div class="section-inner section-inner--narrow">
+    <div class="section-head">
+      <p class="kicker">Soukromí</p>
+      <h1 class="section-title">Ochrana soukromí a cookies</h1>
+      <p class="section-lead">Co tento web ukládá ve vašem prohlížeči, co a proč měří a jak to můžete ovlivnit.</p>
+    </div>
+    <div class="prose privacy">
+      <h2>Kdo web provozuje</h2>
+      <p>Web tandemcommander.org provozuje Pavel Stupka, autor Tandem Commanderu, jako soukromá osoba; provozovatel je správcem údajů, o kterých je tu řeč. S čímkoli, co se týká vašich údajů, pište na <a href="mailto:pavel.stupka@gmail.com">pavel.stupka@gmail.com</a>.</p>
+
+      <h2>Co web dělá bez ptaní</h2>
+      <p>Když přepnete barevný motiv nebo jazyk, prohlížeč si volbu zapamatuje, aby další stránka vypadala stejně; stejně se pamatuje i vaše volba cookies. Tyto údaje zůstávají ve vašem prohlížeči a nikam se neposílají. Poskytovatel hostingu, Cloudflare, zpracovává technické údaje, například vaši IP adresu, aby stránky doručil, a vede souhrnné statistiky požadavků bez cookies.</p>
+      <h2>S vaším souhlasem</h2>
+      <p>Jen pokud to povolíte v nastavení cookies, a to zvlášť pro každý z těchto účelů:</p>
+      <dl class="privacy-purposes">
+        <dt>Analytika</dt>
+        <dd>Google Analytics počítá návštěvy, zobrazené stránky, jazyk stránky a kliknutí na stažení, na příkaz winget, na odkazy na GitHub a na snímky obrazovky. Používá cookies s náhodným identifikátorem, aby poznal opakovanou návštěvu. Web nikdy neposílá vaše jméno, e-mail ani jiné osobní údaje.</dd>
+        <dt>Měření reklam</dt>
+        <dd>Pokud jste přišli přes reklamu tohoto webu v Google Ads, uloží se identifikátor kliknutí, aby bylo možné stažení připsat té reklamě. Tak autor pozná, které reklamy se vyplatí platit.</dd>
+        <dt>Personalizace reklam</dt>
+        <dd>Google může váš prohlížeč zařadit do seznamu návštěvníků tohoto webu, aby vám reklamy webu mohl znovu ukázat na jiných webech (remarketing). Vyžaduje to i měření reklam.</dd>
+      </dl>
+
+      <h2>Bez vašeho souhlasu</h2>
+      <p>Značka Googlu se načte na každé stránce ještě předtím, než se rozhodnete. Dokud souhlas nedáte, a když ho odmítnete, posílá Googlu jen anonymní signály bez cookies a bez jakéhokoli identifikátoru: kterou stránku jste otevřeli, kdy, typ prohlížeče a že souhlas nebyl udělen. Google je používá jen souhrnně k odhadu návštěv a výsledků reklam, které nemohl změřit. Právním základem je oprávněný zájem autora znát dosah webu a jeho reklam; proti tomu můžete vznést námitku na adrese výše.</p>
+
+      <h2>Kdo data dostává</h2>
+      <p>Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Irsko), poskytovatel Google Analytics a Google Ads. Google může data zpracovávat i v USA prostřednictvím společnosti Google LLC, která je certifikována podle rámce EU-US Data Privacy Framework.</p>
+      <p><a href="https://policies.google.com/technologies/partner-sites?hl=cs">Jak Google používá data z webů, které využívají jeho služby</a></p>
+
+      <h2>Cookies a úložiště prohlížeče</h2>
+      <p>Vše, co tento web ukládá ve vašem prohlížeči nebo co dovoluje uložit Googlu:</p>
+      <div class="privacy-table-wrap">
+        <table class="privacy-table">
+          <thead>
+            <tr>
+              <th scope="col">Název</th>
+              <th scope="col">Kategorie</th>
+              <th scope="col">Účel</th>
+              <th scope="col">Typ · Ukládá</th>
+              <th scope="col">Doba uložení</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="mono">tc-theme</span></td>
+              <td>Nezbytné</td>
+              <td>Váš barevný motiv (světlý nebo tmavý), když si ho zvolíte.</td>
+              <td>úložiště prohlížeče · tento web</td>
+              <td>dokud ho neodstraníte</td>
+            </tr>
+            <tr>
+              <td><span class="mono">tc-lang</span></td>
+              <td>Nezbytné</td>
+              <td>Váš jazyk, když ho přepnete.</td>
+              <td>úložiště prohlížeče · tento web</td>
+              <td>dokud ho neodstraníte</td>
+            </tr>
+            <tr>
+              <td><span class="mono">tc-consent</span></td>
+              <td>Nezbytné</td>
+              <td>Vaše volba cookies a datum, kdy jste ji udělali.</td>
+              <td>úložiště prohlížeče · tento web</td>
+              <td>12 měsíců</td>
+            </tr>
+            <tr>
+              <td><span class="mono">_ga</span></td>
+              <td>Analytika</td>
+              <td>Pozná opakovanou návštěvu stejného prohlížeče pro Google Analytics (náhodný identifikátor).</td>
+              <td>cookie · Google</td>
+              <td>1 rok</td>
+            </tr>
+            <tr>
+              <td><span class="mono">_ga_&lt;ID&gt;</span></td>
+              <td>Analytika</td>
+              <td>Uchovává stav probíhající návštěvy pro Google Analytics.</td>
+              <td>cookie · Google</td>
+              <td>1 rok</td>
+            </tr>
+            <tr>
+              <td><span class="mono">_gcl_au</span></td>
+              <td>Měření reklam</td>
+              <td>Propojuje kliknutí na reklamu se stažením pro Google Ads.</td>
+              <td>cookie · Google</td>
+              <td>90 dní</td>
+            </tr>
+            <tr>
+              <td><span class="mono">_gcl_aw</span></td>
+              <td>Měření reklam</td>
+              <td>Ukládá identifikátor kliknutí na reklamu tohoto webu.</td>
+              <td>cookie · Google</td>
+              <td>90 dní</td>
+            </tr>
+            <tr>
+              <td><span class="mono">_gcl_*</span></td>
+              <td>Měření reklam</td>
+              <td>Další cookies Google Ads pro měření reklam.</td>
+              <td>cookie · Google</td>
+              <td>90 dní</td>
+            </tr>
+            <tr>
+              <td><span class="mono">Google (doubleclick.net, google.com)</span></td>
+              <td>Personalizace reklam</td>
+              <td>Ukládá je Google na vlastních doménách pro zobrazování personalizovaných reklam (remarketing).</td>
+              <td>cookies Googlu · Google</td>
+              <td>určuje Google</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Cookies, které Google ukládá na vlastních doménách, spravuje Google; personalizaci reklam můžete nastavit ve svém nastavení reklam Google. <a href="https://adssettings.google.com/">Nastavení reklam Google</a></p>
+
+      <h2>Jak dlouho se data uchovávají</h2>
+      <p>Google Analytics uchovává data spojená s prohlížečem 14 měsíců; potom zůstanou jen souhrnné přehledy. Vaše volba cookies platí 12 měsíců; potom, nebo když se změní účely, se web zeptá znovu.</p>
+
+      <h2>Právní základ</h2>
+      <p>Analytika, měření reklam a personalizace reklam: váš souhlas, který můžete kdykoli odvolat (čl. 6 odst. 1 písm. a) GDPR; ukládání ve vašem prohlížeči se řídí zákonem o elektronických komunikacích). Anonymní signály bez souhlasu: oprávněný zájem (čl. 6 odst. 1 písm. f) GDPR). Zapamatování motivu, jazyka a vaší volby cookies: nezbytné pro funkci, o kterou jste si řekli.</p>
+
+      <h2>Vaše práva</h2>
+      <p>Máte právo na přístup ke svým údajům, na jejich opravu nebo výmaz, na omezení zpracování, vznést námitku a kdykoli odvolat souhlas - odvoláním se smažou měřicí cookies tohoto webu. Web neví, kdo jste, proto napište na adresu výše a autor vám pomůže. Stížnost můžete podat také u Úřadu pro ochranu osobních údajů (ÚOOÚ). <a href="https://uoou.gov.cz/">uoou.gov.cz</a></p>
+      <h2>Změna volby</h2>
+      <p>V nastavení cookies můžete každý účel zapnout nebo vypnout. Vypnutím účelu se smažou jeho cookies na tomto webu.</p>
+      <p><button type="button" class="btn btn--secondary" data-consent-open hidden>Nastavení cookies</button></p>
+
+      <p class="privacy-updated">Naposledy upraveno: 9. prosince 2026</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="brand brand--footer">
+          <img src="/assets/tandem-commander-icon.svg" alt="" aria-hidden="true" class="brand-mark">
+          <span class="brand-name">Tandem <span class="brand-accent">Commander</span></span>
+        </div>
+        <p class="footer-tagline">Rychlý dvoupanelový správce souborů pro Windows, ovládaný především klávesnicí.</p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">Program</p>
+        <a href="/cs/#new" class="footer-link">Novinky</a>
+        <a href="/cs/#gallery" class="footer-link">Galerie</a>
+        <a href="/cs/#project" class="footer-link">Projekt</a>
+        <a href="/cs/#download" class="footer-link">Stažení</a>
+        <a href="/cs/releases/" class="footer-link">Historie vydání</a>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">Zdrojový kód</p>
+        <a href="https://github.com/tandemcommander/tandemcommander" class="footer-link">GitHub</a>
+        <a href="https://github.com/tandemcommander/tandemcommander/issues" class="footer-link">Issues</a>
+        <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html" class="footer-link">Licence GPLv2</a>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">Kontakt</p>
+        <span class="footer-plain">Pavel Stupka</span>
+        <a href="mailto:pavel.stupka@gmail.com" class="footer-link">pavel.stupka@gmail.com</a>
+        <a href="https://www.linkedin.com/in/pavelstupka/" class="footer-link">LinkedIn</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-legal">tandemcommander.org · GPLv2 or later · <a href="/cs/privacy/" class="footer-legal-link">Ochrana soukromí</a> · <button type="button" class="footer-legal-link" data-consent-open hidden>Nastavení cookies</button></p>
+      <p class="footer-note">Svobodný software, vyvíjený otevřeně. Issues i pull requesty jsou vítány.</p>
+    </div>
+  </div>
+</footer>
+
+
+<section class="consent" id="consent" role="region" aria-labelledby="consent-title" hidden>
+  <h2 class="consent-title" id="consent-title">Cookies na tomto webu</h2>
+  <div class="consent-view" data-consent-view="banner">
+    <p class="consent-text">Pokud souhlasíte, použije tento web cookies Google Analytics a Google Ads, aby spočítal návštěvy a stažení a ukázal, které reklamy sem lidi přivádějí. Svou volbu můžete kdykoli změnit v „Nastavení cookies“ dole na každé stránce. <a href="/cs/privacy/">Ochrana soukromí</a></p>
+    <div class="consent-actions">
+      <button type="button" class="consent-btn" data-consent-action="accept">Přijmout vše</button>
+      <button type="button" class="consent-btn" data-consent-action="reject">Odmítnout vše</button>
+      <button type="button" class="consent-btn" data-consent-action="settings" aria-expanded="false" aria-controls="consent-settings">Nastavení</button>
+    </div>
+  </div>
+  <div class="consent-view" id="consent-settings" data-consent-view="settings" hidden>
+    <fieldset class="consent-options">
+      <legend class="visually-hidden">Vyberte, co smí web používat</legend>
+      <label class="consent-option">
+        <input type="checkbox" checked disabled>
+        <span class="consent-option-body"><span class="consent-option-name">Nezbytné <span class="consent-option-note">(vždy zapnuto)</span></span>
+        <span class="consent-option-text">Pamatuje si barevný motiv, jazyk a tuto volbu. Ukládá se jen ve vašem prohlížeči.</span></span>
+      </label>
+      <label class="consent-option">
+        <input type="checkbox" name="analytics">
+        <span class="consent-option-body"><span class="consent-option-name">Analytika</span>
+        <span class="consent-option-text">Počítá návštěvy, zobrazené stránky a stažení, aby bylo vidět, co funguje. (Google Analytics)</span></span>
+      </label>
+      <label class="consent-option">
+        <input type="checkbox" name="ads">
+        <span class="consent-option-body"><span class="consent-option-name">Měření reklam</span>
+        <span class="consent-option-text">Pozná, že návštěva přišla z reklamy tohoto webu, a připíše jí stažení. (Google Ads)</span></span>
+      </label>
+      <label class="consent-option">
+        <input type="checkbox" name="personalization">
+        <span class="consent-option-body"><span class="consent-option-name">Personalizace reklam</span>
+        <span class="consent-option-text">Umožní znovu ukázat reklamy tohoto webu na jiných webech lidem, kteří ho už navštívili (remarketing). Vyžaduje měření reklam.</span></span>
+      </label>
+    </fieldset>
+    <p class="consent-text consent-text--small"><a href="/cs/privacy/">Ochrana soukromí</a></p>
+    <div class="consent-actions">
+      <button type="button" class="consent-btn" data-consent-action="save">Uložit volbu</button>
+      <button type="button" class="consent-btn" data-consent-action="accept">Přijmout vše</button>
+      <button type="button" class="consent-btn" data-consent-action="reject">Odmítnout vše</button>
+      <button type="button" class="consent-btn consent-btn--quiet" data-consent-action="close">Zavřít</button>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

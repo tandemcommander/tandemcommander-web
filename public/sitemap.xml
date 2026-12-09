@@ -36,4 +36,22 @@
     <xhtml:link rel="alternate" hreflang="cs" href="https://tandemcommander.org/cs/releases/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tandemcommander.org/releases/"/>
   </url>
+  <url>
+    <loc>https://tandemcommander.org/privacy/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tandemcommander.org/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tandemcommander.org/cs/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tandemcommander.org/privacy/"/>
+  </url>
+  <url>
+    <loc>https://tandemcommander.org/cs/privacy/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tandemcommander.org/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tandemcommander.org/cs/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tandemcommander.org/privacy/"/>
+  </url>
 </urlset>

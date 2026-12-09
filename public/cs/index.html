@@ -31,13 +31,51 @@
 
 <script>(function(){try{var t=localStorage.getItem('tc-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
 
+<script id="tc-analytics" type="application/json">{"id":"G-9BR9PWC6ZB","hosts":["tandemcommander.org","www.tandemcommander.org"],"cv":1,"months":12,"lang":"cs","domain":"tandemcommander.org","version":"0.4.0","repo":"https://github.com/tandemcommander/tandemcommander"}</script>
+<script>(function(){try{
+/* Measurement bootstrap (spec 013-analytics-consent, contracts/measurement-events.md).
+   Inlined after the language routing, only when a measurement ID is configured.
+   Google consent mode, advanced: the tag loads at once with every signal from the
+   visitor's stored choice - or "denied" - so without consent it sends only
+   anonymous, cookieless pings. Nothing runs off the production hosts or on a page
+   that is being redirected to another language (research R4, R5). */
+if(window.tcRedirecting){return;}
+var cfgEl=document.getElementById('tc-analytics');if(!cfgEl){return;}
+var cfg=JSON.parse(cfgEl.textContent);
+var allowed=false;for(var i=0;i<cfg.hosts.length;i++){if(cfg.hosts[i]===location.hostname){allowed=true;}}
+if(!allowed||!cfg.id){return;}
+/* Stored choice (data-model §3): same version, younger than cfg.months months. */
+var choice=null;
+try{
+var c=JSON.parse(localStorage.getItem('tc-consent'));
+var m=c&&typeof c.at==='string'&&/^(\d{4})-(\d{2})-(\d{2})$/.exec(c.at);
+if(m&&c.v===cfg.cv&&typeof c.analytics==='boolean'&&typeof c.ads==='boolean'&&typeof c.personalization==='boolean'){
+var until=new Date(Date.UTC(+m[1],+m[2]-1+cfg.months,+m[3]));
+if(!isNaN(until.getTime())&&new Date().getTime()<until.getTime()){choice=c;}
+}
+}catch(e){choice=null;}
+/* Global Privacy Control without an explicit choice = refusal; Do Not Track is ignored. */
+var a=!!(choice&&choice.analytics),p=!!(choice&&choice.personalization),ads=!!(choice&&(choice.ads||p));
+var g=function(on){return on?'granted':'denied';};
+window.dataLayer=window.dataLayer||[];
+var gtag=window.gtag=function(){window.dataLayer.push(arguments);};
+gtag('consent','default',{analytics_storage:g(a),ad_storage:g(ads),ad_user_data:g(ads),ad_personalization:g(p)});
+gtag('set','ads_data_redaction',true);
+gtag('js',new Date());
+gtag('config',cfg.id,{page_language:cfg.lang,cookie_expires:31536000,allow_google_signals:false});
+var s=document.createElement('script');s.async=true;
+s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(cfg.id);
+document.head.appendChild(s);
+}catch(e){}})();
+</script>
 
 <link rel="preload" href="/fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/archivo-latin-ext-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 
 <link rel="stylesheet" href="/js/vendor/photoswipe/photoswipe.css">
-<link rel="stylesheet" href="/css/main.css?v=92f26f7e7f">
+<link rel="stylesheet" href="/css/main.css?v=fb6596c2ab">
 <script defer src="/js/main.js?v=5bce32de68" data-gallery-module="/js/gallery.js?v=ac511016ba"></script>
+<script defer src="/js/consent.js?v=1b9dd9c2fd"></script>
 </head>
 <body>
 <header class="site-header">
@@ -135,7 +173,7 @@
           <h3 class="showcase-title">Hranaté, nebo oblé záložky</h3>
           <p class="showcase-body">Záložky panelů mohou být hranaté, nebo oblé - vyberte si, co vám vyhovuje, v Konfiguraci ▸ Vzhled ▸ Styl záložek. Nově jsou výchozí hranaté a aktivní záložka plynule přechází do řádku s cestou.</p>
         </div>
-        <div class="gallery-shots">
+        <div class="gallery-shots" data-scene="panel-tabs">
   <a class="gallery-link gallery-link--any"
      href="/assets/gallery/panel-tabs-light.ff0f5c57bd.webp"
      data-pswp-width="1200" data-pswp-height="800"
@@ -170,7 +208,7 @@
         </ul>
       </section>
     </div>
-    <details class="release-shots release-shots--home">
+    <details class="release-shots release-shots--home" data-version="0.4.0">
   <summary class="release-shots-toggle">Screenshoty této verze (13)</summary>
   <div class="release-shots-grid" data-release-shots>
     <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/main-window-light.7cac662486.webp"
@@ -297,7 +335,7 @@
     <h3 class="gallery-title">Dva panely, spousta záložek</h3>
     <p class="gallery-text">Zdroj vlevo, cíl vpravo - a každý panel drží několik adresářů otevřených v záložkách.</p>
   </figcaption>
-  <div class="gallery-shots">
+  <div class="gallery-shots" data-scene="main-window">
   <a class="gallery-link gallery-link--any"
      href="/assets/gallery/main-window-light.7cac662486.webp"
      data-pswp-width="1200" data-pswp-height="800"
@@ -323,7 +361,7 @@
     <h3 class="gallery-title">Tmavý motiv</h3>
     <p class="gallery-text">Stejné rozložení i hustota informací, pro ty, koho ve dvě ráno přestaly bavit bílé obdélníky :)</p>
   </figcaption>
-  <div class="gallery-shots">
+  <div class="gallery-shots" data-scene="dark-theme">
   <a class="gallery-link gallery-link--any"
      href="/assets/gallery/dark-theme-dark.627ecdd4ee.webp"
      data-pswp-width="1200" data-pswp-height="800"
@@ -349,7 +387,7 @@
     <h3 class="gallery-title">Ikony Fluent 2, nebo ty klasické</h3>
     <p class="gallery-text">Výchozí jsou ikony Fluent 2 s tmavými variantami. Zvolte zde Classic a původní ikony Salamanderu jsou zpět hned, bez restartu.</p>
   </figcaption>
-  <div class="gallery-shots">
+  <div class="gallery-shots" data-scene="icon-style">
   <a class="gallery-link gallery-link--any"
      href="/assets/gallery/icon-style-light.4cdf1291d9.webp"
      data-pswp-width="1200" data-pswp-height="800"
@@ -375,7 +413,7 @@
     <h3 class="gallery-title">Záložky hranaté, nebo oblé</h3>
     <p class="gallery-text">Hranaté, nebo oblé záložky - vyberte si, co vám vyhovuje - každá s ikonou podle obsahu. Prostřední tlačítko otevře složku v záložce na pozadí.</p>
   </figcaption>
-  <div class="gallery-shots">
+  <div class="gallery-shots" data-scene="panel-tabs">
   <a class="gallery-link gallery-link--any"
      href="/assets/gallery/panel-tabs-light.ff0f5c57bd.webp"
      data-pswp-width="1200" data-pswp-height="800"
@@ -401,7 +439,7 @@
     <h3 class="gallery-title">Rychlé hledání ukáže jen shody</h3>
     <p class="gallery-text">Napište část názvu - tady „chat“ - a panel ponechá jen odpovídající položky, jemně podbarvené, s počtem shod v řádku s cestou.</p>
   </figcaption>
-  <div class="gallery-shots">
+  <div class="gallery-shots" data-scene="quick-search">
   <a class="gallery-link gallery-link--any"
      href="/assets/gallery/quick-search-light.2499dab378.webp"
      data-pswp-width="1200" data-pswp-height="800"
@@ -427,7 +465,7 @@
     <h3 class="gallery-title">Aktualizace podle vás</h3>
     <p class="gallery-text">Když vyjde nová verze: jen upozornění, stažení s nabídkou instalace (výchozí), nebo instalace hned po stažení.</p>
   </figcaption>
-  <div class="gallery-shots">
+  <div class="gallery-shots" data-scene="update-settings">
   <a class="gallery-link gallery-link--any"
      href="/assets/gallery/update-settings-light.758e7f0f90.webp"
      data-pswp-width="1200" data-pswp-height="800"
@@ -453,7 +491,7 @@
     <h3 class="gallery-title">Zkratky záložek po svém</h3>
     <p class="gallery-text">Stránka Záložky v Konfiguraci: zapněte zkratky jako v prohlížeči - Ctrl+T, Ctrl+W, Ctrl+Page Down / Up - a mějte všechny zkratky záložek na očích.</p>
   </figcaption>
-  <div class="gallery-shots">
+  <div class="gallery-shots" data-scene="tabs-configuration">
   <a class="gallery-link gallery-link--any"
      href="/assets/gallery/tabs-configuration-light.4e0f36c2b8.webp"
      data-pswp-width="1200" data-pswp-height="800"
@@ -479,7 +517,7 @@
     <h3 class="gallery-title">Přejmenování přímo v panelu</h3>
     <p class="gallery-text">Shift+F6 otevře editaci nad názvem pod kurzorem, označený je název bez přípony. Enter přejmenuje, Esc zruší.</p>
   </figcaption>
-  <div class="gallery-shots">
+  <div class="gallery-shots" data-scene="rename-in-place">
   <a class="gallery-link gallery-link--any"
      href="/assets/gallery/rename-in-place-light.183f07916b.webp"
      data-pswp-width="1200" data-pswp-height="800"
@@ -505,7 +543,7 @@
     <h3 class="gallery-title">Prohlížeč kódu</h3>
     <p class="gallery-text">F3 na zdrojovém souboru: zvýraznění syntaxe pro více než 200 formátů ve dvanácti barevných schématech.</p>
   </figcaption>
-  <div class="gallery-shots">
+  <div class="gallery-shots" data-scene="code-viewer">
   <a class="gallery-link gallery-link--any"
      href="/assets/gallery/code-viewer-light.8eadef385d.webp"
      data-pswp-width="1100" data-pswp-height="760"
@@ -531,7 +569,7 @@
     <h3 class="gallery-title">Markdown na F3</h3>
     <p class="gallery-text">Nadpisy, seznamy, tabulky a bloky kódu místo surového značkování - vykreslené, rolovatelné, jen pro čtení.</p>
   </figcaption>
-  <div class="gallery-shots">
+  <div class="gallery-shots" data-scene="markdown-viewer">
   <a class="gallery-link gallery-link--any"
      href="/assets/gallery/markdown-viewer-light.084f2e5b14.webp"
      data-pswp-width="1100" data-pswp-height="760"
@@ -557,7 +595,7 @@
     <h3 class="gallery-title">Unicode a dlouhé cesty</h3>
     <p class="gallery-text">Názvy s diakritikou, řecké, japonské i emoji - a cesta výrazně za starým limitem 260 znaků.</p>
   </figcaption>
-  <div class="gallery-shots">
+  <div class="gallery-shots" data-scene="unicode-long-paths">
   <a class="gallery-link gallery-link--any"
      href="/assets/gallery/unicode-long-paths-light.3f1dc756f6.webp"
      data-pswp-width="1200" data-pswp-height="800"
@@ -583,7 +621,7 @@
     <h3 class="gallery-title">Náhledy bez čekání</h3>
     <p class="gallery-text">Složka fotek se naplní naráz a snímky pořízené na výšku se zobrazí správně otočené.</p>
   </figcaption>
-  <div class="gallery-shots">
+  <div class="gallery-shots" data-scene="thumbnails">
   <a class="gallery-link gallery-link--any"
      href="/assets/gallery/thumbnails-light.f56e8ac46f.webp"
      data-pswp-width="1200" data-pswp-height="800"
@@ -609,7 +647,7 @@
     <h3 class="gallery-title">Shell podle vaší volby</h3>
     <p class="gallery-text">Příkazový řádek, PowerShell 7, Windows Terminal, Git Bash nebo vlastní program - na jednu klávesu.</p>
   </figcaption>
-  <div class="gallery-shots">
+  <div class="gallery-shots" data-scene="command-shell">
   <a class="gallery-link gallery-link--any"
      href="/assets/gallery/command-shell-light.5a30450fdb.webp"
      data-pswp-width="1200" data-pswp-height="800"
@@ -779,12 +817,56 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p class="footer-legal">tandemcommander.org · GPLv2 or later</p>
+      <p class="footer-legal">tandemcommander.org · GPLv2 or later · <a href="/cs/privacy/" class="footer-legal-link">Ochrana soukromí</a> · <button type="button" class="footer-legal-link" data-consent-open hidden>Nastavení cookies</button></p>
       <p class="footer-note">Svobodný software, vyvíjený otevřeně. Issues i pull requesty jsou vítány.</p>
     </div>
   </div>
 </footer>
 
+
+<section class="consent" id="consent" role="region" aria-labelledby="consent-title" hidden>
+  <h2 class="consent-title" id="consent-title">Cookies na tomto webu</h2>
+  <div class="consent-view" data-consent-view="banner">
+    <p class="consent-text">Pokud souhlasíte, použije tento web cookies Google Analytics a Google Ads, aby spočítal návštěvy a stažení a ukázal, které reklamy sem lidi přivádějí. Svou volbu můžete kdykoli změnit v „Nastavení cookies“ dole na každé stránce. <a href="/cs/privacy/">Ochrana soukromí</a></p>
+    <div class="consent-actions">
+      <button type="button" class="consent-btn" data-consent-action="accept">Přijmout vše</button>
+      <button type="button" class="consent-btn" data-consent-action="reject">Odmítnout vše</button>
+      <button type="button" class="consent-btn" data-consent-action="settings" aria-expanded="false" aria-controls="consent-settings">Nastavení</button>
+    </div>
+  </div>
+  <div class="consent-view" id="consent-settings" data-consent-view="settings" hidden>
+    <fieldset class="consent-options">
+      <legend class="visually-hidden">Vyberte, co smí web používat</legend>
+      <label class="consent-option">
+        <input type="checkbox" checked disabled>
+        <span class="consent-option-body"><span class="consent-option-name">Nezbytné <span class="consent-option-note">(vždy zapnuto)</span></span>
+        <span class="consent-option-text">Pamatuje si barevný motiv, jazyk a tuto volbu. Ukládá se jen ve vašem prohlížeči.</span></span>
+      </label>
+      <label class="consent-option">
+        <input type="checkbox" name="analytics">
+        <span class="consent-option-body"><span class="consent-option-name">Analytika</span>
+        <span class="consent-option-text">Počítá návštěvy, zobrazené stránky a stažení, aby bylo vidět, co funguje. (Google Analytics)</span></span>
+      </label>
+      <label class="consent-option">
+        <input type="checkbox" name="ads">
+        <span class="consent-option-body"><span class="consent-option-name">Měření reklam</span>
+        <span class="consent-option-text">Pozná, že návštěva přišla z reklamy tohoto webu, a připíše jí stažení. (Google Ads)</span></span>
+      </label>
+      <label class="consent-option">
+        <input type="checkbox" name="personalization">
+        <span class="consent-option-body"><span class="consent-option-name">Personalizace reklam</span>
+        <span class="consent-option-text">Umožní znovu ukázat reklamy tohoto webu na jiných webech lidem, kteří ho už navštívili (remarketing). Vyžaduje měření reklam.</span></span>
+      </label>
+    </fieldset>
+    <p class="consent-text consent-text--small"><a href="/cs/privacy/">Ochrana soukromí</a></p>
+    <div class="consent-actions">
+      <button type="button" class="consent-btn" data-consent-action="save">Uložit volbu</button>
+      <button type="button" class="consent-btn" data-consent-action="accept">Přijmout vše</button>
+      <button type="button" class="consent-btn" data-consent-action="reject">Odmítnout vše</button>
+      <button type="button" class="consent-btn consent-btn--quiet" data-consent-action="close">Zavřít</button>
+    </div>
+  </div>
+</section>
 
 </body>
 </html>

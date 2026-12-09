@@ -1,0 +1,109 @@
+---
+layout: layout.njk
+pagination:
+  data: languages
+  size: 1
+  alias: pageLang
+permalink: "{{ pageLang.url }}privacy/"
+pagePath: "privacy/"
+metaKey: metaPrivacy
+eleventyComputed:
+  lang: "{{ pageLang.code }}"
+---
+{#- Privacy policy (spec 013-analytics-consent, contracts/privacy-page.md) -
+    one template for every language. The measurement sections and the
+    measurement rows of the storage table appear only when a measurement ID
+    is configured (FR-020); the controller comes from site.author, the table
+    from _data/storage.js (kept true to the code by a test, FR-019). -#}
+{%- set on = analytics.enabled -%}
+{%- set email -%}<a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>{%- endset -%}
+{% include "sections/header.njk" %}
+<main>
+<section id="top" class="section section--page">
+  <div class="section-inner section-inner--narrow">
+    <div class="section-head">
+      <p class="kicker">{{ lang | t("privacy.kicker") }}</p>
+      <h1 class="section-title">{{ lang | t("privacy.pageTitle") }}</h1>
+      <p class="section-lead">{{ lang | t("privacy.pageLead") }}</p>
+    </div>
+    <div class="prose privacy">
+      <h2>{{ lang | t("privacy.whoTitle") }}</h2>
+      <p>{{ lang | t("privacy.whoText") | escape | replace("{name}", site.author.name | escape) | replace("{email}", email) | safe }}</p>
+
+      <h2>{{ lang | t("privacy.basicTitle") }}</h2>
+      <p>{{ lang | t("privacy.basicText") }}</p>
+      {%- if not on %}
+      <p>{{ lang | t("privacy.offText") }}</p>
+      {%- endif %}
+
+      {%- if on %}
+      <h2>{{ lang | t("privacy.consentTitle") }}</h2>
+      <p>{{ lang | t("privacy.consentIntro") }}</p>
+      <dl class="privacy-purposes">
+        {%- for cat in ["analytics", "ads", "personalization"] %}
+        <dt>{{ lang | t("consent." + cat) }}</dt>
+        <dd>{{ lang | t("privacy." + cat + "Text") }}</dd>
+        {%- endfor %}
+      </dl>
+
+      <h2>{{ lang | t("privacy.pingsTitle") }}</h2>
+      <p>{{ lang | t("privacy.pingsText") }}</p>
+
+      <h2>{{ lang | t("privacy.recipientsTitle") }}</h2>
+      <p>{{ lang | t("privacy.recipientsText") }}</p>
+      <p><a href="https://policies.google.com/technologies/partner-sites?hl={{ lang }}">{{ lang | t("privacy.googleLink") }}</a></p>
+      {%- endif %}
+
+      <h2>{{ lang | t("privacy.storageTitle") }}</h2>
+      <p>{{ lang | t("privacy.storageIntro") }}</p>
+      <div class="privacy-table-wrap">
+        <table class="privacy-table">
+          <thead>
+            <tr>
+              <th scope="col">{{ lang | t("privacy.colName") }}</th>
+              <th scope="col">{{ lang | t("privacy.colCategory") }}</th>
+              <th scope="col">{{ lang | t("privacy.colPurpose") }}</th>
+              <th scope="col">{{ lang | t("privacy.colKind") }} · {{ lang | t("privacy.colProvider") }}</th>
+              <th scope="col">{{ lang | t("privacy.colLifetime") }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- for item in storage %}
+            {%- if on or item.category == "necessary" %}
+            <tr>
+              <td><span class="mono">{{ item.name }}</span></td>
+              <td>{{ lang | t("privacy.category." + item.category) }}</td>
+              <td>{{ lang | t("privacy.storage." + item.purposeKey) }}</td>
+              <td>{{ lang | t("privacy.kind." + item.kind) }} · {{ lang | t("privacy.provider." + item.provider) }}</td>
+              <td>{{ lang | t("privacy.lifetime." + item.lifetimeKey) }}</td>
+            </tr>
+            {%- endif %}
+            {%- endfor %}
+          </tbody>
+        </table>
+      </div>
+      {%- if on %}
+      <p>{{ lang | t("privacy.storageNote") }} <a href="https://adssettings.google.com/">{{ lang | t("privacy.adSettingsLink") }}</a></p>
+
+      <h2>{{ lang | t("privacy.retentionTitle") }}</h2>
+      <p>{{ lang | t("privacy.retentionText") }}</p>
+
+      <h2>{{ lang | t("privacy.basisTitle") }}</h2>
+      <p>{{ lang | t("privacy.basisText") }}</p>
+      {%- endif %}
+
+      <h2>{{ lang | t("privacy.rightsTitle") }}</h2>
+      <p>{{ lang | t("privacy.rightsText") }} <a href="https://uoou.gov.cz/">{{ lang | t("privacy.uoouLink") }}</a></p>
+
+      {%- if on %}
+      <h2>{{ lang | t("privacy.changeTitle") }}</h2>
+      <p>{{ lang | t("privacy.changeText") }}</p>
+      <p><button type="button" class="btn btn--secondary" data-consent-open hidden>{{ lang | t("footer.cookieSettings") }}</button></p>
+      {%- endif %}
+
+      <p class="privacy-updated">{{ lang | t("privacy.updated") | replace("{date}", analytics.policyUpdated | releaseDate(pageLang.intl)) }}</p>
+    </div>
+  </div>
+</section>
+</main>
+{% include "sections/footer.njk" %}

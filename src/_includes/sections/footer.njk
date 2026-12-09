@@ -33,7 +33,8 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p class="footer-legal">{{ site.domain }} · {{ site.license }}</p>
+      <p class="footer-legal">{{ site.domain }} · {{ site.license }} · <a href="{{ locale.url }}privacy/" class="footer-legal-link">{{ lang | t("footer.privacy") }}</a>
+        {%- if analytics.enabled %} · <button type="button" class="footer-legal-link" data-consent-open hidden>{{ lang | t("footer.cookieSettings") }}</button>{% endif %}</p>
       <p class="footer-note">{{ lang | t("footer.note") }}</p>
     </div>
   </div>

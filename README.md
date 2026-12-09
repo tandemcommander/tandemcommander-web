@@ -16,13 +16,19 @@ src/                           # SOURCES - this is what you edit
   cs/index.njk                 # Czech page (/cs/) - same sections, lang: cs
   pad.njk                      # PAD file (/pad.xml) - machine-readable listing for software catalogs
   _includes/
-    layout.njk                 # <head> (meta/SEO/OG/hreflang), fonts, theme + language bootstrap
+    layout.njk                 # <head> (meta/SEO/OG/hreflang), fonts, theme + language bootstrap,
+                               #   measurement bootstrap + consent box when analytics is on
     sections/                  # one file per page section (header, hero, …); no hardcoded text
+    components/consent.njk     # cookie consent box (spec 013)
+    scripts/analytics-head.js  # inline <head> script: Google consent defaults + tag (spec 013)
+  pages/privacy.njk            # privacy policy (/privacy/, /cs/privacy/)
   _data/
     site.json                  # single source of shared values: version, URLs, contact,
                                #   installer size in bytes (written by `release:apply`)
     releases.js                # release records for the templates (loads + validates content/releases)
     pages.json                 # page paths per language - drives the generated sitemap
+    analytics.js               # derived measurement config (ID check, TC_ANALYTICS_ID override)
+    storage.js                 # everything the site stores in the browser - privacy-page table
     installer.js               # derived installer file name + download URL (the only place
                                #   these strings are built - used by the page and the PAD file)
     pad.js                     # derived PAD values: release-date split, file sizes, changelog
@@ -31,6 +37,7 @@ src/                           # SOURCES - this is what you edit
                                #   same keys everywhere (enforced at build time)
   css/main.css                 # design tokens (light/dark), all styles, responsive rules
   js/main.js                   # theme + language switcher + mobile (hamburger) menu
+  js/consent.js                # consent box, cookie settings, measurement events (spec 013)
   assets/                      # logos, screenshots, og-image, app icons
   fonts/                       # Archivo + IBM Plex Mono (latin + latin-ext), self-hosted (SIL OFL)
   root/                        # files copied to the site root (404, robots, sitemap,
@@ -43,7 +50,7 @@ lib/content.js                 # loading + validation of content/ - shared by bu
 tools/release/                 # website release procedure: release.mjs (facts | apply | status |
                                #   scan | verify | check), changelog.mjs, status.mjs, scan.mjs,
                                #   verify.mjs, DIGEST-STYLE.md (editorial rules for digests)
-tests/                         # node --test - pure logic only (npm test)
+tests/                         # node --test - logic + in-memory builds (npm test)
 .claude/skills/tandem-new-version/  # /tandem-new-version <version> - the assisted release procedure
 
 public/                        # GENERATED output - never edit by hand
@@ -209,6 +216,29 @@ compatibility claim. This rule applies unchanged to every future Windows release
 actual version has no PAD 4.0 token, it is `WinOther` plus accurate system requirements.
 
 To list the program on a new catalog, hand it the URL above - no other data entry needed.
+
+## Analytics and consent
+
+Google Analytics 4 with Google's consent mode (advanced), the site's own cookie box and a
+privacy policy - spec [`specs/013-analytics-consent/`](specs/013-analytics-consent/).
+
+- **One switch**: `site.json` → `analytics.measurementId`. Empty = no box, no "Cookie
+  settings", no measurement code anywhere (the privacy page then lists only the necessary
+  storage). The Google tag loads only on the hosts in `analytics.hosts` - never on
+  localhost or preview addresses, where the box still works for testing.
+- **Try it locally**: `TC_ANALYTICS_ID=G-TEST0000 npm run dev` (the environment overrides
+  the ID; nothing is sent to Google from localhost).
+- **Measured**: page views with `page_language`; key events `download_installer`,
+  `download_portable`, `winget_copy`; informational `github_click`, `gallery_open`,
+  `release_shots_open`. Download clicks are recognised by URL, so new download links are
+  measured without extra markup.
+- **When purposes or services change** (a new tool, a new kind of data): raise
+  `analytics.consentVersion` (every visitor is asked again), update `policyUpdated`, the
+  texts under `privacy.*` and, for new storage items, `src/_data/storage.js` -
+  `tests/privacy.inventory.test.js` fails when a script uses a storage item the policy
+  does not list.
+- **Google-side setup** (GA4 property, key events, Google Ads link, conversions,
+  Search Console): [`specs/013-analytics-consent/quickstart.md`](specs/013-analytics-consent/quickstart.md).
 
 ## Verifying and deploying
 
