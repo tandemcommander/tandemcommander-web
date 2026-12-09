@@ -15,7 +15,7 @@
 - Q: Budou GitHub repozitář `tandemcommander/tandemcommander` a release v0.1.0 s instalátorem v době nasazení webu existovat, takže odkazy ke stažení mohou zůstat přesně podle návrhu? → A: Ano — repozitář i release budou v době nasazení existovat; odkazy z návrhu se přebírají beze změny (centralizované v konfiguraci).
 - Q: Jakou podobu má mít otevřené mobilní menu po klepnutí na ikonu se třemi čárkami? → A: Rozbalovací panel hned pod hlavičkou — položky pod sebou, zbytek stránky zůstává viditelný; ikona se změní na křížek pro zavření.
 - Q: Jsou snímky obrazovky aplikace v exportu návrhu finálními podklady pro ostrý web? → A: Ne — jsou dočasné (zástupné); finální snímky ve vyšší kvalitě budou dodány před nasazením a musí jít vyměnit prostým nahrazením souborů ve zdrojích.
-- Q: Má web sbírat statistiky návštěvnosti (analytiku)? → A: Ne — žádný měřicí skript ani cookies; postačí serverové metriky hostingové platformy. FR-012 platí bez výjimek.
+- Q: Má web sbírat statistiky návštěvnosti (analytiku)? → A: Ne — žádný měřicí skript ani cookies; postačí serverové metriky hostingové platformy. FR-012 platí bez výjimek. *(Změněno 2026-12-09 specifikací 013-analytics-consent: viz poznámka u FR-012.)*
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -97,6 +97,7 @@ Správce webu (autor projektu) potřebuje po vydání nové verze Tandem Command
 - **FR-010**: Úvodní stránka MUSÍ nést správné popisné údaje pro vyhledávače a náhledy při sdílení (titulek, popis, kanonická adresa, náhledový obrázek a texty odpovídající skutečnému obsahu nového webu), navazující na údaje stávající stránky.
 - **FR-011**: Interaktivní stavy návrhu (zvýraznění odkazů, tlačítek a položek navigace při najetí) MUSÍ být ve výsledném webu zachovány standardními prostředky.
 - **FR-012**: Web NESMÍ za běhu záviset na externích službách třetích stran (např. externí služba pro načítání písem) a NESMÍ obsahovat žádnou klientskou analytiku, měřicí skripty ani cookies; písma návrhu musí být poskytována z vlastního nasazení, ve shodě s přístupem stávající stránky. Statistiky návštěvnosti pokrývají výhradně serverové metriky hostingové platformy.
+  - *Změna 2026-12-09 (spec 013-analytics-consent, FR-021):* na produkční doméně smí web načíst Google Analytics (Google tag), a to výhradně podle pravidel souhlasu ze spec 013 (cookie lišta, ochrana osobních údajů). Ostatní části FR-012 platí dál: písma a všechny ostatní zdroje se poskytují z vlastního nasazení a žádná další služba třetí strany se nepřidává.
 - **FR-013**: Snímky obrazovky aplikace MUSÍ být ve zdrojích vedeny tak, aby jejich výměna (dodání finálních snímků ve vyšší kvalitě pod stejnými názvy) proběhla prostým nahrazením souborů a jedním sestavením, bez úprav obsahu či šablon.
 
 ### Key Entities
