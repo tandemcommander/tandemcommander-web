@@ -23,9 +23,11 @@
     <div class="hero-visual">
       <div class="hero-stage">
         {%- for win in gallery.hero %}
+        {#- Always the lossless full picture, never the 640 px card: the card is
+            lossy, and the 3D transform resamples it a second time, which left
+            the small text of the window visibly blurred. -#}
         <img class="hero-win hero-win--{{ win.theme }}"
-             src="{{ win.image.full }}" srcset="{{ win.image.card }} {{ win.image.cardWidth }}w, {{ win.image.full }} {{ win.image.width }}w"
-             sizes="(min-width: 980px) 620px, 92vw"
+             src="{{ win.image.full }}"
              width="{{ win.image.width }}" height="{{ win.image.height }}"
              alt="{{ win.alt[lang] }}" loading="eager" fetchpriority="high" decoding="async">
         {%- endfor %}

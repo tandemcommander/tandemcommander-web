@@ -17,7 +17,8 @@
       "text": {
         "en": "`Ctrl+Shift+G` opens a window for the Git repository of the current folder. It covers staging, commits, branches, merge, rebase, pull, push, history and diffs. It requires Git for Windows 2.41 or newer.",
         "cs": "`Ctrl+Shift+G` otevře okno pro repozitář Git aktuální složky. Pokrývá přípravu změn ke commitu, commity, větve, merge, rebase, pull, push, historii a rozdíly. Vyžaduje Git for Windows 2.41 nebo novější."
-      }
+      },
+      "scene": "git-client"
     },
     {
       "id": "tree-view",
@@ -28,7 +29,8 @@
       "text": {
         "en": "`Alt+1` shows the panel's folder as an expandable tree. Copy, move, delete and rename work on the displayed items, and the panel remembers its expanded folders.",
         "cs": "`Alt+1` zobrazí složku panelu jako rozbalovací strom. Kopírování, přesun, mazání i přejmenování pracují se zobrazenými položkami a panel si pamatuje rozbalené složky."
-      }
+      },
+      "scene": "tree-view"
     },
     {
       "id": "git-safety",

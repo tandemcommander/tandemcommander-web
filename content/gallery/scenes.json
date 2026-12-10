@@ -90,6 +90,150 @@
     }
   },
   {
+    "id": "git-client",
+    "title": {
+      "en": "Git Client",
+      "cs": "Git Client"
+    },
+    "caption": {
+      "en": "Ctrl+Shift+G opens the Git repository of the current folder: branches in the sidebar, the commit history with its graph and the selected commit in detail.",
+      "cs": "Ctrl+Shift+G otevře repozitář Git aktuální složky: větve v postranním panelu, historii commitů s grafem a podrobnosti vybraného commitu."
+    },
+    "alt": {
+      "en": "The Git Client window with a demo repository open: a sidebar with File Status, History and the branches, the commit history with a branch graph, and the details of the selected commit below it.",
+      "cs": "Okno Git Clientu s otevřeným ukázkovým repozitářem: postranní panel se stavem souborů, historií a větvemi, historie commitů s grafem větví a pod ní podrobnosti vybraného commitu."
+    },
+    "themes": [
+      "light"
+    ],
+    "mode": "auto",
+    "featured": true,
+    "showsVersion": false,
+    "stage": {
+      "window": {
+        "width": 1200,
+        "height": 800
+      },
+      "config": {
+        "left": {
+          "path": "C:\\Workspace\\Repositories\\engine"
+        },
+        "right": {
+          "path": "C:\\Workspace\\Projects"
+        }
+      },
+      "steps": [
+        {
+          "settle": {
+            "timeoutMs": 5000
+          }
+        },
+        {
+          "keys": "Ctrl+Shift+G"
+        },
+        {
+          "waitWindow": {
+            "titleContains": "engine",
+            "timeoutMs": 45000
+          }
+        },
+        {
+          "resize": {
+            "width": 1200,
+            "height": 800
+          }
+        },
+        {
+          "settle": {
+            "timeoutMs": 20000
+          }
+        },
+        {
+          "capture": "foreground"
+        },
+        {
+          "close": "foreground"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-view",
+    "title": {
+      "en": "Tree view of the panel",
+      "cs": "Stromové zobrazení panelu"
+    },
+    "caption": {
+      "en": "Alt+1 shows the panel's folder as an expandable tree. Right and Left expand and collapse a folder, Alt+Shift+Right expands all its subfolders.",
+      "cs": "Alt+1 zobrazí složku panelu jako rozbalovací strom. Šipka vpravo a vlevo složku rozbalí a sbalí, Alt+Shift+šipka vpravo rozbalí i všechny podsložky."
+    },
+    "alt": {
+      "en": "The main window with the left panel in Tree view: the Projects folder with its subfolders engine, src, notes and website expanded and indented beneath each other; the right panel shows the Documents folder as a list.",
+      "cs": "Hlavní okno s levým panelem ve stromovém zobrazení: složka Projects s rozbalenými podsložkami engine, src, notes a website odsazenými pod sebou; pravý panel ukazuje složku Documents jako seznam."
+    },
+    "themes": [
+      "light"
+    ],
+    "mode": "auto",
+    "featured": true,
+    "showsVersion": true,
+    "stage": {
+      "window": {
+        "width": 1200,
+        "height": 800
+      },
+      "config": {
+        "left": {
+          "path": "C:\\Workspace\\Projects"
+        },
+        "right": {
+          "path": "C:\\Workspace\\Documents"
+        }
+      },
+      "steps": [
+        {
+          "settle": {
+            "timeoutMs": 5000
+          }
+        },
+        {
+          "keys": "Alt+1"
+        },
+        {
+          "settle": {
+            "timeoutMs": 5000
+          }
+        },
+        {
+          "focus": "engine"
+        },
+        {
+          "keys": "Alt+Shift+Right"
+        },
+        {
+          "focus": "notes"
+        },
+        {
+          "keys": "Right"
+        },
+        {
+          "focus": "website"
+        },
+        {
+          "keys": "Right"
+        },
+        {
+          "settle": {
+            "timeoutMs": 5000
+          }
+        },
+        {
+          "capture": "main"
+        }
+      ]
+    }
+  },
+  {
     "id": "icon-style",
     "title": {
       "en": "Fluent 2 icons, or the classic ones",

@@ -91,7 +91,7 @@ document.head.appendChild(s);
 <link rel="preload" href="/fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 
 <link rel="stylesheet" href="/js/vendor/photoswipe/photoswipe.css">
-<link rel="stylesheet" href="/css/main.css?v=e803a2c765">
+<link rel="stylesheet" href="/css/main.css?v=e5e44462d1">
 <script defer src="/js/main.js?v=5bce32de68" data-gallery-module="/js/gallery.js?v=ac511016ba"></script>
 <script defer src="/js/consent.js?v=43dcd3ea2b"></script>
 </head>
@@ -152,15 +152,11 @@ document.head.appendChild(s);
       <p class="hero-note">Installer or portable ZIP · Windows 11 · x64 · free under GPLv2</p>
     </div>
     <div class="hero-visual">
-      <div class="hero-stage">
-        <img class="hero-win hero-win--dark"
-             src="/assets/gallery/dark-theme-dark.d4fa17c2e1.webp" srcset="/assets/gallery/dark-theme-dark-640.86f579ff51.webp 640w, /assets/gallery/dark-theme-dark.d4fa17c2e1.webp 1200w"
-             sizes="(min-width: 980px) 620px, 92vw"
+      <div class="hero-stage"><img class="hero-win hero-win--dark"
+             src="/assets/gallery/dark-theme-dark.afda416f18.webp"
              width="1200" height="800"
-             alt="The Tandem Commander main window in its dark theme, showing the same two panels with light text on a dark background." loading="eager" fetchpriority="high" decoding="async">
-        <img class="hero-win hero-win--light"
-             src="/assets/gallery/main-window-light.474611a7d8.webp" srcset="/assets/gallery/main-window-light-640.9504716fcd.webp 640w, /assets/gallery/main-window-light.474611a7d8.webp 1200w"
-             sizes="(min-width: 980px) 620px, 92vw"
+             alt="The Tandem Commander main window in its dark theme, showing the same two panels with light text on a dark background." loading="eager" fetchpriority="high" decoding="async"><img class="hero-win hero-win--light"
+             src="/assets/gallery/main-window-light.1a51bcdcd8.webp"
              width="1200" height="800"
              alt="The Tandem Commander main window in its light theme: two file panels side by side, each with a strip of directory tabs above it, function keys along the bottom." loading="eager" fetchpriority="high" decoding="async">
       </div>
@@ -180,18 +176,61 @@ document.head.appendChild(s);
       <p class="whats-new-summary">This version adds the Git Client for working with Git repositories, a Tree view of the panel, and copying files to and from a phone.</p>
     </div>
     <div class="showcase" data-showcase>
-      <article class="showcase-lead" id="new-git-client">
-        <h3 class="showcase-lead-title">Git Client</h3>
-        <p class="showcase-lead-body"><span class="mono">Ctrl+Shift+G</span> opens a window for the Git repository of the current folder. It covers staging, commits, branches, merge, rebase, pull, push, history and diffs. It requires Git for Windows 2.41 or newer.</p>
-        <a href="#download" class="btn btn--primary showcase-lead-cta">Download version 0.5.0</a>
+      <article class="showcase-block" id="new-git-client">
+        <div class="showcase-text">
+          <h3 class="showcase-title">Git Client</h3>
+          <p class="showcase-body"><span class="mono">Ctrl+Shift+G</span> opens a window for the Git repository of the current folder. It covers staging, commits, branches, merge, rebase, pull, push, history and diffs. It requires Git for Windows 2.41 or newer.</p>
+        </div>
+        <div class="gallery-shots" data-scene="git-client">
+  <a class="gallery-link gallery-link--any"
+     href="/assets/gallery/git-client-light.5d96d3fce9.webp"
+     data-pswp-width="1200" data-pswp-height="800"
+     data-pswp-title="Git Client" data-pswp-caption="Ctrl+Shift+G opens the Git repository of the current folder: branches in the sidebar, the commit history with its graph and the selected commit in detail."
+     target="_blank" rel="noopener"
+     aria-label="Git Client - view full size">
+    <img class="shot-img"
+         src="/assets/gallery/git-client-light-640.1a3558cf0d.webp" srcset="/assets/gallery/git-client-light-640.1a3558cf0d.webp 640w, /assets/gallery/git-client-light.5d96d3fce9.webp 1200w" sizes="(min-width: 1100px) 560px, (min-width: 860px) 46vw, 92vw"
+         width="640" height="427"
+         alt="The Git Client window with a demo repository open: a sidebar with File Status, History and the branches, the commit history with a branch graph, and the details of the selected commit below it."
+         loading="lazy" decoding="async">
+    <span class="shot-zoom-icon">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+        <circle cx="10.5" cy="10.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M14.8 14.8L19 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </span>
+  </a>
+</div>
+      </article>
+      <article class="showcase-block" id="new-tree-view">
+        <div class="showcase-text">
+          <h3 class="showcase-title">Tree view in the panel</h3>
+          <p class="showcase-body"><span class="mono">Alt+1</span> shows the panel's folder as an expandable tree. Copy, move, delete and rename work on the displayed items, and the panel remembers its expanded folders.</p>
+        </div>
+        <div class="gallery-shots" data-scene="tree-view">
+  <a class="gallery-link gallery-link--any"
+     href="/assets/gallery/tree-view-light.a0bfa32203.webp"
+     data-pswp-width="1200" data-pswp-height="800"
+     data-pswp-title="Tree view of the panel" data-pswp-caption="Alt+1 shows the panel&#39;s folder as an expandable tree. Right and Left expand and collapse a folder, Alt+Shift+Right expands all its subfolders."
+     target="_blank" rel="noopener"
+     aria-label="Tree view in the panel - view full size">
+    <img class="shot-img"
+         src="/assets/gallery/tree-view-light-640.b83a4a2825.webp" srcset="/assets/gallery/tree-view-light-640.b83a4a2825.webp 640w, /assets/gallery/tree-view-light.a0bfa32203.webp 1200w" sizes="(min-width: 1100px) 560px, (min-width: 860px) 46vw, 92vw"
+         width="640" height="427"
+         alt="The main window with the left panel in Tree view: the Projects folder with its subfolders engine, src, notes and website expanded and indented beneath each other; the right panel shows the Documents folder as a list."
+         loading="lazy" decoding="async">
+    <span class="shot-zoom-icon">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+        <circle cx="10.5" cy="10.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M14.8 14.8L19 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </span>
+  </a>
+</div>
       </article>
       <section class="showcase-more" aria-labelledby="new-also">
         <h3 class="showcase-more-title" id="new-also">Also in 0.5.0</h3>
         <ul class="showcase-list">
-          <li class="showcase-item" id="new-tree-view">
-            <strong class="showcase-item-title">Tree view in the panel</strong>
-            <span class="showcase-item-text"><span class="mono">Alt+1</span> shows the panel's folder as an expandable tree. Copy, move, delete and rename work on the displayed items, and the panel remembers its expanded folders.</span>
-          </li>
           <li class="showcase-item" id="new-git-safety">
             <strong class="showcase-item-title">Git Client: sign-in, progress, undo</strong>
             <span class="showcase-item-text">The Git Client asks for a password or token and can store it protected by Windows. Long operations show a progress window; Cancel stops only steps that can be stopped safely. Commands that discard work can be undone.</span>
@@ -212,63 +251,127 @@ document.head.appendChild(s);
       </section>
     </div>
     <details class="release-shots release-shots--home" data-version="0.5.0">
-  <summary class="release-shots-toggle">Screenshots of this version (7)</summary>
+  <summary class="release-shots-toggle">Screenshots of this version (15)</summary>
   <div class="release-shots-grid" data-release-shots>
-    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/main-window-light.474611a7d8.webp"
+    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/main-window-light.1a51bcdcd8.webp"
        data-pswp-width="1200" data-pswp-height="800"
        data-pswp-title="Two panels, many tabs · 0.5.0" data-pswp-caption="Source on the left, target on the right - and each panel keeps several directories open in tabs."
        target="_blank" rel="noopener"
        aria-label="Two panels, many tabs (0.5.0) - view full size">
-      <img class="shot-img" src="/assets/gallery/main-window-light-640.9504716fcd.webp" width="640" height="427"
+      <img class="shot-img" src="/assets/gallery/main-window-light-640.668d1c6e8d.webp" width="640" height="427"
            alt="The Tandem Commander main window in its light theme: two file panels side by side, each with a strip of directory tabs above it, function keys along the bottom." loading="lazy" decoding="async">
     </a>
-    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/dark-theme-dark.d4fa17c2e1.webp"
+    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/dark-theme-dark.afda416f18.webp"
        data-pswp-width="1200" data-pswp-height="800"
        data-pswp-title="Dark theme · 0.5.0" data-pswp-caption="The same layout and the same information density, for the people who stopped enjoying white rectangles at 2 a.m."
        target="_blank" rel="noopener"
        aria-label="Dark theme (0.5.0) - view full size">
-      <img class="shot-img" src="/assets/gallery/dark-theme-dark-640.86f579ff51.webp" width="640" height="427"
+      <img class="shot-img" src="/assets/gallery/dark-theme-dark-640.a0ff8cc0aa.webp" width="640" height="427"
            alt="The Tandem Commander main window in its dark theme, showing the same two panels with light text on a dark background." loading="lazy" decoding="async">
     </a>
-    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/panel-tabs-light.511eb2a6ed.webp"
+    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/git-client-light.5d96d3fce9.webp"
+       data-pswp-width="1200" data-pswp-height="800"
+       data-pswp-title="Git Client · 0.5.0" data-pswp-caption="Ctrl+Shift+G opens the Git repository of the current folder: branches in the sidebar, the commit history with its graph and the selected commit in detail."
+       target="_blank" rel="noopener"
+       aria-label="Git Client (0.5.0) - view full size">
+      <img class="shot-img" src="/assets/gallery/git-client-light-640.1a3558cf0d.webp" width="640" height="427"
+           alt="The Git Client window with a demo repository open: a sidebar with File Status, History and the branches, the commit history with a branch graph, and the details of the selected commit below it." loading="lazy" decoding="async">
+    </a>
+    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/tree-view-light.a0bfa32203.webp"
+       data-pswp-width="1200" data-pswp-height="800"
+       data-pswp-title="Tree view of the panel · 0.5.0" data-pswp-caption="Alt+1 shows the panel&#39;s folder as an expandable tree. Right and Left expand and collapse a folder, Alt+Shift+Right expands all its subfolders."
+       target="_blank" rel="noopener"
+       aria-label="Tree view of the panel (0.5.0) - view full size">
+      <img class="shot-img" src="/assets/gallery/tree-view-light-640.b83a4a2825.webp" width="640" height="427"
+           alt="The main window with the left panel in Tree view: the Projects folder with its subfolders engine, src, notes and website expanded and indented beneath each other; the right panel shows the Documents folder as a list." loading="lazy" decoding="async">
+    </a>
+    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/icon-style-light.94e8fc1a7a.webp"
+       data-pswp-width="1200" data-pswp-height="800"
+       data-pswp-title="Fluent 2 icons, or the classic ones · 0.5.0" data-pswp-caption="Fluent 2 icons with dark variants are the default. Choose Classic here and the original Salamander icons are back at once, no restart."
+       target="_blank" rel="noopener"
+       aria-label="Fluent 2 icons, or the classic ones (0.5.0) - view full size">
+      <img class="shot-img" src="/assets/gallery/icon-style-light-640.3115986bf4.webp" width="640" height="427"
+           alt="The Configuration dialog open on its Appearance page, with the Icon style setting and a preview of the Fluent 2 and Classic icon sets." loading="lazy" decoding="async">
+    </a>
+    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/panel-tabs-light.bd30ee9b37.webp"
        data-pswp-width="1200" data-pswp-height="800"
        data-pswp-title="Panel tabs, square or rounded · 0.5.0" data-pswp-caption="Square or rounded tabs - choose what suits you - each with an icon for its content. Middle-click a folder to open it in a background tab."
        target="_blank" rel="noopener"
        aria-label="Panel tabs, square or rounded (0.5.0) - view full size">
-      <img class="shot-img" src="/assets/gallery/panel-tabs-light-640.21cb05ace1.webp" width="640" height="427"
+      <img class="shot-img" src="/assets/gallery/panel-tabs-light-640.156925a3ef.webp" width="640" height="427"
            alt="The main window with three square directory tabs above the left panel, each with a folder icon; the active tab carries a close button and a plus button follows the last tab." loading="lazy" decoding="async">
     </a>
-    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/quick-search-light.df2f644648.webp"
+    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/quick-search-light.667ebd659c.webp"
        data-pswp-width="1200" data-pswp-height="800"
        data-pswp-title="Quick search shows only the matches · 0.5.0" data-pswp-caption="Type part of a name - here &quot;chat&quot; - and the panel keeps only the matching items, lightly tinted, with the number of matches in its directory line."
        target="_blank" rel="noopener"
        aria-label="Quick search shows only the matches (0.5.0) - view full size">
-      <img class="shot-img" src="/assets/gallery/quick-search-light-640.9c26860813.webp" width="640" height="427"
+      <img class="shot-img" src="/assets/gallery/quick-search-light-640.e46d36a52c.webp" width="640" height="427"
            alt="The main window with the left panel filtered by quick search: only the items whose names contain &quot;chat&quot; are listed, the panel is lightly tinted and its directory line shows the search text and the number of matches." loading="lazy" decoding="async">
     </a>
-    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/rename-in-place-light.afbb36fb2a.webp"
+    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/update-settings-light.eca7178e04.webp"
+       data-pswp-width="1200" data-pswp-height="800"
+       data-pswp-title="Updates the way you want · 0.5.0" data-pswp-caption="When a new version is found: only a notice, a download offered for installation (the default), or installation as soon as it is downloaded."
+       target="_blank" rel="noopener"
+       aria-label="Updates the way you want (0.5.0) - view full size">
+      <img class="shot-img" src="/assets/gallery/update-settings-light-640.811956837e.webp" width="640" height="427"
+           alt="The Configuration dialog open on its General page, showing the setting for what happens when a new version is found." loading="lazy" decoding="async">
+    </a>
+    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/tabs-configuration-light.1a068b602c.webp"
+       data-pswp-width="1200" data-pswp-height="800"
+       data-pswp-title="Tab shortcuts your way · 0.5.0" data-pswp-caption="The Tabs page of Configuration: switch on browser-like shortcuts - Ctrl+T, Ctrl+W, Ctrl+Page Down / Up - and see every tab shortcut at a glance."
+       target="_blank" rel="noopener"
+       aria-label="Tab shortcuts your way (0.5.0) - view full size">
+      <img class="shot-img" src="/assets/gallery/tabs-configuration-light-640.1d8e103288.webp" width="640" height="427"
+           alt="The Configuration dialog open on its Tabs page, with tabs shown in panels, browser-like tab shortcuts switched on and the list of tab shortcuts that follows them." loading="lazy" decoding="async">
+    </a>
+    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/rename-in-place-light.76edc3cd0b.webp"
        data-pswp-width="1200" data-pswp-height="800"
        data-pswp-title="Rename right in the panel · 0.5.0" data-pswp-caption="Shift+F6 opens an edit box over the focused name, the name selected without its extension. Enter renames, Esc cancels."
        target="_blank" rel="noopener"
        aria-label="Rename right in the panel (0.5.0) - view full size">
-      <img class="shot-img" src="/assets/gallery/rename-in-place-light-640.84e9551af3.webp" width="640" height="427"
+      <img class="shot-img" src="/assets/gallery/rename-in-place-light-640.0ad6214b03.webp" width="640" height="427"
            alt="The main window with an edit box open over a file name in the left panel, the name selected without its extension." loading="lazy" decoding="async">
     </a>
-    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/unicode-long-paths-light.994555ec42.webp"
+    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/code-viewer-light.7b5503fa6e.webp"
+       data-pswp-width="1100" data-pswp-height="760"
+       data-pswp-title="Code Viewer · 0.5.0" data-pswp-caption="F3 on a source file: syntax highlighting for over 200 formats in twelve colour schemes."
+       target="_blank" rel="noopener"
+       aria-label="Code Viewer (0.5.0) - view full size">
+      <img class="shot-img" src="/assets/gallery/code-viewer-light-640.fc9d615eba.webp" width="640" height="442"
+           alt="The Code Viewer window showing a C++ file with line numbers and coloured keywords, strings and comments." loading="lazy" decoding="async">
+    </a>
+    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/markdown-viewer-light.98e7b472a0.webp"
+       data-pswp-width="1100" data-pswp-height="760"
+       data-pswp-title="Markdown on F3 · 0.5.0" data-pswp-caption="Headings, lists, tables and code blocks instead of raw markup - rendered, scrollable, read-only."
+       target="_blank" rel="noopener"
+       aria-label="Markdown on F3 (0.5.0) - view full size">
+      <img class="shot-img" src="/assets/gallery/markdown-viewer-light-640.1b7fc2abb5.webp" width="640" height="442"
+           alt="The Markdown viewer window showing a rendered README: headings, a table of file paths and a fenced code block." loading="lazy" decoding="async">
+    </a>
+    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/unicode-long-paths-light.807adb776d.webp"
        data-pswp-width="1200" data-pswp-height="800"
        data-pswp-title="Unicode and long paths · 0.5.0" data-pswp-caption="Accented, Greek, Japanese and emoji names, and a path well past the old 260-character limit."
        target="_blank" rel="noopener"
        aria-label="Unicode and long paths (0.5.0) - view full size">
-      <img class="shot-img" src="/assets/gallery/unicode-long-paths-light-640.42b67c5a35.webp" width="640" height="427"
+      <img class="shot-img" src="/assets/gallery/unicode-long-paths-light-640.4738d34168.webp" width="640" height="427"
            alt="A panel listing files whose names use Czech, Greek and Japanese characters and an emoji, beside a directory nested far beyond 260 characters." loading="lazy" decoding="async">
     </a>
-    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/thumbnails-light.7453252cb6.webp"
+    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/thumbnails-light.9f07c70b42.webp"
        data-pswp-width="1200" data-pswp-height="800"
        data-pswp-title="Thumbnails without the wait · 0.5.0" data-pswp-caption="A folder of photographs fills in at once, and pictures taken sideways are shown the right way up."
        target="_blank" rel="noopener"
        aria-label="Thumbnails without the wait (0.5.0) - view full size">
-      <img class="shot-img" src="/assets/gallery/thumbnails-light-640.e8f2e3884e.webp" width="640" height="427"
+      <img class="shot-img" src="/assets/gallery/thumbnails-light-640.948c18f847.webp" width="640" height="427"
            alt="A panel in thumbnails view showing a folder of landscape photographs as a grid of previews, two of them in portrait orientation." loading="lazy" decoding="async">
+    </a>
+    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/command-shell-light.d56e94b29c.webp"
+       data-pswp-width="1200" data-pswp-height="800"
+       data-pswp-title="The shell you choose · 0.5.0" data-pswp-caption="Command Prompt, PowerShell 7, Windows Terminal, Git Bash or any program of your own - on one key."
+       target="_blank" rel="noopener"
+       aria-label="The shell you choose (0.5.0) - view full size">
+      <img class="shot-img" src="/assets/gallery/command-shell-light-640.c1b4eb043e.webp" width="640" height="427"
+           alt="The Configuration dialog open on its Command Shell page, listing the shells that can be opened with the Command Shell key." loading="lazy" decoding="async">
     </a>
   </div>
 </details>
@@ -292,13 +395,13 @@ document.head.appendChild(s);
   </figcaption>
   <div class="gallery-shots" data-scene="main-window">
   <a class="gallery-link gallery-link--any"
-     href="/assets/gallery/main-window-light.474611a7d8.webp"
+     href="/assets/gallery/main-window-light.1a51bcdcd8.webp"
      data-pswp-width="1200" data-pswp-height="800"
      data-pswp-title="Two panels, many tabs" data-pswp-caption="Source on the left, target on the right - and each panel keeps several directories open in tabs."
      target="_blank" rel="noopener"
      aria-label="Two panels, many tabs - view full size">
     <img class="shot-img"
-         src="/assets/gallery/main-window-light-640.9504716fcd.webp" srcset="/assets/gallery/main-window-light-640.9504716fcd.webp 640w, /assets/gallery/main-window-light.474611a7d8.webp 1200w" sizes="(min-width: 1100px) 560px, (min-width: 860px) 46vw, 92vw"
+         src="/assets/gallery/main-window-light-640.668d1c6e8d.webp" srcset="/assets/gallery/main-window-light-640.668d1c6e8d.webp 640w, /assets/gallery/main-window-light.1a51bcdcd8.webp 1200w" sizes="(min-width: 1100px) 560px, (min-width: 860px) 46vw, 92vw"
          width="640" height="427"
          alt="The Tandem Commander main window in its light theme: two file panels side by side, each with a strip of directory tabs above it, function keys along the bottom."
          loading="eager" fetchpriority="high" decoding="async">
@@ -318,16 +421,68 @@ document.head.appendChild(s);
   </figcaption>
   <div class="gallery-shots" data-scene="dark-theme">
   <a class="gallery-link gallery-link--any"
-     href="/assets/gallery/dark-theme-dark.d4fa17c2e1.webp"
+     href="/assets/gallery/dark-theme-dark.afda416f18.webp"
      data-pswp-width="1200" data-pswp-height="800"
      data-pswp-title="Dark theme" data-pswp-caption="The same layout and the same information density, for the people who stopped enjoying white rectangles at 2 a.m."
      target="_blank" rel="noopener"
      aria-label="Dark theme - view full size">
     <img class="shot-img"
-         src="/assets/gallery/dark-theme-dark-640.86f579ff51.webp" srcset="/assets/gallery/dark-theme-dark-640.86f579ff51.webp 640w, /assets/gallery/dark-theme-dark.d4fa17c2e1.webp 1200w" sizes="(min-width: 1100px) 560px, (min-width: 860px) 46vw, 92vw"
+         src="/assets/gallery/dark-theme-dark-640.a0ff8cc0aa.webp" srcset="/assets/gallery/dark-theme-dark-640.a0ff8cc0aa.webp 640w, /assets/gallery/dark-theme-dark.afda416f18.webp 1200w" sizes="(min-width: 1100px) 560px, (min-width: 860px) 46vw, 92vw"
          width="640" height="427"
          alt="The Tandem Commander main window in its dark theme, showing the same two panels with light text on a dark background."
          loading="eager" fetchpriority="high" decoding="async">
+    <span class="shot-zoom-icon">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+        <circle cx="10.5" cy="10.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M14.8 14.8L19 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </span>
+  </a>
+</div>
+</figure>
+      <figure class="gallery-item" id="git-client">
+  <figcaption class="gallery-caption">
+    <h3 class="gallery-title">Git Client</h3>
+    <p class="gallery-text">Ctrl+Shift+G opens the Git repository of the current folder: branches in the sidebar, the commit history with its graph and the selected commit in detail.</p>
+  </figcaption>
+  <div class="gallery-shots" data-scene="git-client">
+  <a class="gallery-link gallery-link--any"
+     href="/assets/gallery/git-client-light.5d96d3fce9.webp"
+     data-pswp-width="1200" data-pswp-height="800"
+     data-pswp-title="Git Client" data-pswp-caption="Ctrl+Shift+G opens the Git repository of the current folder: branches in the sidebar, the commit history with its graph and the selected commit in detail."
+     target="_blank" rel="noopener"
+     aria-label="Git Client - view full size">
+    <img class="shot-img"
+         src="/assets/gallery/git-client-light-640.1a3558cf0d.webp" srcset="/assets/gallery/git-client-light-640.1a3558cf0d.webp 640w, /assets/gallery/git-client-light.5d96d3fce9.webp 1200w" sizes="(min-width: 1100px) 560px, (min-width: 860px) 46vw, 92vw"
+         width="640" height="427"
+         alt="The Git Client window with a demo repository open: a sidebar with File Status, History and the branches, the commit history with a branch graph, and the details of the selected commit below it."
+         loading="lazy" decoding="async">
+    <span class="shot-zoom-icon">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+        <circle cx="10.5" cy="10.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M14.8 14.8L19 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </span>
+  </a>
+</div>
+</figure>
+      <figure class="gallery-item" id="tree-view">
+  <figcaption class="gallery-caption">
+    <h3 class="gallery-title">Tree view of the panel</h3>
+    <p class="gallery-text">Alt+1 shows the panel's folder as an expandable tree. Right and Left expand and collapse a folder, Alt+Shift+Right expands all its subfolders.</p>
+  </figcaption>
+  <div class="gallery-shots" data-scene="tree-view">
+  <a class="gallery-link gallery-link--any"
+     href="/assets/gallery/tree-view-light.a0bfa32203.webp"
+     data-pswp-width="1200" data-pswp-height="800"
+     data-pswp-title="Tree view of the panel" data-pswp-caption="Alt+1 shows the panel&#39;s folder as an expandable tree. Right and Left expand and collapse a folder, Alt+Shift+Right expands all its subfolders."
+     target="_blank" rel="noopener"
+     aria-label="Tree view of the panel - view full size">
+    <img class="shot-img"
+         src="/assets/gallery/tree-view-light-640.b83a4a2825.webp" srcset="/assets/gallery/tree-view-light-640.b83a4a2825.webp 640w, /assets/gallery/tree-view-light.a0bfa32203.webp 1200w" sizes="(min-width: 1100px) 560px, (min-width: 860px) 46vw, 92vw"
+         width="640" height="427"
+         alt="The main window with the left panel in Tree view: the Projects folder with its subfolders engine, src, notes and website expanded and indented beneath each other; the right panel shows the Documents folder as a list."
+         loading="lazy" decoding="async">
     <span class="shot-zoom-icon">
       <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
         <circle cx="10.5" cy="10.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/>
@@ -344,13 +499,13 @@ document.head.appendChild(s);
   </figcaption>
   <div class="gallery-shots" data-scene="icon-style">
   <a class="gallery-link gallery-link--any"
-     href="/assets/gallery/icon-style-light.4cdf1291d9.webp"
+     href="/assets/gallery/icon-style-light.94e8fc1a7a.webp"
      data-pswp-width="1200" data-pswp-height="800"
      data-pswp-title="Fluent 2 icons, or the classic ones" data-pswp-caption="Fluent 2 icons with dark variants are the default. Choose Classic here and the original Salamander icons are back at once, no restart."
      target="_blank" rel="noopener"
      aria-label="Fluent 2 icons, or the classic ones - view full size">
     <img class="shot-img"
-         src="/assets/gallery/icon-style-light-640.b50e4f9e3d.webp" srcset="/assets/gallery/icon-style-light-640.b50e4f9e3d.webp 640w, /assets/gallery/icon-style-light.4cdf1291d9.webp 1200w" sizes="(min-width: 1100px) 560px, (min-width: 860px) 46vw, 92vw"
+         src="/assets/gallery/icon-style-light-640.3115986bf4.webp" srcset="/assets/gallery/icon-style-light-640.3115986bf4.webp 640w, /assets/gallery/icon-style-light.94e8fc1a7a.webp 1200w" sizes="(min-width: 1100px) 560px, (min-width: 860px) 46vw, 92vw"
          width="640" height="427"
          alt="The Configuration dialog open on its Appearance page, with the Icon style setting and a preview of the Fluent 2 and Classic icon sets."
          loading="lazy" decoding="async">
@@ -370,13 +525,13 @@ document.head.appendChild(s);
   </figcaption>
   <div class="gallery-shots" data-scene="panel-tabs">
   <a class="gallery-link gallery-link--any"
-     href="/assets/gallery/panel-tabs-light.511eb2a6ed.webp"
+     href="/assets/gallery/panel-tabs-light.bd30ee9b37.webp"
      data-pswp-width="1200" data-pswp-height="800"
      data-pswp-title="Panel tabs, square or rounded" data-pswp-caption="Square or rounded tabs - choose what suits you - each with an icon for its content. Middle-click a folder to open it in a background tab."
      target="_blank" rel="noopener"
      aria-label="Panel tabs, square or rounded - view full size">
     <img class="shot-img"
-         src="/assets/gallery/panel-tabs-light-640.21cb05ace1.webp" srcset="/assets/gallery/panel-tabs-light-640.21cb05ace1.webp 640w, /assets/gallery/panel-tabs-light.511eb2a6ed.webp 1200w" sizes="(min-width: 1100px) 560px, (min-width: 860px) 46vw, 92vw"
+         src="/assets/gallery/panel-tabs-light-640.156925a3ef.webp" srcset="/assets/gallery/panel-tabs-light-640.156925a3ef.webp 640w, /assets/gallery/panel-tabs-light.bd30ee9b37.webp 1200w" sizes="(min-width: 1100px) 560px, (min-width: 860px) 46vw, 92vw"
          width="640" height="427"
          alt="The main window with three square directory tabs above the left panel, each with a folder icon; the active tab carries a close button and a plus button follows the last tab."
          loading="lazy" decoding="async">
@@ -396,13 +551,13 @@ document.head.appendChild(s);
   </figcaption>
   <div class="gallery-shots" data-scene="quick-search">
   <a class="gallery-link gallery-link--any"
-     href="/assets/gallery/quick-search-light.df2f644648.webp"
+     href="/assets/gallery/quick-search-light.667ebd659c.webp"
      data-pswp-width="1200" data-pswp-height="800"
      data-pswp-title="Quick search shows only the matches" data-pswp-caption="Type part of a name - here &quot;chat&quot; - and the panel keeps only the matching items, lightly tinted, with the number of matches in its directory line."
      target="_blank" rel="noopener"
      aria-label="Quick search shows only the matches - view full size">
     <img class="shot-img"
-         src="/assets/gallery/quick-search-light-640.9c26860813.webp" srcset="/assets/gallery/quick-search-light-640.9c26860813.webp 640w, /assets/gallery/quick-search-light.df2f644648.webp 1200w" sizes="(min-width: 1100px) 560px, (min-width: 860px) 46vw, 92vw"
+         src="/assets/gallery/quick-search-light-640.e46d36a52c.webp" srcset="/assets/gallery/quick-search-light-640.e46d36a52c.webp 640w, /assets/gallery/quick-search-light.667ebd659c.webp 1200w" sizes="(min-width: 1100px) 560px, (min-width: 860px) 46vw, 92vw"
          width="640" height="427"
          alt="The main window with the left panel filtered by quick search: only the items whose names contain &quot;chat&quot; are listed, the panel is lightly tinted and its directory line shows the search text and the number of matches."
          loading="lazy" decoding="async">
@@ -422,13 +577,13 @@ document.head.appendChild(s);
   </figcaption>
   <div class="gallery-shots" data-scene="update-settings">
   <a class="gallery-link gallery-link--any"
-     href="/assets/gallery/update-settings-light.758e7f0f90.webp"
+     href="/assets/gallery/update-settings-light.eca7178e04.webp"
      data-pswp-width="1200" data-pswp-height="800"
      data-pswp-title="Updates the way you want" data-pswp-caption="When a new version is found: only a notice, a download offered for installation (the default), or installation as soon as it is downloaded."
      target="_blank" rel="noopener"
      aria-label="Updates the way you want - view full size">
     <img class="shot-img"
-         src="/assets/gallery/update-settings-light-640.5abea162f9.webp" srcset="/assets/gallery/update-settings-light-640.5abea162f9.webp 640w, /assets/gallery/update-settings-light.758e7f0f90.webp 1200w" sizes="(min-width: 1100px) 560px, (min-width: 860px) 46vw, 92vw"
+         src="/assets/gallery/update-settings-light-640.811956837e.webp" srcset="/assets/gallery/update-settings-light-640.811956837e.webp 640w, /assets/gallery/update-settings-light.eca7178e04.webp 1200w" sizes="(min-width: 1100px) 560px, (min-width: 860px) 46vw, 92vw"
          width="640" height="427"
          alt="The Configuration dialog open on its General page, showing the setting for what happens when a new version is found."
          loading="lazy" decoding="async">
@@ -448,13 +603,13 @@ document.head.appendChild(s);
   </figcaption>
   <div class="gallery-shots" data-scene="tabs-configuration">
   <a class="gallery-link gallery-link--any"
-     href="/assets/gallery/tabs-configuration-light.4e0f36c2b8.webp"
+     href="/assets/gallery/tabs-configuration-light.1a068b602c.webp"
      data-pswp-width="1200" data-pswp-height="800"
      data-pswp-title="Tab shortcuts your way" data-pswp-caption="The Tabs page of Configuration: switch on browser-like shortcuts - Ctrl+T, Ctrl+W, Ctrl+Page Down / Up - and see every tab shortcut at a glance."
      target="_blank" rel="noopener"
      aria-label="Tab shortcuts your way - view full size">
     <img class="shot-img"
-         src="/assets/gallery/tabs-configuration-light-640.eba7cff7af.webp" srcset="/assets/gallery/tabs-configuration-light-640.eba7cff7af.webp 640w, /assets/gallery/tabs-configuration-light.4e0f36c2b8.webp 1200w" sizes="(min-width: 1100px) 560px, (min-width: 860px) 46vw, 92vw"
+         src="/assets/gallery/tabs-configuration-light-640.1d8e103288.webp" srcset="/assets/gallery/tabs-configuration-light-640.1d8e103288.webp 640w, /assets/gallery/tabs-configuration-light.1a068b602c.webp 1200w" sizes="(min-width: 1100px) 560px, (min-width: 860px) 46vw, 92vw"
          width="640" height="427"
          alt="The Configuration dialog open on its Tabs page, with tabs shown in panels, browser-like tab shortcuts switched on and the list of tab shortcuts that follows them."
          loading="lazy" decoding="async">
@@ -474,13 +629,13 @@ document.head.appendChild(s);
   </figcaption>
   <div class="gallery-shots" data-scene="rename-in-place">
   <a class="gallery-link gallery-link--any"
-     href="/assets/gallery/rename-in-place-light.afbb36fb2a.webp"
+     href="/assets/gallery/rename-in-place-light.76edc3cd0b.webp"
      data-pswp-width="1200" data-pswp-height="800"
      data-pswp-title="Rename right in the panel" data-pswp-caption="Shift+F6 opens an edit box over the focused name, the name selected without its extension. Enter renames, Esc cancels."
      target="_blank" rel="noopener"
      aria-label="Rename right in the panel - view full size">
     <img class="shot-img"
-         src="/assets/gallery/rename-in-place-light-640.84e9551af3.webp" srcset="/assets/gallery/rename-in-place-light-640.84e9551af3.webp 640w, /assets/gallery/rename-in-place-light.afbb36fb2a.webp 1200w" sizes="(min-width: 1100px) 560px, (min-width: 860px) 46vw, 92vw"
+         src="/assets/gallery/rename-in-place-light-640.0ad6214b03.webp" srcset="/assets/gallery/rename-in-place-light-640.0ad6214b03.webp 640w, /assets/gallery/rename-in-place-light.76edc3cd0b.webp 1200w" sizes="(min-width: 1100px) 560px, (min-width: 860px) 46vw, 92vw"
          width="640" height="427"
          alt="The main window with an edit box open over a file name in the left panel, the name selected without its extension."
          loading="lazy" decoding="async">
@@ -500,13 +655,13 @@ document.head.appendChild(s);
   </figcaption>
   <div class="gallery-shots" data-scene="code-viewer">
   <a class="gallery-link gallery-link--any"
-     href="/assets/gallery/code-viewer-light.8eadef385d.webp"
+     href="/assets/gallery/code-viewer-light.7b5503fa6e.webp"
      data-pswp-width="1100" data-pswp-height="760"
      data-pswp-title="Code Viewer" data-pswp-caption="F3 on a source file: syntax highlighting for over 200 formats in twelve colour schemes."
      target="_blank" rel="noopener"
      aria-label="Code Viewer - view full size">
     <img class="shot-img"
-         src="/assets/gallery/code-viewer-light-640.9fb8362cd5.webp" srcset="/assets/gallery/code-viewer-light-640.9fb8362cd5.webp 640w, /assets/gallery/code-viewer-light.8eadef385d.webp 1100w" sizes="(min-width: 1100px) 560px, (min-width: 860px) 46vw, 92vw"
+         src="/assets/gallery/code-viewer-light-640.fc9d615eba.webp" srcset="/assets/gallery/code-viewer-light-640.fc9d615eba.webp 640w, /assets/gallery/code-viewer-light.7b5503fa6e.webp 1100w" sizes="(min-width: 1100px) 560px, (min-width: 860px) 46vw, 92vw"
          width="640" height="442"
          alt="The Code Viewer window showing a C++ file with line numbers and coloured keywords, strings and comments."
          loading="lazy" decoding="async">
@@ -526,13 +681,13 @@ document.head.appendChild(s);
   </figcaption>
   <div class="gallery-shots" data-scene="markdown-viewer">
   <a class="gallery-link gallery-link--any"
-     href="/assets/gallery/markdown-viewer-light.084f2e5b14.webp"
+     href="/assets/gallery/markdown-viewer-light.98e7b472a0.webp"
      data-pswp-width="1100" data-pswp-height="760"
      data-pswp-title="Markdown on F3" data-pswp-caption="Headings, lists, tables and code blocks instead of raw markup - rendered, scrollable, read-only."
      target="_blank" rel="noopener"
      aria-label="Markdown on F3 - view full size">
     <img class="shot-img"
-         src="/assets/gallery/markdown-viewer-light-640.b443630389.webp" srcset="/assets/gallery/markdown-viewer-light-640.b443630389.webp 640w, /assets/gallery/markdown-viewer-light.084f2e5b14.webp 1100w" sizes="(min-width: 1100px) 560px, (min-width: 860px) 46vw, 92vw"
+         src="/assets/gallery/markdown-viewer-light-640.1b7fc2abb5.webp" srcset="/assets/gallery/markdown-viewer-light-640.1b7fc2abb5.webp 640w, /assets/gallery/markdown-viewer-light.98e7b472a0.webp 1100w" sizes="(min-width: 1100px) 560px, (min-width: 860px) 46vw, 92vw"
          width="640" height="442"
          alt="The Markdown viewer window showing a rendered README: headings, a table of file paths and a fenced code block."
          loading="lazy" decoding="async">
@@ -552,13 +707,13 @@ document.head.appendChild(s);
   </figcaption>
   <div class="gallery-shots" data-scene="unicode-long-paths">
   <a class="gallery-link gallery-link--any"
-     href="/assets/gallery/unicode-long-paths-light.994555ec42.webp"
+     href="/assets/gallery/unicode-long-paths-light.807adb776d.webp"
      data-pswp-width="1200" data-pswp-height="800"
      data-pswp-title="Unicode and long paths" data-pswp-caption="Accented, Greek, Japanese and emoji names, and a path well past the old 260-character limit."
      target="_blank" rel="noopener"
      aria-label="Unicode and long paths - view full size">
     <img class="shot-img"
-         src="/assets/gallery/unicode-long-paths-light-640.42b67c5a35.webp" srcset="/assets/gallery/unicode-long-paths-light-640.42b67c5a35.webp 640w, /assets/gallery/unicode-long-paths-light.994555ec42.webp 1200w" sizes="(min-width: 1100px) 560px, (min-width: 860px) 46vw, 92vw"
+         src="/assets/gallery/unicode-long-paths-light-640.4738d34168.webp" srcset="/assets/gallery/unicode-long-paths-light-640.4738d34168.webp 640w, /assets/gallery/unicode-long-paths-light.807adb776d.webp 1200w" sizes="(min-width: 1100px) 560px, (min-width: 860px) 46vw, 92vw"
          width="640" height="427"
          alt="A panel listing files whose names use Czech, Greek and Japanese characters and an emoji, beside a directory nested far beyond 260 characters."
          loading="lazy" decoding="async">
@@ -578,13 +733,13 @@ document.head.appendChild(s);
   </figcaption>
   <div class="gallery-shots" data-scene="thumbnails">
   <a class="gallery-link gallery-link--any"
-     href="/assets/gallery/thumbnails-light.7453252cb6.webp"
+     href="/assets/gallery/thumbnails-light.9f07c70b42.webp"
      data-pswp-width="1200" data-pswp-height="800"
      data-pswp-title="Thumbnails without the wait" data-pswp-caption="A folder of photographs fills in at once, and pictures taken sideways are shown the right way up."
      target="_blank" rel="noopener"
      aria-label="Thumbnails without the wait - view full size">
     <img class="shot-img"
-         src="/assets/gallery/thumbnails-light-640.e8f2e3884e.webp" srcset="/assets/gallery/thumbnails-light-640.e8f2e3884e.webp 640w, /assets/gallery/thumbnails-light.7453252cb6.webp 1200w" sizes="(min-width: 1100px) 560px, (min-width: 860px) 46vw, 92vw"
+         src="/assets/gallery/thumbnails-light-640.948c18f847.webp" srcset="/assets/gallery/thumbnails-light-640.948c18f847.webp 640w, /assets/gallery/thumbnails-light.9f07c70b42.webp 1200w" sizes="(min-width: 1100px) 560px, (min-width: 860px) 46vw, 92vw"
          width="640" height="427"
          alt="A panel in thumbnails view showing a folder of landscape photographs as a grid of previews, two of them in portrait orientation."
          loading="lazy" decoding="async">
@@ -604,13 +759,13 @@ document.head.appendChild(s);
   </figcaption>
   <div class="gallery-shots" data-scene="command-shell">
   <a class="gallery-link gallery-link--any"
-     href="/assets/gallery/command-shell-light.5a30450fdb.webp"
+     href="/assets/gallery/command-shell-light.d56e94b29c.webp"
      data-pswp-width="1200" data-pswp-height="800"
      data-pswp-title="The shell you choose" data-pswp-caption="Command Prompt, PowerShell 7, Windows Terminal, Git Bash or any program of your own - on one key."
      target="_blank" rel="noopener"
      aria-label="The shell you choose - view full size">
     <img class="shot-img"
-         src="/assets/gallery/command-shell-light-640.c73d09c8f7.webp" srcset="/assets/gallery/command-shell-light-640.c73d09c8f7.webp 640w, /assets/gallery/command-shell-light.5a30450fdb.webp 1200w" sizes="(min-width: 1100px) 560px, (min-width: 860px) 46vw, 92vw"
+         src="/assets/gallery/command-shell-light-640.c1b4eb043e.webp" srcset="/assets/gallery/command-shell-light-640.c1b4eb043e.webp 640w, /assets/gallery/command-shell-light.d56e94b29c.webp 1200w" sizes="(min-width: 1100px) 560px, (min-width: 860px) 46vw, 92vw"
          width="640" height="427"
          alt="The Configuration dialog open on its Command Shell page, listing the shells that can be opened with the Command Shell key."
          loading="lazy" decoding="async">

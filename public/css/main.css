@@ -399,7 +399,16 @@ button { font-family: inherit; }
    windows share one tilted plane (.hero-stage) and differ only in depth
    (translateZ); the window of the current site theme comes to the front.
    Under 980px the picture sits below the heading and the windows lie flat. */
-.hero-visual { perspective: 2200px; perspective-origin: 30% 40%; margin-right: -110px; }
+/* The picture reaches past its column to the right, up to 110px, but only as
+   far as the page's margin allows: (100vw - 1160px) / 2 is the room right of
+   .hero-inner, and 36px of it stay free for the part of the tilted window that
+   sticks out of the column and for the scrollbar. Narrower, it stays inside
+   the column - otherwise .hero's overflow: hidden cut the window off. */
+.hero-visual {
+  perspective: 2200px;
+  perspective-origin: 30% 40%;
+  margin-right: calc(-1 * clamp(0px, (100vw - 1160px) / 2 - 36px, 110px));
+}
 .hero-stage {
   position: relative;
   aspect-ratio: 1200 / 900;
@@ -418,7 +427,9 @@ button { font-family: inherit; }
 }
 .hero-win--dark {
   top: 0; right: 0;
-  border-color: rgba(255,255,255,.10);
+  /* behind, on the light page: a dark edge like the light window's - a light
+     one read as a white frame around the dark window */
+  border-color: rgba(10,20,36,.30);
   transform: translateZ(-90px);
   box-shadow: 0 40px 80px -20px rgba(10,20,36,.45), 0 12px 24px -8px rgba(10,20,36,.25);
   filter: brightness(.97);
@@ -431,6 +442,7 @@ button { font-family: inherit; }
 [data-theme="dark"] .hero-win--dark {
   top: auto; right: auto; bottom: 0; left: 0;
   z-index: 1;
+  border-color: rgba(255,255,255,.10);
   transform: translateZ(70px);
   box-shadow: 0 50px 100px -24px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.06);
   filter: none;
