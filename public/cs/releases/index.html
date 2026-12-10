@@ -73,9 +73,9 @@ document.head.appendChild(s);
 <link rel="preload" href="/fonts/archivo-latin-ext-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 
 <link rel="stylesheet" href="/js/vendor/photoswipe/photoswipe.css">
-<link rel="stylesheet" href="/css/main.css?v=fb6596c2ab">
+<link rel="stylesheet" href="/css/main.css?v=10627c57b0">
 <script defer src="/js/main.js?v=5bce32de68" data-gallery-module="/js/gallery.js?v=ac511016ba"></script>
-<script defer src="/js/consent.js?v=1b9dd9c2fd"></script>
+<script defer src="/js/consent.js?v=43dcd3ea2b"></script>
 </head>
 <body>
 <header class="site-header">
@@ -939,9 +939,9 @@ document.head.appendChild(s);
 
 
 <section class="consent" id="consent" role="region" aria-labelledby="consent-title" hidden>
-  <h2 class="consent-title" id="consent-title">Cookies na tomto webu</h2>
+  <h2 class="consent-title" id="consent-title"><svg class="consent-icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M17.6 10.2A7.6 7.6 0 1 1 9.8 2.4a2.6 2.6 0 0 0 3.1 3.1 2.6 2.6 0 0 0 4.7 4.7Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7" cy="8" r="1.15" fill="currentColor"/><circle cx="11.6" cy="12.4" r="1.15" fill="currentColor"/><circle cx="6.9" cy="13" r=".95" fill="currentColor"/></svg><span>Cookies</span></h2>
   <div class="consent-view" data-consent-view="banner">
-    <p class="consent-text">Pokud souhlasíte, použije tento web cookies Google Analytics a Google Ads, aby spočítal návštěvy a stažení a ukázal, které reklamy sem lidi přivádějí. Svou volbu můžete kdykoli změnit v „Nastavení cookies“ dole na každé stránce. <a href="/cs/privacy/">Ochrana soukromí</a></p>
+    <p class="consent-text">S vaším souhlasem měří Google Analytics a Google Ads návštěvnost a úspěšnost reklam a reklamy webu pak můžete vidět i jinde. Volbu změníte kdykoli dole na stránce. <a href="/cs/privacy/">Ochrana soukromí</a></p>
     <div class="consent-actions">
       <button type="button" class="consent-btn" data-consent-action="accept">Přijmout vše</button>
       <button type="button" class="consent-btn" data-consent-action="reject">Odmítnout vše</button>
@@ -949,36 +949,38 @@ document.head.appendChild(s);
     </div>
   </div>
   <div class="consent-view" id="consent-settings" data-consent-view="settings" hidden>
+    <a class="consent-privacy" href="/cs/privacy/">Ochrana soukromí</a>
     <fieldset class="consent-options">
       <legend class="visually-hidden">Vyberte, co smí web používat</legend>
       <label class="consent-option">
+        <span class="consent-option-body"><span class="consent-option-name">Nezbytné <span class="consent-option-note">vždy zapnuto</span></span>
+        <span class="consent-option-text">Motiv, jazyk a tato volba, uložené jen ve vašem prohlížeči.</span></span>
         <input type="checkbox" checked disabled>
-        <span class="consent-option-body"><span class="consent-option-name">Nezbytné <span class="consent-option-note">(vždy zapnuto)</span></span>
-        <span class="consent-option-text">Pamatuje si barevný motiv, jazyk a tuto volbu. Ukládá se jen ve vašem prohlížeči.</span></span>
       </label>
       <label class="consent-option">
-        <input type="checkbox" name="analytics">
         <span class="consent-option-body"><span class="consent-option-name">Analytika</span>
-        <span class="consent-option-text">Počítá návštěvy, zobrazené stránky a stažení, aby bylo vidět, co funguje. (Google Analytics)</span></span>
+        <span class="consent-option-text">Počítá návštěvy a stažení (Google Analytics).</span></span>
+        <input type="checkbox" name="analytics">
       </label>
       <label class="consent-option">
-        <input type="checkbox" name="ads">
         <span class="consent-option-body"><span class="consent-option-name">Měření reklam</span>
-        <span class="consent-option-text">Pozná, že návštěva přišla z reklamy tohoto webu, a připíše jí stažení. (Google Ads)</span></span>
+        <span class="consent-option-text">Ukáže, které reklamy sem přivádějí návštěvníky (Google Ads).</span></span>
+        <input type="checkbox" name="ads">
       </label>
       <label class="consent-option">
-        <input type="checkbox" name="personalization">
         <span class="consent-option-body"><span class="consent-option-name">Personalizace reklam</span>
-        <span class="consent-option-text">Umožní znovu ukázat reklamy tohoto webu na jiných webech lidem, kteří ho už navštívili (remarketing). Vyžaduje měření reklam.</span></span>
+        <span class="consent-option-text">Google vám může ukázat reklamy tohoto webu i na jiných webech (remarketing). Vyžaduje měření reklam.</span></span>
+        <input type="checkbox" name="personalization">
       </label>
     </fieldset>
-    <p class="consent-text consent-text--small"><a href="/cs/privacy/">Ochrana soukromí</a></p>
-    <div class="consent-actions">
-      <button type="button" class="consent-btn" data-consent-action="save">Uložit volbu</button>
-      <button type="button" class="consent-btn" data-consent-action="accept">Přijmout vše</button>
-      <button type="button" class="consent-btn" data-consent-action="reject">Odmítnout vše</button>
-      <button type="button" class="consent-btn consent-btn--quiet" data-consent-action="close">Zavřít</button>
+    <div class="consent-foot">
+      <div class="consent-actions">
+        <button type="button" class="consent-btn" data-consent-action="save">Uložit volbu</button>
+        <button type="button" class="consent-btn" data-consent-action="accept">Přijmout vše</button>
+        <button type="button" class="consent-btn" data-consent-action="reject">Odmítnout vše</button>
+      </div>
     </div>
+    <button type="button" class="consent-close" data-consent-action="close" title="Zavřít"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="visually-hidden">Zavřít</span></button>
   </div>
 </section>
 

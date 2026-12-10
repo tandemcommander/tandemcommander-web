@@ -2,10 +2,13 @@
     contracts/consent-ui.md). Rendered only when a measurement ID is
     configured; hidden until js/consent.js decides to show it, so without
     scripting nothing appears (and nothing is measured). Not a modal: no
-    backdrop, no focus trap. The three choices are equally prominent. -#}
+    backdrop, no focus trap. The three choices are equally prominent.
+    Banner: one slim bar on wide screens (icon + title | text | buttons).
+    Settings: one row per category, the native checkbox drawn as a switch on
+    the right; Close is an icon button in the corner (last in tab order). -#}
 {%- set locale = lang | locale -%}
 <section class="consent" id="consent" role="region" aria-labelledby="consent-title" hidden>
-  <h2 class="consent-title" id="consent-title">{{ lang | t("consent.title") }}</h2>
+  <h2 class="consent-title" id="consent-title"><svg class="consent-icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M17.6 10.2A7.6 7.6 0 1 1 9.8 2.4a2.6 2.6 0 0 0 3.1 3.1 2.6 2.6 0 0 0 4.7 4.7Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7" cy="8" r="1.15" fill="currentColor"/><circle cx="11.6" cy="12.4" r="1.15" fill="currentColor"/><circle cx="6.9" cy="13" r=".95" fill="currentColor"/></svg><span>{{ lang | t("consent.title") }}</span></h2>
   <div class="consent-view" data-consent-view="banner">
     <p class="consent-text">{{ lang | t("consent.text") }} <a href="{{ locale.url }}privacy/">{{ lang | t("consent.privacyLink") }}</a></p>
     <div class="consent-actions">
@@ -15,27 +18,29 @@
     </div>
   </div>
   <div class="consent-view" id="consent-settings" data-consent-view="settings" hidden>
+    <a class="consent-privacy" href="{{ locale.url }}privacy/">{{ lang | t("consent.privacyLink") }}</a>
     <fieldset class="consent-options">
       <legend class="visually-hidden">{{ lang | t("consent.settingsLegend") }}</legend>
       <label class="consent-option">
-        <input type="checkbox" checked disabled>
-        <span class="consent-option-body"><span class="consent-option-name">{{ lang | t("consent.necessary") }} <span class="consent-option-note">({{ lang | t("consent.alwaysOn") }})</span></span>
+        <span class="consent-option-body"><span class="consent-option-name">{{ lang | t("consent.necessary") }} <span class="consent-option-note">{{ lang | t("consent.alwaysOn") }}</span></span>
         <span class="consent-option-text">{{ lang | t("consent.necessaryText") }}</span></span>
+        <input type="checkbox" checked disabled>
       </label>
       {%- for cat in ["analytics", "ads", "personalization"] %}
       <label class="consent-option">
-        <input type="checkbox" name="{{ cat }}">
         <span class="consent-option-body"><span class="consent-option-name">{{ lang | t("consent." + cat) }}</span>
         <span class="consent-option-text">{{ lang | t("consent." + cat + "Text") }}</span></span>
+        <input type="checkbox" name="{{ cat }}">
       </label>
       {%- endfor %}
     </fieldset>
-    <p class="consent-text consent-text--small"><a href="{{ locale.url }}privacy/">{{ lang | t("consent.privacyLink") }}</a></p>
-    <div class="consent-actions">
-      <button type="button" class="consent-btn" data-consent-action="save">{{ lang | t("consent.save") }}</button>
-      <button type="button" class="consent-btn" data-consent-action="accept">{{ lang | t("consent.acceptAll") }}</button>
-      <button type="button" class="consent-btn" data-consent-action="reject">{{ lang | t("consent.rejectAll") }}</button>
-      <button type="button" class="consent-btn consent-btn--quiet" data-consent-action="close">{{ lang | t("consent.close") }}</button>
+    <div class="consent-foot">
+      <div class="consent-actions">
+        <button type="button" class="consent-btn" data-consent-action="save">{{ lang | t("consent.save") }}</button>
+        <button type="button" class="consent-btn" data-consent-action="accept">{{ lang | t("consent.acceptAll") }}</button>
+        <button type="button" class="consent-btn" data-consent-action="reject">{{ lang | t("consent.rejectAll") }}</button>
+      </div>
     </div>
+    <button type="button" class="consent-close" data-consent-action="close" title="{{ lang | t("consent.close") }}"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="visually-hidden">{{ lang | t("consent.close") }}</span></button>
   </div>
 </section>

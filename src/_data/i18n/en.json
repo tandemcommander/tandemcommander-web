@@ -143,8 +143,8 @@
     "desc2000": "Tandem Commander is a fast, keyboard-friendly two-pane file manager for Windows 11. It carries on the classic orthodox file manager working style: source panel on the left, target on the right, function keys along the bottom edge, a shortcut for everything, and a command line that stays exactly where your hands already are. Each panel can keep several directories open in tabs, browser-style: every tab remembers its own view, sort order, filter, selection and history, and the whole set is restored at the next start. The program was born from the open source Open Salamander codebase and now runs on its own modernized core built for Windows 11: names and paths are Unicode end to end, so accents and non-Latin scripts render correctly everywhere, and paths past the old 260-character limit just work. An SFTP plugin puts a Linux server in one panel and your disk in the other, with password or private-key authentication, host-key verification and unix permissions shown directly in the panel. Pressing F3 on a source or configuration file opens the Code Viewer with syntax highlighting for more than 200 languages and formats in twelve colour schemes; on a Markdown file it opens a rendered view with headings, lists, tables and code blocks; the image viewer and fast, correctly rotated thumbnails handle large photo folders. In cloud-synced folders the panels show the same sync-status badges as Windows Explorer, and TortoiseGit and TortoiseSVN badges appear next to them. The Command Shell key opens the shell you choose - Command Prompt, PowerShell, Windows Terminal, Git Bash or any program. An import wizard brings hot paths, FTP connections, the user menu and plugin settings over from Altap and Open Salamander. The classic light look remains the default, and a dark theme offers the same layout and information density. Tandem Commander is free software, open source under GPLv2 or later, with the full source code, issue tracker and all releases available on GitHub."
   },
   "consent": {
-    "title": "Cookies on this site",
-    "text": "With your permission, this site uses cookies from Google Analytics and Google Ads to count visits and downloads and to see which ads bring people here. You can change your choice at any time under “Cookie settings” at the bottom of every page.",
+    "title": "Cookies",
+    "text": "With your consent, Google Analytics and Google Ads measure visits and ad performance, and you may see this site’s ads elsewhere. Change your choice any time at the bottom of the page.",
     "privacyLink": "Privacy policy",
     "acceptAll": "Accept all",
     "rejectAll": "Reject all",
@@ -154,13 +154,13 @@
     "close": "Close",
     "alwaysOn": "always on",
     "necessary": "Necessary",
-    "necessaryText": "Remembers your colour theme, language and this choice. Stored only in your browser.",
+    "necessaryText": "Theme, language and this choice, kept only in your browser.",
     "analytics": "Analytics",
-    "analyticsText": "Counts visits, pages viewed and downloads, so it is clear what works. (Google Analytics)",
+    "analyticsText": "Counts visits and downloads (Google Analytics).",
     "ads": "Ad measurement",
-    "adsText": "Recognises that a visit came from one of the site's ads and credits the downloads to that ad. (Google Ads)",
+    "adsText": "Shows which ads bring visitors here (Google Ads).",
     "personalization": "Ad personalisation",
-    "personalizationText": "Lets the site's ads be shown again on other websites to people who have visited this one (remarketing). Needs ad measurement."
+    "personalizationText": "Lets Google show this site’s ads to you on other websites (remarketing). Needs ad measurement."
   },
   "metaPrivacy": {
     "title": "Privacy - Tandem Commander",

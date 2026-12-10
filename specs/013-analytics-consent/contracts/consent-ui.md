@@ -8,19 +8,25 @@ Rendered only when measurement is enabled (`analytics.enabled`). All texts come 
 
 - `components/consent.njk`, included by `layout.njk` at the end of `<body>` (all layout pages; not `404.html`).
 - Root: `<section class="consent" id="consent" role="region" aria-labelledby="consent-title" hidden>`. Not a modal: no backdrop, no `aria-modal`, no focus trap.
-- **Banner view**: heading `consent.title` (visually small), 2–3 sentences `consent.text`, link to the privacy page (`{{ locale.url }}privacy/`), three buttons of the same class, size and visual weight, in this order: **Accept all** (`consent.acceptAll`), **Reject all** (`consent.rejectAll`), **Settings** (`consent.settings`).
+- **Banner view**: heading `consent.title` ("Cookies", with an inline cookie icon, `aria-hidden`), 2 sentences `consent.text`, link to the privacy page (`{{ locale.url }}privacy/`), three buttons of the same class, size, width and visual weight, in this order: **Accept all** (`consent.acceptAll`), **Reject all** (`consent.rejectAll`), **Settings** (`consent.settings`).
 - **Settings view** (same box, replaces the banner view; `aria-expanded` on the Settings button):
-  - "Necessary" - checked, disabled, with `consent.necessaryText`.
+  - One row per category: name and a one-line description on the left, the native checkbox drawn as a switch on the right (the whole row is its label).
+  - "Necessary" - checked, disabled, with `consent.necessaryText` and the `consent.alwaysOn` tag.
   - Three checkboxes, unchecked unless a stored choice says otherwise: Analytics, Ad measurement, Ad personalisation - each with a one-line description.
-  - Buttons: **Save choice** (`consent.save`), **Accept all**, **Reject all**.
+  - The privacy link comes first in the view and is shown in the header row, left of Close.
+  - Footer: the buttons **Save choice** (`consent.save`), **Accept all**, **Reject all** - same style and width; the footer is sticky at the bottom edge of the box when the list has to scroll, and the box has a matching scroll padding so a focused switch is never hidden under it.
+  - **Close** (`consent.close`): an icon button (×) in the top-right corner, its label visually hidden; last in the tab order.
   - Toggling personalisation on checks ad measurement; unchecking ad measurement unchecks personalisation (invariant, data-model §3).
 - **Footer**: the bottom legal line becomes `{{ site.domain }} · {{ site.license }} · <a href="…/privacy/">Privacy</a> · <button type="button" class="footer-legal-link" data-consent-open hidden>Cookie settings</button>`. The Privacy link is always present; the button is rendered only when enabled and unhidden by the script (pattern of the winget copy button).
 
 ## Layout
 
-- ≥ 600 px wide: fixed box centred at the bottom (author's review 2026-12-09), `bottom` 16 px, width up to 900 px, max-height 80 vh with internal scroll; ≥ 860 px the banner view is two columns (text | three buttons) and the settings list two columns.
-- < 600 px: fixed, full width at the bottom edge, buttons stacked in a row that wraps; height kept so that the header and at least half of the viewport remain visible.
-- `position: fixed` → no layout shift (SC-005). Colours, fonts, radii, focus ring from the existing design tokens; light and dark theme.
+- Inverse surface (author's review 2026-12-10): a dark ink bar on the light theme, a pale bar on the dark theme, with consent-local colour properties scoped like the site tokens; brand orange for the icon, links, switches and focus ring.
+- ≥ 860 px wide: the banner is one slim bar centred at the bottom, `bottom` 16 px, as wide as its content up to 1200 px: icon + title | separator | two lines of text with the privacy link | three buttons of equal width (34 px high, labels never wrap). 860–1199 px: the title word is visually hidden (icon stays) so the text keeps to few lines. Requires `:has()`; without it the banner falls back to the stacked card.
+- 600–859 px: the banner is a centred card up to 560 px, title above the text, buttons in a row of three equal columns.
+- Settings view at ≥ 600 px: a centred panel up to 560 px wide, max-height 80 vh with internal scroll.
+- < 600 px: a floating sheet with an 8 px inset at the bottom edge (plus the safe area), buttons 42 px high in one row of three equal columns (below 360 px Accept all and Reject all share a row and Settings / Save choice get a full-width row); max-height 50 vh with internal scroll, so the header and at least half of the viewport remain visible.
+- `position: fixed` → no layout shift (SC-005). Fonts, radii and the brand colour from the existing design tokens; light and dark theme.
 - z-index above page content, below the PhotoSwipe viewer.
 
 ## Behaviour (`src/js/consent.js`)
