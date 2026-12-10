@@ -38,22 +38,22 @@
     }
   },
   "dark-theme/dark": {
-    "appVersion": "0.4.0",
-    "appBuild": 197,
-    "capturedAt": "2026-11-26",
+    "appVersion": "0.5.0",
+    "appBuild": 198,
+    "capturedAt": "2026-12-10",
     "environment": "sandbox",
     "dpi": 96,
     "width": 1200,
     "height": 800,
     "files": {
-      "full": "assets/gallery/dark-theme-dark.627ecdd4ee.webp",
-      "card": "assets/gallery/dark-theme-dark-640.129b1593de.webp",
+      "full": "assets/gallery/dark-theme-dark.d4fa17c2e1.webp",
+      "card": "assets/gallery/dark-theme-dark-640.86f579ff51.webp",
       "cardWidth": 640,
       "cardHeight": 427
     },
     "bytes": {
-      "full": 16660,
-      "card": 13842
+      "full": 16280,
+      "card": 13942
     }
   },
   "icon-style/light": {
@@ -76,21 +76,21 @@
     }
   },
   "main-window/light": {
-    "appVersion": "0.4.0",
-    "appBuild": 197,
-    "capturedAt": "2026-11-26",
+    "appVersion": "0.5.0",
+    "appBuild": 198,
+    "capturedAt": "2026-12-10",
     "environment": "sandbox",
     "dpi": 96,
     "width": 1200,
     "height": 800,
     "files": {
-      "full": "assets/gallery/main-window-light.7cac662486.webp",
-      "card": "assets/gallery/main-window-light-640.774c786ed5.webp",
+      "full": "assets/gallery/main-window-light.474611a7d8.webp",
+      "card": "assets/gallery/main-window-light-640.9504716fcd.webp",
       "cardWidth": 640,
       "cardHeight": 427
     },
     "bytes": {
-      "full": 18220,
+      "full": 18518,
       "card": 16204
     }
   },
@@ -114,60 +114,60 @@
     }
   },
   "panel-tabs/light": {
-    "appVersion": "0.4.0",
-    "appBuild": 197,
-    "capturedAt": "2026-11-26",
+    "appVersion": "0.5.0",
+    "appBuild": 198,
+    "capturedAt": "2026-12-10",
     "environment": "sandbox",
     "dpi": 96,
     "width": 1200,
     "height": 800,
     "files": {
-      "full": "assets/gallery/panel-tabs-light.ff0f5c57bd.webp",
-      "card": "assets/gallery/panel-tabs-light-640.2c3d355356.webp",
+      "full": "assets/gallery/panel-tabs-light.511eb2a6ed.webp",
+      "card": "assets/gallery/panel-tabs-light-640.21cb05ace1.webp",
       "cardWidth": 640,
       "cardHeight": 427
     },
     "bytes": {
-      "full": 18606,
-      "card": 14100
+      "full": 18800,
+      "card": 14214
     }
   },
   "quick-search/light": {
-    "appVersion": "0.4.0",
-    "appBuild": 197,
-    "capturedAt": "2026-11-26",
+    "appVersion": "0.5.0",
+    "appBuild": 198,
+    "capturedAt": "2026-12-10",
     "environment": "sandbox",
     "dpi": 96,
     "width": 1200,
     "height": 800,
     "files": {
-      "full": "assets/gallery/quick-search-light.2499dab378.webp",
-      "card": "assets/gallery/quick-search-light-640.a486e8ee19.webp",
+      "full": "assets/gallery/quick-search-light.df2f644648.webp",
+      "card": "assets/gallery/quick-search-light-640.9c26860813.webp",
       "cardWidth": 640,
       "cardHeight": 427
     },
     "bytes": {
-      "full": 18762,
-      "card": 14610
+      "full": 19116,
+      "card": 14554
     }
   },
   "rename-in-place/light": {
-    "appVersion": "0.4.0",
-    "appBuild": 197,
-    "capturedAt": "2026-11-26",
+    "appVersion": "0.5.0",
+    "appBuild": 198,
+    "capturedAt": "2026-12-10",
     "environment": "sandbox",
     "dpi": 96,
     "width": 1200,
     "height": 800,
     "files": {
-      "full": "assets/gallery/rename-in-place-light.183f07916b.webp",
-      "card": "assets/gallery/rename-in-place-light-640.026314dfd7.webp",
+      "full": "assets/gallery/rename-in-place-light.afbb36fb2a.webp",
+      "card": "assets/gallery/rename-in-place-light-640.84e9551af3.webp",
       "cardWidth": 640,
       "cardHeight": 427
     },
     "bytes": {
-      "full": 17382,
-      "card": 17036
+      "full": 17590,
+      "card": 17040
     }
   },
   "tabs-configuration/light": {
@@ -190,41 +190,41 @@
     }
   },
   "thumbnails/light": {
-    "appVersion": "0.4.0",
-    "appBuild": 197,
-    "capturedAt": "2026-11-26",
+    "appVersion": "0.5.0",
+    "appBuild": 198,
+    "capturedAt": "2026-12-10",
     "environment": "sandbox",
     "dpi": 96,
     "width": 1200,
     "height": 800,
     "files": {
-      "full": "assets/gallery/thumbnails-light.f56e8ac46f.webp",
-      "card": "assets/gallery/thumbnails-light-640.d846ad2aa3.webp",
+      "full": "assets/gallery/thumbnails-light.7453252cb6.webp",
+      "card": "assets/gallery/thumbnails-light-640.e8f2e3884e.webp",
       "cardWidth": 640,
       "cardHeight": 427
     },
     "bytes": {
-      "full": 137864,
-      "card": 23422
+      "full": 138612,
+      "card": 23518
     }
   },
   "unicode-long-paths/light": {
-    "appVersion": "0.4.0",
-    "appBuild": 197,
-    "capturedAt": "2026-11-26",
+    "appVersion": "0.5.0",
+    "appBuild": 198,
+    "capturedAt": "2026-12-10",
     "environment": "sandbox",
     "dpi": 96,
     "width": 1200,
     "height": 800,
     "files": {
-      "full": "assets/gallery/unicode-long-paths-light.3f1dc756f6.webp",
-      "card": "assets/gallery/unicode-long-paths-light-640.f6bf396fad.webp",
+      "full": "assets/gallery/unicode-long-paths-light.994555ec42.webp",
+      "card": "assets/gallery/unicode-long-paths-light-640.42b67c5a35.webp",
       "cardWidth": 640,
       "cardHeight": 427
     },
     "bytes": {
-      "full": 18334,
-      "card": 15016
+      "full": 18696,
+      "card": 15044
     }
   },
   "update-settings/light": {

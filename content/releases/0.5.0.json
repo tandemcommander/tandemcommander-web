@@ -1,0 +1,78 @@
+{
+  "version": "0.5.0",
+  "date": "2026-12-10",
+  "build": 198,
+  "kind": "feature",
+  "summary": {
+    "en": "This version adds the Git Client for working with Git repositories, a Tree view of the panel, and copying files to and from a phone.",
+    "cs": "Tato verze přidává Git Client pro práci s repozitáři Git, stromové zobrazení panelu a kopírování souborů do telefonu i z něj."
+  },
+  "highlights": [
+    {
+      "id": "git-client",
+      "title": {
+        "en": "Git Client",
+        "cs": "Git Client"
+      },
+      "text": {
+        "en": "`Ctrl+Shift+G` opens a window for the Git repository of the current folder. It covers staging, commits, branches, merge, rebase, pull, push, history and diffs. It requires Git for Windows 2.41 or newer.",
+        "cs": "`Ctrl+Shift+G` otevře okno pro repozitář Git aktuální složky. Pokrývá přípravu změn ke commitu, commity, větve, merge, rebase, pull, push, historii a rozdíly. Vyžaduje Git for Windows 2.41 nebo novější."
+      }
+    },
+    {
+      "id": "tree-view",
+      "title": {
+        "en": "Tree view in the panel",
+        "cs": "Stromové zobrazení v panelu"
+      },
+      "text": {
+        "en": "`Alt+1` shows the panel's folder as an expandable tree. Copy, move, delete and rename work on the displayed items, and the panel remembers its expanded folders.",
+        "cs": "`Alt+1` zobrazí složku panelu jako rozbalovací strom. Kopírování, přesun, mazání i přejmenování pracují se zobrazenými položkami a panel si pamatuje rozbalené složky."
+      }
+    },
+    {
+      "id": "git-safety",
+      "title": {
+        "en": "Git Client: sign-in, progress, undo",
+        "cs": "Git Client: přihlášení, průběh, vrácení"
+      },
+      "text": {
+        "en": "The Git Client asks for a password or token and can store it protected by Windows. Long operations show a progress window; Cancel stops only steps that can be stopped safely. Commands that discard work can be undone.",
+        "cs": "Git Client se ptá na heslo nebo token a může je uložit chráněné systémem Windows. Dlouhé operace zobrazují okno s průběhem; Zrušit zastaví jen kroky, které lze bezpečně přerušit. Příkazy zahazující práci lze vrátit."
+      }
+    },
+    {
+      "id": "phone-files",
+      "title": {
+        "en": "Copying to and from a phone",
+        "cs": "Kopírování do telefonu a z telefonu"
+      },
+      "text": {
+        "en": "With a phone open in a panel, Copy and Move work in both directions, including drag and drop. Delete, Create Directory and Rename work on the phone as well.",
+        "cs": "U telefonu otevřeného v panelu fungují kopírování a přesun oběma směry, včetně přetažení. Na telefonu fungují také mazání, vytvoření adresáře a přejmenování."
+      }
+    },
+    {
+      "id": "viewer-refresh",
+      "title": {
+        "en": "Viewer changes",
+        "cs": "Změny v prohlížečích"
+      },
+      "text": {
+        "en": "The Markdown Viewer reloads the file with `F5`, or automatically when Automatic Refresh is on, and keeps the scroll position. The Code Viewer remembers its search term. Both open without delay on a slow network.",
+        "cs": "Prohlížeč Markdownu načte soubor znovu klávesou `F5`, nebo automaticky při zapnutém automatickém obnovení, a zachová pozici. Prohlížeč kódu si pamatuje hledaný text. Oba se na pomalé síti otevírají bez zdržení."
+      }
+    },
+    {
+      "id": "folder-picker",
+      "title": {
+        "en": "Standard folder picker",
+        "cs": "Standardní výběr složky"
+      },
+      "text": {
+        "en": "Browsing for a folder, in the program and in the plug-ins, opens the standard Windows folder picker with an address bar and search. Its title is now correct in every language.",
+        "cs": "Výběr složky v programu i v pluginech otevírá standardní dialog Windows s adresním řádkem a hledáním. Titulek dialogu je nyní správně ve všech jazycích."
+      }
+    }
+  ]
+}
