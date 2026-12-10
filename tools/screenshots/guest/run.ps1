@@ -105,6 +105,32 @@ try {
     }
     $result.checks['webview2'] = if ($wv2) { "$wv2" } else { 'MISSING' }
 
+    # ---- Git for Windows (the Git Client scene needs it) ----------------
+    # The Sandbox has no network, so the official installer is mapped in from
+    # .work/installers like WebView2's. Installed silently with its defaults;
+    # the driver's own PATH is extended so the program, started from here,
+    # finds git.exe. A global configuration for this throw-away account: a
+    # default branch name, and every folder accepted as a safe directory (the
+    # workspace is created by the elevated driver, so its owner is the
+    # Administrators group, which an unelevated Git would refuse).
+    $gitExe = 'C:\Program Files\Git\cmd\git.exe'
+    if (-not (Test-Path $gitExe) -and $job.gitInstaller) {
+        Write-Progress-Line 'git-install'
+        $p = Start-Process -FilePath (Join-Path 'C:\installer' $job.gitInstaller) -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/NOCANCEL', '/SP-' -Wait -PassThru
+        if ($p.ExitCode -ne 0) { throw "Git for Windows installer exited with code $($p.ExitCode)" }
+    }
+    if (Test-Path $gitExe) {
+        $env:Path = 'C:\Program Files\Git\cmd;' + $env:Path
+        $prevPref = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+        & $gitExe config --global init.defaultBranch main 2>$null
+        & $gitExe config --global --replace-all safe.directory '*' 2>$null
+        & $gitExe config --global core.autocrlf false 2>$null
+        $result.checks['git'] = ((& $gitExe --version 2>$null) -join ' ')
+        $ErrorActionPreference = $prevPref
+    } else {
+        $result.checks['git'] = 'MISSING'
+    }
+
     # ---- install the published installer --------------------------------
     Write-Progress-Line 'install'
     # Skipped when a restart of the guest already installed it (see above).
@@ -172,6 +198,43 @@ try {
                     [IO.File]::WriteAllBytes((Join-Path $target $name), $bytes)
                 }
             }
+            'gitrepo' {
+                # A small repository with a fixed history: every step either
+                # writes or copies a file, or runs git - commits with the date
+                # the step gives, by the invented author of the item.
+                if (-not (Test-Path $gitExe)) { throw 'workspace.json: a gitrepo needs Git for Windows (.work/installers/Git-*-64-bit.exe)' }
+                New-Item -ItemType Directory -Path $target -Force | Out-Null
+                $utf8 = New-Object System.Text.UTF8Encoding($false)
+                $env:GIT_AUTHOR_NAME = $item.author.name; $env:GIT_COMMITTER_NAME = $item.author.name
+                $env:GIT_AUTHOR_EMAIL = $item.author.email; $env:GIT_COMMITTER_EMAIL = $item.author.email
+                foreach ($step in $item.steps) {
+                    if ($step.write) {
+                        $file = Join-Path $target $step.write
+                        New-Item -ItemType Directory -Path (Split-Path $file) -Force | Out-Null
+                        [IO.File]::WriteAllText($file, $step.content, $utf8)
+                    } elseif ($step.append) {
+                        [IO.File]::AppendAllText((Join-Path $target $step.append), $step.content, $utf8)
+                    } elseif ($step.copy) {
+                        $file = Join-Path $target $step.to
+                        New-Item -ItemType Directory -Path (Split-Path $file) -Force | Out-Null
+                        Copy-Item -LiteralPath (Join-Path $WS $step.copy) -Destination $file -Force
+                    } elseif ($step.git) {
+                        $when = if ($step.date) { $step.date } else { '2026-08-01T09:00:00+02:00' }
+                        $env:GIT_AUTHOR_DATE = $when; $env:GIT_COMMITTER_DATE = $when
+                        $gitArgs = @('-C', $target) + @($step.git)
+                        $prevPref = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+                        $out = & $gitExe @gitArgs 2>&1 | Out-String
+                        $code = $LASTEXITCODE
+                        $ErrorActionPreference = $prevPref
+                        if ($code -ne 0) { throw "workspace.json: git $($step.git -join ' ') failed ($code): $out" }
+                    } else {
+                        throw "workspace.json: unknown gitrepo step in $($item.path)"
+                    }
+                }
+                foreach ($v in 'GIT_AUTHOR_NAME', 'GIT_COMMITTER_NAME', 'GIT_AUTHOR_EMAIL', 'GIT_COMMITTER_EMAIL', 'GIT_AUTHOR_DATE', 'GIT_COMMITTER_DATE') {
+                    Remove-Item "Env:\$v" -ErrorAction SilentlyContinue
+                }
+            }
             default { throw "workspace.json: unknown item type '$($item.type)'" }
         }
     }
@@ -190,6 +253,23 @@ try {
             Sort-Object { $_.FullName.Length } -Descending | ForEach-Object { try { $_.LastWriteTime = $when } catch { } }
     }
     (Get-Item $WS).LastWriteTime = $default
+
+    # ---- desktop background -----------------------------------------------
+    # One neutral solid colour, no wallpaper (author's rule, 2026-12-10). The
+    # title bar's Mica backdrop is tinted by the desktop behind the window, so
+    # the Sandbox's own wallpaper coloured every title bar - bluish in the
+    # 0.4.0 pictures, greenish in the first 0.5.0 run. Written to the registry
+    # too, so the second boot after the UAC restart keeps it.
+    Write-Progress-Line 'desktop'
+    $DesktopRgb = @(128, 128, 128)
+    Set-ItemProperty 'HKCU:\Control Panel\Desktop' -Name 'WallPaper' -Value ''
+    Set-ItemProperty 'HKCU:\Control Panel\Colors' -Name 'Background' -Value ($DesktopRgb -join ' ')
+    $wallpapersKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Wallpapers'
+    if (-not (Test-Path $wallpapersKey)) { New-Item -Path $wallpapersKey -Force | Out-Null }
+    Set-ItemProperty $wallpapersKey -Name 'BackgroundType' -Value 1 -Type DWord   # solid colour
+    [TcShots.Win32]::SetSolidDesktop($DesktopRgb[0], $DesktopRgb[1], $DesktopRgb[2])
+    Start-Sleep -Seconds 2      # let the compositor pick up the new backdrop
+    $result.checks['desktop'] = 'solid ' + ($DesktopRgb -join ',')
 
     # ---- starting the application ---------------------------------------
     # The Sandbox logon command runs elevated, and an elevated instance appends
@@ -451,6 +531,22 @@ try {
                         Assert-Window $hwnd
                         [TcShots.Win32]::Capture($hwnd, $path, $false)
                         $script:lastTitle = [TcShots.Win32]::TitleOf($hwnd)
+                    }
+                    # The title bar must come out neutral grey: a tint means the
+                    # desktop behind the window was not the solid background.
+                    # Sampled in the empty middle of the title bar, above the text.
+                    $rgb = [TcShots.Win32]::PixelOf($path, 700, 4)
+                    $spread = ($rgb | Measure-Object -Maximum).Maximum - ($rgb | Measure-Object -Minimum).Minimum
+                    if ($spread -gt 4) {
+                        throw "the title bar is tinted ($($rgb -join ',')) - the desktop background is not a neutral solid colour"
+                    }
+                    # No black stripe along the edges (PrintWindow's undrawn border).
+                    $size = [System.Drawing.Image]::FromFile($path); $pw = $size.Width; $ph = $size.Height; $size.Dispose()
+                    foreach ($pt in @(@(0, [int]($ph / 2)), @(($pw - 1), [int]($ph / 2)), @([int]($pw / 2), ($ph - 1)))) {
+                        $edge = [TcShots.Win32]::PixelOf($path, $pt[0], $pt[1])
+                        if (($edge | Measure-Object -Maximum).Maximum -eq 0) {
+                            throw "a black stripe on the picture's edge at $($pt -join ',') - the frame border was not trimmed"
+                        }
                     }
                     $captured = $true
                 }

@@ -62,6 +62,33 @@ namespace TcShots
         const int SW_RESTORE = 9;
         const uint INPUT_KEYBOARD = 1, KEYEVENTF_KEYUP = 0x0002, KEYEVENTF_UNICODE = 0x0004, KEYEVENTF_EXTENDEDKEY = 0x0001;
 
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern bool SystemParametersInfo(uint action, uint param, string value, uint winIni);
+        [DllImport("user32.dll")] static extern bool SetSysColors(int count, int[] elements, int[] colours);
+
+        const uint SPI_SETDESKWALLPAPER = 0x0014, SPIF_UPDATEINIFILE = 0x01, SPIF_SENDCHANGE = 0x02;
+        const int COLOR_DESKTOP = 1;
+
+        // One solid colour on the desktop, no wallpaper. The title bar's Mica
+        // backdrop takes its tint from the desktop behind it: on the Sandbox's
+        // own wallpaper the 0.4.0 pictures came out bluish and the 0.5.0 ones
+        // greenish. A neutral solid colour keeps every picture alike.
+        public static void SetSolidDesktop(int r, int g, int b)
+        {
+            SystemParametersInfo(SPI_SETDESKWALLPAPER, 0, "", SPIF_UPDATEINIFILE | SPIF_SENDCHANGE);
+            SetSysColors(1, new int[] { COLOR_DESKTOP }, new int[] { r | (g << 8) | (b << 16) });
+        }
+
+        // The colour of one pixel of a picture file, as "r,g,b" - used to check
+        // that a captured title bar came out neutral.
+        public static int[] PixelOf(string path, int x, int y)
+        {
+            using (Bitmap bmp = new Bitmap(path))
+            {
+                Color c = bmp.GetPixel(Math.Min(x, bmp.Width - 1), Math.Min(y, bmp.Height - 1));
+                return new int[] { c.R, c.G, c.B };
+            }
+        }
+
         // Pixel-exact geometry needs a per-monitor-aware process; call once at start.
         public static void EnablePerMonitorDpi()
         {
@@ -146,6 +173,9 @@ namespace TcShots
         // works on the outer rectangle, which includes the invisible border.
         public static void MoveResize(IntPtr hwnd, int x, int y, int width, int height)
         {
+            // CaptureBitmap trims the frame's edge pixels; the window is made
+            // that much larger, so the picture still has the scene's size.
+            width += 2 * EdgeTrim; height += EdgeTrim;
             RECT outer; GetWindowRect(hwnd, out outer);
             RECT frame = GetFrameBounds(hwnd);
             int padL = frame.Left - outer.Left, padT = frame.Top - outer.Top;
@@ -153,6 +183,12 @@ namespace TcShots
             SetWindowPos(hwnd, IntPtr.Zero, x - padL, y - padT, width + padL + padR, height + padT + padB, SWP_NOZORDER | SWP_NOACTIVATE);
             Thread.Sleep(200);
         }
+
+        // PrintWindow cannot draw the 1-pixel border DWM puts around the visible
+        // frame below the title bar: it comes out pure black on the left, right
+        // and bottom edge - a dark stripe on a light window. Those edge pixels
+        // are trimmed (MoveResize adds them to the window first).
+        public const int EdgeTrim = 1;
 
         // PrintWindow renders the window itself — independent of what covers it
         // and without the desktop showing through rounded corners.
@@ -169,8 +205,8 @@ namespace TcShots
                     try { PrintWindow(hwnd, hdc, PW_RENDERFULLCONTENT); }
                     finally { g.ReleaseHdc(hdc); }
                 }
-                Rectangle crop = new Rectangle(frame.Left - outer.Left, frame.Top - outer.Top,
-                                               frame.Right - frame.Left, frame.Bottom - frame.Top);
+                Rectangle crop = new Rectangle(frame.Left - outer.Left + EdgeTrim, frame.Top - outer.Top,
+                                               frame.Right - frame.Left - 2 * EdgeTrim, frame.Bottom - frame.Top - EdgeTrim);
                 return full.Clone(crop, PixelFormat.Format24bppRgb);
             }
         }

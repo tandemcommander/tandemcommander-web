@@ -127,6 +127,12 @@ function writeJob(args, installer) {
     installer: installer.name,
     webview2Installer: fs.existsSync(path.join(INSTALLERS, "MicrosoftEdgeWebView2RuntimeInstallerX64.exe"))
       ? "MicrosoftEdgeWebView2RuntimeInstallerX64.exe" : null,
+    // Git for Windows for the Git Client scene: the newest official installer
+    // put into .work/installers by hand (the Sandbox has no network).
+    gitInstaller: (fs.existsSync(INSTALLERS) ? fs.readdirSync(INSTALLERS) : [])
+      .filter((n) => /^Git-[\d.]+-64-bit\.exe$/.test(n))
+      .sort((x, y) => compareVersions(x.match(/^Git-([\d.]+)-/)[1], y.match(/^Git-([\d.]+)-/)[1]))
+      .pop() || null,
     themeValues: THEME_VALUES,
     scenes: args.scenes,
     theme: args.theme,
@@ -243,6 +249,14 @@ async function main() {
   spawn(SANDBOX_EXE, [wsb], { detached: true, stdio: "ignore" }).unref();
 
   const result = await waitForResult(args.diagnose ? "diagnose.json" : "result.json");
+  // The guest shuts itself down (Stop-Computer), but the Sandbox window has
+  // been seen to stay open afterwards - and the next run's preflight then
+  // refuses. The guest's work is done once its result is written, so the
+  // window is closed from here (not with --keep, which asks to keep it).
+  if (!args.keep) {
+    await new Promise((r) => setTimeout(r, 15000));
+    spawnSync("taskkill", ["/IM", "WindowsSandboxRemoteSession.exe", "/F"], { stdio: "ignore" });
+  }
   if (args.diagnose) {
     console.log("\n── environment probe ─────────────────────────────────");
     console.log(JSON.stringify(result, null, 2));
