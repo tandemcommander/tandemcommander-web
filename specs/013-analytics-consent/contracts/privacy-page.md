@@ -1,5 +1,7 @@
 # Contract: Privacy policy page
 
+> **Superseded in part by spec 014 (2026-12-11)**: one purpose, no "Without your consent" section, no ads, no legitimate interest - see [014 contracts/privacy-page.md](../../014-analytics-basic-consent/contracts/privacy-page.md).
+
 **Feature**: 013-analytics-consent | Requirements: FR-017 – FR-019, FR-021, FR-022 | Research: R11, R12
 
 ## Addresses and navigation

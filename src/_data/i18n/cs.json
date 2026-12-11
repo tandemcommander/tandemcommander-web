@@ -144,23 +144,13 @@
   },
   "consent": {
     "title": "Cookies",
-    "text": "S vaším souhlasem měří Google Analytics a Google Ads návštěvnost a úspěšnost reklam a reklamy webu pak můžete vidět i jinde. Volbu změníte kdykoli dole na stránce.",
+    "text": "S vaším souhlasem počítá Google Analytics návštěvy a stažení na tomto webu. Bez souhlasu se Googlu nic neposílá; volbu změníte kdykoli dole na stránce.",
     "privacyLink": "Ochrana soukromí",
-    "acceptAll": "Přijmout vše",
-    "rejectAll": "Odmítnout vše",
-    "settings": "Nastavení",
-    "settingsLegend": "Vyberte, co smí web používat",
-    "save": "Uložit volbu",
-    "close": "Zavřít",
-    "alwaysOn": "vždy zapnuto",
-    "necessary": "Nezbytné",
-    "necessaryText": "Motiv, jazyk a tato volba, uložené jen ve vašem prohlížeči.",
-    "analytics": "Analytika",
-    "analyticsText": "Počítá návštěvy a stažení (Google Analytics).",
-    "ads": "Měření reklam",
-    "adsText": "Ukáže, které reklamy sem přivádějí návštěvníky (Google Ads).",
-    "personalization": "Personalizace reklam",
-    "personalizationText": "Google vám může ukázat reklamy tohoto webu i na jiných webech (remarketing). Vyžaduje měření reklam."
+    "accept": "Přijmout",
+    "reject": "Odmítnout",
+    "statusOn": "Měření je teď povoleno.",
+    "statusOff": "Měření teď není povoleno.",
+    "close": "Zavřít"
   },
   "metaPrivacy": {
     "title": "Ochrana soukromí - Tandem Commander",
@@ -176,14 +166,11 @@
     "basicText": "Když přepnete barevný motiv nebo jazyk, prohlížeč si volbu zapamatuje, aby další stránka vypadala stejně; stejně se pamatuje i vaše volba cookies. Tyto údaje zůstávají ve vašem prohlížeči a nikam se neposílají. Poskytovatel hostingu, Cloudflare, zpracovává technické údaje, například vaši IP adresu, aby stránky doručil, a vede souhrnné statistiky požadavků bez cookies.",
     "offText": "Web neměří návštěvnost a nenastavuje žádné cookies.",
     "consentTitle": "S vaším souhlasem",
-    "consentIntro": "Jen pokud to povolíte v nastavení cookies, a to zvlášť pro každý z těchto účelů:",
+    "analyticsTitle": "Analytika",
     "analyticsText": "Google Analytics počítá návštěvy, zobrazené stránky, jazyk stránky a kliknutí na stažení, na příkaz winget, na odkazy na GitHub a na snímky obrazovky. Používá cookies s náhodným identifikátorem, aby poznal opakovanou návštěvu. Web nikdy neposílá vaše jméno, e-mail ani jiné osobní údaje.",
-    "adsText": "Pokud jste přišli přes reklamu tohoto webu v Google Ads, uloží se identifikátor kliknutí, aby bylo možné stažení připsat té reklamě. Tak autor pozná, které reklamy se vyplatí platit.",
-    "personalizationText": "Google může váš prohlížeč zařadit do seznamu návštěvníků tohoto webu, aby vám reklamy webu mohl znovu ukázat na jiných webech (remarketing). Vyžaduje to i měření reklam.",
-    "pingsTitle": "Bez vašeho souhlasu",
-    "pingsText": "Značka Googlu se načte na každé stránce ještě předtím, než se rozhodnete. Dokud souhlas nedáte, a když ho odmítnete, posílá Googlu jen anonymní signály bez cookies a bez jakéhokoli identifikátoru: kterou stránku jste otevřeli, kdy, typ prohlížeče a že souhlas nebyl udělen. Google je používá jen souhrnně k odhadu návštěv a výsledků reklam, které nemohl změřit.",
+    "noConsentText": "Bez vašeho souhlasu web kód Googlu vůbec nenačte a Googlu nic neposílá.",
     "recipientsTitle": "Kdo data dostává",
-    "recipientsText": "Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Irsko), poskytovatel Google Analytics a Google Ads. Google může data zpracovávat i v USA prostřednictvím společnosti Google LLC, která je certifikována podle rámce EU-US Data Privacy Framework.",
+    "recipientsText": "Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Irsko), poskytovatel Google Analytics. Google může data zpracovávat i v USA prostřednictvím společnosti Google LLC, která je certifikována podle rámce EU-US Data Privacy Framework.",
     "googleLink": "Jak Google používá data z webů, které využívají jeho služby",
     "storageTitle": "Cookies a úložiště prohlížeče",
     "storageIntro": "Vše, co tento web ukládá ve vašem prohlížeči nebo co dovoluje uložit Googlu:",
@@ -195,8 +182,7 @@
     "colCategory": "Kategorie",
     "kind": {
       "localStorage": "úložiště prohlížeče",
-      "cookie": "cookie",
-      "thirdParty": "cookies Googlu"
+      "cookie": "cookie"
     },
     "provider": {
       "site": "tento web",
@@ -204,39 +190,29 @@
     },
     "category": {
       "necessary": "Nezbytné",
-      "analytics": "Analytika",
-      "ads": "Měření reklam",
-      "personalization": "Personalizace reklam"
+      "analytics": "Analytika"
     },
     "storage": {
       "theme": "Váš barevný motiv (světlý nebo tmavý), když si ho zvolíte.",
       "lang": "Váš jazyk, když ho přepnete.",
       "consent": "Vaše volba cookies a datum, kdy jste ji udělali.",
       "ga": "Pozná opakovanou návštěvu stejného prohlížeče pro Google Analytics (náhodný identifikátor).",
-      "gaSession": "Uchovává stav probíhající návštěvy pro Google Analytics.",
-      "gclAu": "Propojuje kliknutí na reklamu se stažením pro Google Ads.",
-      "gclAw": "Ukládá identifikátor kliknutí na reklamu tohoto webu.",
-      "gclOther": "Další cookies Google Ads pro měření reklam.",
-      "googleAds": "Ukládá je Google na vlastních doménách pro zobrazování personalizovaných reklam (remarketing)."
+      "gaSession": "Uchovává stav probíhající návštěvy pro Google Analytics."
     },
     "lifetime": {
       "untilRemoved": "dokud ho neodstraníte",
       "months12": "12 měsíců",
-      "year1": "1 rok",
-      "days90": "90 dní",
-      "google": "určuje Google"
+      "year1": "1 rok"
     },
-    "storageNote": "Cookies, které Google ukládá na vlastních doménách, spravuje Google; personalizaci reklam můžete nastavit ve svém nastavení reklam Google.",
-    "adSettingsLink": "Nastavení reklam Google",
     "retentionTitle": "Jak dlouho se data uchovávají",
     "retentionText": "Google Analytics uchovává data spojená s prohlížečem 14 měsíců; potom zůstanou jen souhrnné přehledy. Vaše volba cookies platí 12 měsíců; potom, nebo když se změní účely, se web zeptá znovu.",
     "basisTitle": "Právní základ",
-    "basisText": "Analytika, měření reklam a personalizace reklam: váš souhlas, který můžete kdykoli odvolat (čl. 6 odst. 1 písm. a) GDPR; ukládání ve vašem prohlížeči se řídí zákonem o elektronických komunikacích). Anonymní signály bez souhlasu: oprávněný zájem (čl. 6 odst. 1 písm. f) GDPR). Zapamatování motivu, jazyka a vaší volby cookies: nezbytné pro funkci, o kterou jste si řekli.",
+    "basisText": "Analytika: váš souhlas, který můžete kdykoli odvolat (čl. 6 odst. 1 písm. a) GDPR; ukládání ve vašem prohlížeči se řídí zákonem o elektronických komunikacích). Zapamatování motivu, jazyka a vaší volby cookies: nezbytné pro funkci, o kterou jste si řekli.",
     "rightsTitle": "Vaše práva",
     "rightsText": "Máte právo na přístup ke svým údajům, na jejich opravu nebo výmaz, na omezení zpracování, vznést námitku a kdykoli odvolat souhlas - odvoláním se smažou měřicí cookies tohoto webu. Web neví, kdo jste, proto napište na adresu výše a autor vám pomůže. Stížnost můžete podat také u Úřadu pro ochranu osobních údajů (ÚOOÚ).",
     "uoouLink": "uoou.gov.cz",
     "changeTitle": "Změna volby",
-    "changeText": "V nastavení cookies můžete každý účel zapnout nebo vypnout. Vypnutím účelu se smažou jeho cookies na tomto webu.",
+    "changeText": "V nastavení cookies můžete měření povolit nebo odmítnout. Odmítnutím se smažou cookies Google Analytics na tomto webu.",
     "updated": "Naposledy upraveno: {date}"
   }
 }

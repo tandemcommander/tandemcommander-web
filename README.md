@@ -19,8 +19,8 @@ src/                           # SOURCES - this is what you edit
     layout.njk                 # <head> (meta/SEO/OG/hreflang), fonts, theme + language bootstrap,
                                #   measurement bootstrap + consent box when analytics is on
     sections/                  # one file per page section (header, hero, …); no hardcoded text
-    components/consent.njk     # cookie consent box (spec 013)
-    scripts/analytics-head.js  # inline <head> script: Google consent defaults + tag (spec 013)
+    components/consent.njk     # cookie bar, Accept / Reject (specs 013, 014)
+    scripts/analytics-head.js  # inline <head> script: loads the Google tag only after consent (spec 014)
   pages/privacy.njk            # privacy policy (/privacy/, /cs/privacy/)
   _data/
     site.json                  # single source of shared values: version, URLs, contact,
@@ -37,7 +37,7 @@ src/                           # SOURCES - this is what you edit
                                #   same keys everywhere (enforced at build time)
   css/main.css                 # design tokens (light/dark), all styles, responsive rules
   js/main.js                   # theme + language switcher + mobile (hamburger) menu
-  js/consent.js                # consent box, cookie settings, measurement events (spec 013)
+  js/consent.js                # cookie bar, "Cookie settings", measurement events (specs 013, 014)
   assets/                      # logos, screenshots, og-image, app icons
   fonts/                       # Archivo + IBM Plex Mono (latin + latin-ext), self-hosted (SIL OFL)
   root/                        # files copied to the site root (404, robots, sitemap,
@@ -219,8 +219,12 @@ To list the program on a new catalog, hand it the URL above - no other data entr
 
 ## Analytics and consent
 
-Google Analytics 4 with Google's consent mode (advanced), the site's own cookie box and a
-privacy policy - spec [`specs/013-analytics-consent/`](specs/013-analytics-consent/).
+Google Analytics 4 with Google's consent mode in **basic** mode, the site's own cookie bar
+with one purpose (Analytics: Accept / Reject) and a privacy policy - specs
+[`specs/013-analytics-consent/`](specs/013-analytics-consent/) and
+[`specs/014-analytics-basic-consent/`](specs/014-analytics-basic-consent/). No ads, no
+remarketing: without consent the site loads nothing from Google and sends it nothing;
+with consent the tag runs with every advertising signal denied.
 
 - **One switch**: `site.json` → `analytics.measurementId`. Empty = no box, no "Cookie
   settings", no measurement code anywhere (the privacy page then lists only the necessary
@@ -237,8 +241,11 @@ privacy policy - spec [`specs/013-analytics-consent/`](specs/013-analytics-conse
   texts under `privacy.*` and, for new storage items, `src/_data/storage.js` -
   `tests/privacy.inventory.test.js` fails when a script uses a storage item the policy
   does not list.
-- **Google-side setup** (GA4 property, key events, Google Ads link, conversions,
-  Search Console): [`specs/013-analytics-consent/quickstart.md`](specs/013-analytics-consent/quickstart.md).
+- **Google-side setup**: GA4 property, key events and Search Console in
+  [`specs/013-analytics-consent/quickstart.md`](specs/013-analytics-consent/quickstart.md)
+  (§A, §E); advertising settings (ads personalisation and Google signals off, no
+  conversions import) in
+  [`specs/014-analytics-basic-consent/quickstart.md`](specs/014-analytics-basic-consent/quickstart.md) §B.
 
 ## Verifying and deploying
 

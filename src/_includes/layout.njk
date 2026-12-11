@@ -55,8 +55,9 @@ for(var code in locales){if(locales[code]&&pref.indexOf(code)===0){target=locale
 if(target){window.tcRedirecting=true;location.replace(target+location.search+location.hash);}
 }catch(e){}})();</script>
 {% endif %}
-{% if analytics.enabled %}{#- Measurement with consent (spec 013): page config, then the bootstrap
-    that sets Google's consent defaults before the tag loads. After the
+{% if analytics.enabled %}{#- Measurement with consent (spec 013, basic mode since spec 014): page
+    config, then the bootstrap that loads Google's tag only after consent
+    (for a stored "yes" here, on Accept from js/consent.js). After the
     routing above, so a redirected page is never measured. -#}
 <script id="tc-analytics" type="application/json">{{ analytics.config(lang) | dump | safe }}</script>
 <script>{% include "scripts/analytics-head.js" %}</script>

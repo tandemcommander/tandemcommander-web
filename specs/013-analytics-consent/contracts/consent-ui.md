@@ -1,5 +1,7 @@
 # Contract: Consent banner, settings and footer control
 
+> **Superseded in part by spec 014 (2026-12-11)**: the bar has two buttons and no settings panel - see [014 contracts/consent-ui.md](../../014-analytics-basic-consent/contracts/consent-ui.md). Look, placement and footer control below still apply.
+
 **Feature**: 013-analytics-consent | Requirements: FR-002 – FR-009, FR-004a/b, FR-002a, FR-017, FR-022
 
 Rendered only when measurement is enabled (`analytics.enabled`). All texts come from the i18n catalogs (`consent.*`, `footer.*`), both languages.

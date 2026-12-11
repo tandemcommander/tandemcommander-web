@@ -45,6 +45,8 @@ Expected on localhost (tag never loads, research R4):
 
 ## D. Google Ads (author, after C passes)
 
+> **Superseded by spec 014 (2026-12-11)**: no conversions import, no remarketing audiences - see [014 quickstart §B](../014-analytics-basic-consent/quickstart.md).
+
 1. GA4 Admin → Product links → Google Ads → link, enable **personalised advertising**.
 2. GA4 → Key events: mark `download_installer`, `download_portable`, `winget_copy` (they show up after the first occurrence).
 3. Google Ads → Goals → Conversions → Import → Google Analytics 4 → the three events; set the primary conversion(s).

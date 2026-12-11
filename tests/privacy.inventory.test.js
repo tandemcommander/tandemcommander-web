@@ -1,6 +1,8 @@
 // The privacy policy's storage table stays true to the code (spec 013 FR-019,
 // research R11): every localStorage key the site's own scripts use is listed
-// in src/_data/storage.js, and every "site" row is still in use.
+// in src/_data/storage.js, and every "site" row is still in use. Since spec
+// 014 (basic consent mode) only Google Analytics: no advertising rows, no ad
+// texts in the catalogs (spec 014 FR-016, FR-017, SC-005).
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("fs");
@@ -65,9 +67,9 @@ test("every site row of the inventory is still used", () => {
 
 test("inventory rows are complete and their texts exist in every language", () => {
   for (const e of inventory) {
-    assert.ok(["localStorage", "cookie", "thirdParty"].includes(e.kind), `${e.name}: kind`);
+    assert.ok(["localStorage", "cookie"].includes(e.kind), `${e.name}: kind`);
     assert.ok(["site", "google"].includes(e.provider), `${e.name}: provider`);
-    assert.ok(["necessary", "analytics", "ads", "personalization"].includes(e.category), `${e.name}: category`);
+    assert.ok(["necessary", "analytics"].includes(e.category), `${e.name}: category`);
     for (const { code } of LANGUAGES) {
       const privacy = catalog(code).privacy || {};
       assert.ok(privacy.lifetime && privacy.lifetime[e.lifetimeKey], `${code}: privacy.lifetime.${e.lifetimeKey}`);
@@ -76,9 +78,18 @@ test("inventory rows are complete and their texts exist in every language", () =
   }
 });
 
-test("the cookies consent.js removes are covered by the inventory", () => {
-  // consent.js deletes cookies by prefix (_ga…, _gcl_…); both groups must be listed.
+test("the inventory lists the Google Analytics cookies and nothing for advertising", () => {
+  // consent.js deletes the _ga… cookies on refusal; they must be listed.
   const names = inventory.map((e) => e.name);
-  assert.ok(names.some((n) => n.startsWith("_ga")), "_ga cookies");
-  assert.ok(names.some((n) => n.startsWith("_gcl_")), "_gcl_ cookies");
+  assert.ok(names.includes("_ga") && names.some((n) => n.startsWith("_ga_")), "_ga cookies");
+  assert.ok(!names.some((n) => n.startsWith("_gcl")), "no Google Ads cookies");
+});
+
+test("no catalog mentions advertising features (spec 014 FR-017, SC-005)", () => {
+  for (const { code } of LANGUAGES) {
+    const text = JSON.stringify(catalog(code)).toLowerCase();
+    for (const term of ["google ads", "remarketing", "personalis", "personaliz", "personaliza"]) {
+      assert.ok(!text.includes(term), `${code}.json mentions "${term}"`);
+    }
+  }
 });

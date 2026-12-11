@@ -144,23 +144,13 @@
   },
   "consent": {
     "title": "Cookies",
-    "text": "With your consent, Google Analytics and Google Ads measure visits and ad performance, and you may see this site’s ads elsewhere. Change your choice any time at the bottom of the page.",
+    "text": "With your consent, Google Analytics counts visits and downloads on this site. Nothing is sent to Google without it; change your choice any time at the bottom of the page.",
     "privacyLink": "Privacy policy",
-    "acceptAll": "Accept all",
-    "rejectAll": "Reject all",
-    "settings": "Settings",
-    "settingsLegend": "Choose what the site may use",
-    "save": "Save choice",
-    "close": "Close",
-    "alwaysOn": "always on",
-    "necessary": "Necessary",
-    "necessaryText": "Theme, language and this choice, kept only in your browser.",
-    "analytics": "Analytics",
-    "analyticsText": "Counts visits and downloads (Google Analytics).",
-    "ads": "Ad measurement",
-    "adsText": "Shows which ads bring visitors here (Google Ads).",
-    "personalization": "Ad personalisation",
-    "personalizationText": "Lets Google show this site’s ads to you on other websites (remarketing). Needs ad measurement."
+    "accept": "Accept",
+    "reject": "Reject",
+    "statusOn": "Measurement is currently allowed.",
+    "statusOff": "Measurement is currently not allowed.",
+    "close": "Close"
   },
   "metaPrivacy": {
     "title": "Privacy - Tandem Commander",
@@ -176,14 +166,11 @@
     "basicText": "When you use the colour theme or language switch, your browser remembers the choice so the next page looks the same; your cookie choice is remembered the same way. These items stay in your browser and are never sent anywhere. The hosting provider, Cloudflare, processes technical data such as your IP address to deliver the pages and keeps aggregate request statistics without cookies.",
     "offText": "The site does not measure visits and sets no cookies.",
     "consentTitle": "With your consent",
-    "consentIntro": "Only if you allow it in the cookie settings, separately for each of these purposes:",
+    "analyticsTitle": "Analytics",
     "analyticsText": "Google Analytics counts visits, the pages viewed, the page language and clicks on downloads, the winget command, links to GitHub and screenshots. It uses cookies with a random identifier, so that a returning visit is recognised. The site never sends your name, e-mail or other personal details.",
-    "adsText": "If you came through an ad of this site in Google Ads, the click identifier is stored, so that a download can be credited to that ad. This is how the author sees which ads are worth paying for.",
-    "personalizationText": "Google may add your browser to a list of visitors of this site, so that the site's ads can be shown to you again on other websites (remarketing). This needs ad measurement as well.",
-    "pingsTitle": "Without your consent",
-    "pingsText": "Google's tag is loaded on every page even before you decide. Until you consent, and if you refuse, it sends Google only anonymous signals without cookies or any identifier: which page was opened, when, the type of browser and that consent was not given. Google uses them only in aggregate to estimate visits and ad results it could not measure.",
+    "noConsentText": "Without your consent the site does not load Google's code at all and sends Google nothing.",
     "recipientsTitle": "Who receives the data",
-    "recipientsText": "Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Ireland), the provider of Google Analytics and Google Ads. Google may also process the data in the USA through Google LLC, which is certified under the EU-US Data Privacy Framework.",
+    "recipientsText": "Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Ireland), the provider of Google Analytics. Google may also process the data in the USA through Google LLC, which is certified under the EU-US Data Privacy Framework.",
     "googleLink": "How Google uses data from sites that use its services",
     "storageTitle": "Cookies and browser storage",
     "storageIntro": "Everything this site stores in your browser or allows Google to store:",
@@ -195,8 +182,7 @@
     "colCategory": "Category",
     "kind": {
       "localStorage": "browser storage",
-      "cookie": "cookie",
-      "thirdParty": "Google's cookies"
+      "cookie": "cookie"
     },
     "provider": {
       "site": "this site",
@@ -204,39 +190,29 @@
     },
     "category": {
       "necessary": "Necessary",
-      "analytics": "Analytics",
-      "ads": "Ad measurement",
-      "personalization": "Ad personalisation"
+      "analytics": "Analytics"
     },
     "storage": {
       "theme": "Your colour theme (light or dark), after you choose it.",
       "lang": "Your language, after you switch it.",
       "consent": "Your cookie choice and the date you made it.",
       "ga": "Recognises a returning browser for Google Analytics (random identifier).",
-      "gaSession": "Keeps the state of the current visit for Google Analytics.",
-      "gclAu": "Links ad clicks and downloads for Google Ads.",
-      "gclAw": "Stores the identifier of a click on an ad of this site.",
-      "gclOther": "Other Google Ads measurement cookies.",
-      "googleAds": "Set by Google on its own domains for showing personalised ads (remarketing)."
+      "gaSession": "Keeps the state of the current visit for Google Analytics."
     },
     "lifetime": {
       "untilRemoved": "until you remove it",
       "months12": "12 months",
-      "year1": "1 year",
-      "days90": "90 days",
-      "google": "set by Google"
+      "year1": "1 year"
     },
-    "storageNote": "Cookies that Google sets on its own domains are governed by Google; you can manage ad personalisation in your Google ad settings.",
-    "adSettingsLink": "Google ad settings",
     "retentionTitle": "How long the data is kept",
     "retentionText": "Google Analytics keeps data linked to a browser for 14 months; after that only aggregate reports remain. Your cookie choice is kept for 12 months; after that, or when the purposes change, the site asks again.",
     "basisTitle": "Legal basis",
-    "basisText": "Analytics, ad measurement and ad personalisation: your consent, which you can withdraw at any time (Art. 6(1)(a) GDPR; storing in your browser follows the Czech Electronic Communications Act). Anonymous signals without consent: legitimate interest (Art. 6(1)(f) GDPR). Remembering the theme, the language and your cookie choice: necessary for the function you asked for.",
+    "basisText": "Analytics: your consent, which you can withdraw at any time (Art. 6(1)(a) GDPR; storing in your browser follows the Czech Electronic Communications Act). Remembering the theme, the language and your cookie choice: necessary for the function you asked for.",
     "rightsTitle": "Your rights",
     "rightsText": "You have the right to access your data, to have it corrected or erased, to restrict its processing, to object to it and to withdraw your consent at any time - withdrawing deletes this site's measurement cookies. The site does not know who you are, so write to the address above and the author will help. You can also complain to the Office for Personal Data Protection (ÚOOÚ).",
     "uoouLink": "uoou.gov.cz",
     "changeTitle": "Change your choice",
-    "changeText": "Open the cookie settings to switch each purpose on or off. Switching a purpose off deletes its cookies on this site.",
+    "changeText": "Open the cookie settings to allow or refuse measurement. Refusing deletes the Google Analytics cookies on this site.",
     "updated": "Last updated: {date}"
   }
 }

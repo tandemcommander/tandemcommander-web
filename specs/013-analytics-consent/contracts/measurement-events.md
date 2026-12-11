@@ -1,5 +1,7 @@
 # Contract: Measurement tag and events
 
+> **Superseded in part by spec 014 (2026-12-11)**: the head bootstrap and consent signals now follow basic mode - see [014 contracts/measurement.md](../../014-analytics-basic-consent/contracts/measurement.md). The events (E1-E6) below still apply; nothing is imported into Google Ads.
+
 **Feature**: 013-analytics-consent | Requirements: FR-001, FR-007, FR-008, FR-010 – FR-016 | Research: R2, R4, R5, R8, R9
 
 ## Head bootstrap (`src/_includes/scripts/analytics-head.js`, inlined)

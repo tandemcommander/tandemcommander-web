@@ -31,49 +31,48 @@
 
 <script>(function(){try{var t=localStorage.getItem('tc-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
 
-<script id="tc-analytics" type="application/json">{"id":"G-9BR9PWC6ZB","hosts":["tandemcommander.org","www.tandemcommander.org"],"cv":1,"months":12,"lang":"en","domain":"tandemcommander.org","version":"0.5.0","repo":"https://github.com/tandemcommander/tandemcommander"}</script>
+<script id="tc-analytics" type="application/json">{"id":"G-9BR9PWC6ZB","hosts":["tandemcommander.org","www.tandemcommander.org"],"cv":2,"months":12,"lang":"en","domain":"tandemcommander.org","version":"0.5.0","repo":"https://github.com/tandemcommander/tandemcommander"}</script>
 <script>(function(){try{
-/* Measurement bootstrap (spec 013-analytics-consent, contracts/measurement-events.md).
+/* Measurement bootstrap (spec 014-analytics-basic-consent, contracts/measurement.md).
    Inlined after the language routing, only when a measurement ID is configured.
-   Google consent mode, advanced: the tag loads at once with every signal from the
-   visitor's stored choice - or "denied" - so without consent it sends only
-   anonymous, cookieless pings. Nothing runs off the production hosts or on a page
-   that is being redirected to another language (research R4, R5). */
+   Google consent mode, basic: Google's tag is loaded only after consent - for a
+   stored "yes" right here, otherwise by js/consent.js calling tcMeasure.load() on
+   Accept. Without consent nothing is loaded and nothing is sent. Nothing runs off
+   the production hosts or on a page that is being redirected to another language
+   (spec 013 research R4, R5). Advertising stays denied whenever the tag runs. */
 if(window.tcRedirecting){return;}
 var cfgEl=document.getElementById('tc-analytics');if(!cfgEl){return;}
 var cfg=JSON.parse(cfgEl.textContent);
 var allowed=false;for(var i=0;i<cfg.hosts.length;i++){if(cfg.hosts[i]===location.hostname){allowed=true;}}
 if(!allowed||!cfg.id){return;}
-/* Stored choice (data-model §3): same version, younger than cfg.months months. */
-var choice=null;
-try{
-var c=JSON.parse(localStorage.getItem('tc-consent'));
-var m=c&&typeof c.at==='string'&&/^(\d{4})-(\d{2})-(\d{2})$/.exec(c.at);
-if(m&&c.v===cfg.cv&&typeof c.analytics==='boolean'&&typeof c.ads==='boolean'&&typeof c.personalization==='boolean'){
-var until=new Date(Date.UTC(+m[1],+m[2]-1+cfg.months,+m[3]));
-if(!isNaN(until.getTime())&&new Date().getTime()<until.getTime()){choice=c;}
-}
-}catch(e){choice=null;}
-/* Global Privacy Control without an explicit choice = refusal; Do Not Track is ignored. */
-var a=!!(choice&&choice.analytics),p=!!(choice&&choice.personalization),ads=!!(choice&&(choice.ads||p));
-var g=function(on){return on?'granted':'denied';};
+var m=window.tcMeasure={loaded:false,load:function(){
+if(m.loaded){window['ga-disable-'+cfg.id]=false;window.gtag('consent','update',{analytics_storage:'granted'});return;}
+m.loaded=true;
 window.dataLayer=window.dataLayer||[];
 var gtag=window.gtag=function(){window.dataLayer.push(arguments);};
-gtag('consent','default',{analytics_storage:g(a),ad_storage:g(ads),ad_user_data:g(ads),ad_personalization:g(p)});
+gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
 gtag('set','ads_data_redaction',true);
 gtag('js',new Date());
-gtag('config',cfg.id,{page_language:cfg.lang,cookie_expires:31536000,allow_google_signals:false});
+gtag('config',cfg.id,{page_language:cfg.lang,cookie_expires:31536000,allow_google_signals:false,allow_ad_personalization_signals:false});
 var s=document.createElement('script');s.async=true;
 s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(cfg.id);
 document.head.appendChild(s);
+}};
+/* Stored choice (data-model §3): same version, younger than cfg.months months, "yes". */
+var c=null;try{c=JSON.parse(localStorage.getItem('tc-consent'));}catch(e){c=null;}
+var d=c&&typeof c.at==='string'&&/^(\d{4})-(\d{2})-(\d{2})$/.exec(c.at);
+if(d&&c.v===cfg.cv&&c.analytics===true){
+var until=new Date(Date.UTC(+d[1],+d[2]-1+cfg.months,+d[3]));
+if(!isNaN(until.getTime())&&new Date().getTime()<until.getTime()){m.load();}
+}
 }catch(e){}})();
 </script>
 
 <link rel="preload" href="/fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/css/main.css?v=e5e44462d1">
+<link rel="stylesheet" href="/css/main.css?v=9eabb9c274">
 <script defer src="/js/main.js?v=5bce32de68" data-gallery-module="/js/gallery.js?v=ac511016ba"></script>
-<script defer src="/js/consent.js?v=43dcd3ea2b"></script>
+<script defer src="/js/consent.js?v=032a9e9e07"></script>
 </head>
 <body>
 <header class="site-header">
@@ -133,21 +132,11 @@ document.head.appendChild(s);
       <h2>What the site does without asking</h2>
       <p>When you use the colour theme or language switch, your browser remembers the choice so the next page looks the same; your cookie choice is remembered the same way. These items stay in your browser and are never sent anywhere. The hosting provider, Cloudflare, processes technical data such as your IP address to deliver the pages and keeps aggregate request statistics without cookies.</p>
       <h2>With your consent</h2>
-      <p>Only if you allow it in the cookie settings, separately for each of these purposes:</p>
-      <dl class="privacy-purposes">
-        <dt>Analytics</dt>
-        <dd>Google Analytics counts visits, the pages viewed, the page language and clicks on downloads, the winget command, links to GitHub and screenshots. It uses cookies with a random identifier, so that a returning visit is recognised. The site never sends your name, e-mail or other personal details.</dd>
-        <dt>Ad measurement</dt>
-        <dd>If you came through an ad of this site in Google Ads, the click identifier is stored, so that a download can be credited to that ad. This is how the author sees which ads are worth paying for.</dd>
-        <dt>Ad personalisation</dt>
-        <dd>Google may add your browser to a list of visitors of this site, so that the site&#39;s ads can be shown to you again on other websites (remarketing). This needs ad measurement as well.</dd>
-      </dl>
-
-      <h2>Without your consent</h2>
-      <p>Google&#39;s tag is loaded on every page even before you decide. Until you consent, and if you refuse, it sends Google only anonymous signals without cookies or any identifier: which page was opened, when, the type of browser and that consent was not given. Google uses them only in aggregate to estimate visits and ad results it could not measure.</p>
+      <p><strong>Analytics:</strong> Google Analytics counts visits, the pages viewed, the page language and clicks on downloads, the winget command, links to GitHub and screenshots. It uses cookies with a random identifier, so that a returning visit is recognised. The site never sends your name, e-mail or other personal details.</p>
+      <p>Without your consent the site does not load Google&#39;s code at all and sends Google nothing.</p>
 
       <h2>Who receives the data</h2>
-      <p>Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Ireland), the provider of Google Analytics and Google Ads. Google may also process the data in the USA through Google LLC, which is certified under the EU-US Data Privacy Framework.</p>
+      <p>Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Ireland), the provider of Google Analytics. Google may also process the data in the USA through Google LLC, which is certified under the EU-US Data Privacy Framework.</p>
       <p><a href="https://policies.google.com/technologies/partner-sites?hl=en">How Google uses data from sites that use its services</a></p>
 
       <h2>Cookies and browser storage</h2>
@@ -199,52 +188,23 @@ document.head.appendChild(s);
               <td>cookie · Google</td>
               <td>1 year</td>
             </tr>
-            <tr>
-              <td><span class="mono">_gcl_au</span></td>
-              <td>Ad measurement</td>
-              <td>Links ad clicks and downloads for Google Ads.</td>
-              <td>cookie · Google</td>
-              <td>90 days</td>
-            </tr>
-            <tr>
-              <td><span class="mono">_gcl_aw</span></td>
-              <td>Ad measurement</td>
-              <td>Stores the identifier of a click on an ad of this site.</td>
-              <td>cookie · Google</td>
-              <td>90 days</td>
-            </tr>
-            <tr>
-              <td><span class="mono">_gcl_*</span></td>
-              <td>Ad measurement</td>
-              <td>Other Google Ads measurement cookies.</td>
-              <td>cookie · Google</td>
-              <td>90 days</td>
-            </tr>
-            <tr>
-              <td><span class="mono">Google (doubleclick.net, google.com)</span></td>
-              <td>Ad personalisation</td>
-              <td>Set by Google on its own domains for showing personalised ads (remarketing).</td>
-              <td>Google&#39;s cookies · Google</td>
-              <td>set by Google</td>
-            </tr>
           </tbody>
         </table>
       </div>
-      <p>Cookies that Google sets on its own domains are governed by Google; you can manage ad personalisation in your Google ad settings. <a href="https://adssettings.google.com/">Google ad settings</a></p>
 
       <h2>How long the data is kept</h2>
       <p>Google Analytics keeps data linked to a browser for 14 months; after that only aggregate reports remain. Your cookie choice is kept for 12 months; after that, or when the purposes change, the site asks again.</p>
 
       <h2>Legal basis</h2>
-      <p>Analytics, ad measurement and ad personalisation: your consent, which you can withdraw at any time (Art. 6(1)(a) GDPR; storing in your browser follows the Czech Electronic Communications Act). Anonymous signals without consent: legitimate interest (Art. 6(1)(f) GDPR). Remembering the theme, the language and your cookie choice: necessary for the function you asked for.</p>
+      <p>Analytics: your consent, which you can withdraw at any time (Art. 6(1)(a) GDPR; storing in your browser follows the Czech Electronic Communications Act). Remembering the theme, the language and your cookie choice: necessary for the function you asked for.</p>
 
       <h2>Your rights</h2>
       <p>You have the right to access your data, to have it corrected or erased, to restrict its processing, to object to it and to withdraw your consent at any time - withdrawing deletes this site&#39;s measurement cookies. The site does not know who you are, so write to the address above and the author will help. You can also complain to the Office for Personal Data Protection (ÚOOÚ). <a href="https://uoou.gov.cz/">uoou.gov.cz</a></p>
       <h2>Change your choice</h2>
-      <p>Open the cookie settings to switch each purpose on or off. Switching a purpose off deletes its cookies on this site.</p>
+      <p>Open the cookie settings to allow or refuse measurement. Refusing deletes the Google Analytics cookies on this site.</p>
       <p><button type="button" class="btn btn--secondary" data-consent-open hidden>Cookie settings</button></p>
 
-      <p class="privacy-updated">Last updated: December 9, 2026</p>
+      <p class="privacy-updated">Last updated: December 11, 2026</p>
     </div>
   </div>
 </section>
@@ -291,47 +251,16 @@ document.head.appendChild(s);
 <section class="consent" id="consent" role="region" aria-labelledby="consent-title" hidden>
   <h2 class="consent-title" id="consent-title"><svg class="consent-icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M17.6 10.2A7.6 7.6 0 1 1 9.8 2.4a2.6 2.6 0 0 0 3.1 3.1 2.6 2.6 0 0 0 4.7 4.7Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7" cy="8" r="1.15" fill="currentColor"/><circle cx="11.6" cy="12.4" r="1.15" fill="currentColor"/><circle cx="6.9" cy="13" r=".95" fill="currentColor"/></svg><span>Cookies</span></h2>
   <div class="consent-view" data-consent-view="banner">
-    <p class="consent-text">With your consent, Google Analytics and Google Ads measure visits and ad performance, and you may see this site’s ads elsewhere. Change your choice any time at the bottom of the page. <a href="/privacy/">Privacy policy</a></p>
+    <div class="consent-body">
+      <p class="consent-text">With your consent, Google Analytics counts visits and downloads on this site. Nothing is sent to Google without it; change your choice any time at the bottom of the page. <a href="/privacy/">Privacy policy</a></p>
+      <p class="consent-status" data-consent-status hidden><span data-consent-state="on" hidden>Measurement is currently allowed.</span><span data-consent-state="off" hidden>Measurement is currently not allowed.</span></p>
+    </div>
     <div class="consent-actions">
-      <button type="button" class="consent-btn" data-consent-action="accept">Accept all</button>
-      <button type="button" class="consent-btn" data-consent-action="reject">Reject all</button>
-      <button type="button" class="consent-btn" data-consent-action="settings" aria-expanded="false" aria-controls="consent-settings">Settings</button>
+      <button type="button" class="consent-btn" data-consent-action="accept">Accept</button>
+      <button type="button" class="consent-btn" data-consent-action="reject">Reject</button>
     </div>
   </div>
-  <div class="consent-view" id="consent-settings" data-consent-view="settings" hidden>
-    <a class="consent-privacy" href="/privacy/">Privacy policy</a>
-    <fieldset class="consent-options">
-      <legend class="visually-hidden">Choose what the site may use</legend>
-      <label class="consent-option">
-        <span class="consent-option-body"><span class="consent-option-name">Necessary <span class="consent-option-note">always on</span></span>
-        <span class="consent-option-text">Theme, language and this choice, kept only in your browser.</span></span>
-        <input type="checkbox" checked disabled>
-      </label>
-      <label class="consent-option">
-        <span class="consent-option-body"><span class="consent-option-name">Analytics</span>
-        <span class="consent-option-text">Counts visits and downloads (Google Analytics).</span></span>
-        <input type="checkbox" name="analytics">
-      </label>
-      <label class="consent-option">
-        <span class="consent-option-body"><span class="consent-option-name">Ad measurement</span>
-        <span class="consent-option-text">Shows which ads bring visitors here (Google Ads).</span></span>
-        <input type="checkbox" name="ads">
-      </label>
-      <label class="consent-option">
-        <span class="consent-option-body"><span class="consent-option-name">Ad personalisation</span>
-        <span class="consent-option-text">Lets Google show this site’s ads to you on other websites (remarketing). Needs ad measurement.</span></span>
-        <input type="checkbox" name="personalization">
-      </label>
-    </fieldset>
-    <div class="consent-foot">
-      <div class="consent-actions">
-        <button type="button" class="consent-btn" data-consent-action="save">Save choice</button>
-        <button type="button" class="consent-btn" data-consent-action="accept">Accept all</button>
-        <button type="button" class="consent-btn" data-consent-action="reject">Reject all</button>
-      </div>
-    </div>
-    <button type="button" class="consent-close" data-consent-action="close" title="Close"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="visually-hidden">Close</span></button>
-  </div>
+  <button type="button" class="consent-close" data-consent-action="close" title="Close" hidden><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="visually-hidden">Close</span></button>
 </section>
 
 </body>

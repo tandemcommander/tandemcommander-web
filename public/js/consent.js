@@ -1,12 +1,14 @@
-/* Consent banner, cookie settings and measurement events
-   (spec: specs/013-analytics-consent/ - contracts/consent-ui.md,
-   contracts/measurement-events.md, data-model.md §3-§6).
+/* Cookie bar and measurement events - one purpose (Analytics), Google consent
+   mode basic (spec: specs/014-analytics-basic-consent/ - contracts/
+   consent-ui.md, contracts/measurement.md, data-model.md §3; the events are
+   unchanged from specs/013-analytics-consent/contracts/measurement-events.md).
 
-   Loaded (deferred) only when a measurement ID is configured. The Google tag
-   itself is started by the inline head bootstrap (_includes/scripts/
-   analytics-head.js) and only on the production hosts; here window.gtag may
-   be missing (localhost, previews, blocked) - every call then does nothing,
-   while the banner and the stored choice work everywhere.
+   Loaded (deferred) only when a measurement ID is configured. Google's tag is
+   loaded by window.tcMeasure.load(), defined by the inline head bootstrap
+   (_includes/scripts/analytics-head.js) only on the production hosts and on a
+   page that is not being redirected: there it runs at once for a stored
+   "yes", here on Accept. Elsewhere (localhost, previews) tcMeasure is absent -
+   the bar and the stored choice still work, nothing is loaded or sent.
 
    The pure functions at the top are exported when the file is require()d by
    Node (tests/consent.logic.test.js); the browser part runs only in a page. */
@@ -17,65 +19,45 @@
 
   /* ---- Stored choice (data-model §3) ---- */
 
-  function normalize(c) {
-    var p = !!c.personalization;
-    return { analytics: !!c.analytics, ads: !!c.ads || p, personalization: p };
-  }
-
   function isoDate(d) {
     return d.toISOString().slice(0, 10);
   }
 
-  /* The stored choice if it is well-formed, of the current consent version and
-     younger than `months` months - otherwise null (= no choice). */
+  /* The stored choice {analytics} if it is well-formed, of the current consent
+     version and younger than `months` months - otherwise null (= no choice). */
   function readChoice(raw, cv, months, today) {
     var c;
     try { c = JSON.parse(raw); } catch (e) { return null; }
     if (!c || typeof c !== 'object' || c.v !== cv || typeof c.at !== 'string') return null;
-    if (typeof c.analytics !== 'boolean' || typeof c.ads !== 'boolean' || typeof c.personalization !== 'boolean') return null;
+    if (typeof c.analytics !== 'boolean') return null;
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(c.at);
     if (!m) return null;
     var until = new Date(Date.UTC(+m[1], +m[2] - 1 + months, +m[3]));
     if (isNaN(until.getTime()) || today.getTime() >= until.getTime()) return null;
-    return normalize(c);
+    return { analytics: c.analytics };
   }
 
-  function serialize(choice, cv, today) {
-    var c = normalize(choice);
-    return JSON.stringify({ v: cv, at: isoDate(today), analytics: c.analytics, ads: c.ads, personalization: c.personalization });
-  }
-
-  /* ---- Google consent signals (data-model §4) ---- */
-
-  function toSignals(choice) {
-    var c = choice ? normalize(choice) : { analytics: false, ads: false, personalization: false };
-    var g = function (on) { return on ? 'granted' : 'denied'; };
-    return {
-      analytics_storage: g(c.analytics),
-      ad_storage: g(c.ads),
-      ad_user_data: g(c.ads),
-      ad_personalization: g(c.personalization)
-    };
+  function serialize(analytics, cv, today) {
+    return JSON.stringify({ v: cv, at: isoDate(today), analytics: !!analytics });
   }
 
   function bannerState(s) {
     return (s.choice || s.gpc || s.redirecting) ? 'hidden' : 'banner';
   }
 
-  /* ---- Cookies of a withdrawn category (research R10) ---- */
+  /* The current state shown when the bar is reopened: GPC and "no choice"
+     count as not allowed. */
+  function statusOf(choice) {
+    return choice && choice.analytics === true ? 'on' : 'off';
+  }
 
-  var COOKIE_GROUPS = { analytics: /^_ga(_|$)/, ads: /^_gcl_/ };
-
-  /* Names (of `names`) that belong to a category that is denied in `next` and
-     was granted in `prev`; with clearAll, every denied category is cleared. */
-  function cookiesToRemove(prev, next, names, clearAll) {
+  /* ---- Cookies removed on refusal (research R4, R6) ----
+     Only Google Analytics' own cookies; Google Ads cookies (_gcl_*) left by the
+     earlier three-purpose version are never touched (spec 014 FR-009). */
+  function cookiesToRemove(names) {
     var out = [];
-    for (var cat in COOKIE_GROUPS) {
-      var was = clearAll || !!(prev && prev[cat]);
-      if (!was || next[cat]) continue;
-      for (var i = 0; i < names.length; i++) {
-        if (COOKIE_GROUPS[cat].test(names[i])) out.push(names[i]);
-      }
+    for (var i = 0; i < names.length; i++) {
+      if (/^_ga(_|$)/.test(names[i])) out.push(names[i]);
     }
     return out;
   }
@@ -91,7 +73,7 @@
     return list;
   }
 
-  /* ---- Events (contracts/measurement-events.md, research R9) ---- */
+  /* ---- Events (spec 013 contracts/measurement-events.md, research R9) ---- */
 
   /* What a click on a link to `href` means, by its URL: one of the download
      files (key events) or another link into the GitHub repository. */
@@ -123,10 +105,9 @@
 
   var api = {
     readChoice: readChoice,
-    normalize: normalize,
     serialize: serialize,
-    toSignals: toSignals,
     bannerState: bannerState,
+    statusOf: statusOf,
     cookiesToRemove: cookiesToRemove,
     cookieDomains: cookieDomains,
     classifyLink: classifyLink,
@@ -154,32 +135,26 @@
      choice made with storage blocked holds for this page. */
   var choice = readChoice(raw, cfg.cv, cfg.months, new Date());
 
-  var views = {
-    banner: box.querySelector('[data-consent-view="banner"]'),
-    settings: box.querySelector('[data-consent-view="settings"]')
+  var status = box.querySelector('[data-consent-status]');
+  var states = {
+    on: box.querySelector('[data-consent-state="on"]'),
+    off: box.querySelector('[data-consent-state="off"]')
   };
-  var settingsBtn = box.querySelector('[data-consent-action="settings"]');
-  var boxes = {
-    analytics: box.querySelector('input[name="analytics"]'),
-    ads: box.querySelector('input[name="ads"]'),
-    personalization: box.querySelector('input[name="personalization"]')
-  };
-  var opener = null; /* the footer/policy control that opened the settings */
+  var closeBtn = box.querySelector('[data-consent-action="close"]');
+  var acceptBtn = box.querySelector('[data-consent-action="accept"]');
+  var opener = null; /* the footer/policy control that reopened the bar */
 
-  function showView(name) {
-    views.banner.hidden = name !== 'banner';
-    views.settings.hidden = name !== 'settings';
-    if (settingsBtn) settingsBtn.setAttribute('aria-expanded', name === 'settings' ? 'true' : 'false');
-  }
-
-  function current() {
-    return choice || { analytics: false, ads: false, personalization: false };
-  }
-
-  function fill(c) {
-    boxes.analytics.checked = c.analytics;
-    boxes.ads.checked = c.ads;
-    boxes.personalization.checked = c.personalization;
+  /* reopened: with the current state and Close (from "Cookie settings");
+     otherwise the plain first-visit bar. */
+  function show(reopened) {
+    status.hidden = !reopened;
+    closeBtn.hidden = !reopened;
+    if (reopened) {
+      var s = statusOf(choice);
+      states.on.hidden = s !== 'on';
+      states.off.hidden = s !== 'off';
+    }
+    box.hidden = false;
   }
 
   function cookieNames() {
@@ -201,10 +176,7 @@
     }
   }
 
-  function close() {
-    var hadFocus = box.contains(document.activeElement);
-    box.hidden = true;
-    showView('banner');
+  function focusAfterClose(hadFocus) {
     if (opener) {
       opener.focus();
     } else if (hadFocus) {
@@ -217,70 +189,67 @@
     opener = null;
   }
 
-  function apply(next) {
-    next = normalize(next);
-    choice = next;
-    try { localStorage.setItem(STORAGE_KEY, serialize(next, cfg.cv, new Date())); } catch (e) { /* this page only */ }
-    if (typeof window.gtag === 'function') window.gtag('consent', 'update', toSignals(next));
-    removeCookies(cookiesToRemove(null, next, cookieNames(), true));
-    close();
-  }
-
-  function openSettings(from) {
-    opener = from || null;
-    fill(current());
-    box.hidden = false;
-    showView('settings');
-    boxes.analytics.focus();
-  }
-
-  /* Back from the settings: to the banner if it was showing, else closed. */
-  function back() {
-    if (opener || choice || gpc) {
-      close();
+  /* Accept (true) or Reject (false). */
+  function apply(analytics) {
+    var hadFocus = box.contains(document.activeElement);
+    choice = { analytics: analytics };
+    try { localStorage.setItem(STORAGE_KEY, serialize(analytics, cfg.cv, new Date())); } catch (e) { /* this page only */ }
+    var m = window.tcMeasure;
+    if (analytics) {
+      if (m) m.load(); /* records the current page view; no reload */
     } else {
-      showView('banner');
-      if (settingsBtn) settingsBtn.focus();
+      if (m && m.loaded) {
+        /* Basic mode: once loaded, the tag would keep sending cookieless pings
+           with analytics_storage denied - the opt-out flag stops it entirely. */
+        window['ga-disable-' + cfg.id] = true;
+        if (typeof window.gtag === 'function') window.gtag('consent', 'update', { analytics_storage: 'denied' });
+      }
+      removeCookies(cookiesToRemove(cookieNames()));
     }
+    box.hidden = true;
+    focusAfterClose(hadFocus);
+  }
+
+  /* Escape / Close of the reopened bar: no change. Back to the first-visit
+     bar if that was showing, otherwise hidden. */
+  function back() {
+    if (bannerState({ choice: choice, gpc: gpc, redirecting: redirecting }) === 'banner') show(false);
+    else box.hidden = true;
+    focusAfterClose(false);
   }
 
   box.addEventListener('click', function (event) {
     var btn = event.target.closest && event.target.closest('[data-consent-action]');
     if (!btn) return;
     var action = btn.getAttribute('data-consent-action');
-    if (action === 'accept') apply({ analytics: true, ads: true, personalization: true });
-    else if (action === 'reject') apply({ analytics: false, ads: false, personalization: false });
-    else if (action === 'settings') openSettings(null);
-    else if (action === 'save') apply({ analytics: boxes.analytics.checked, ads: boxes.ads.checked, personalization: boxes.personalization.checked });
+    if (action === 'accept') apply(true);
+    else if (action === 'reject') apply(false);
     else if (action === 'close') back();
   });
 
-  /* Remarketing needs ad measurement (FR-007). */
-  boxes.personalization.addEventListener('change', function () {
-    if (boxes.personalization.checked) boxes.ads.checked = true;
-  });
-  boxes.ads.addEventListener('change', function () {
-    if (!boxes.ads.checked) boxes.personalization.checked = false;
+  box.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !closeBtn.hidden) back();
   });
 
-  box.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape' && !views.settings.hidden) back();
-  });
+  function reopen(from) {
+    opener = from || null;
+    show(true);
+    acceptBtn.focus();
+  }
 
   /* Footer "Cookie settings" and the button on the privacy page. */
   Array.prototype.forEach.call(document.querySelectorAll('[data-consent-open]'), function (btn) {
     btn.hidden = false;
-    btn.addEventListener('click', function () { openSettings(btn); });
+    btn.addEventListener('click', function () { reopen(btn); });
   });
 
-  window.tcConsent = { open: function () { openSettings(null); } };
+  window.tcConsent = { open: function () { reopen(null); } };
 
   /* ---- Events ----
-     Sent only through the Google tag, which applies the consent state itself
-     (full measurement with consent, identifier-free pings without). Never
-     delays or blocks the click: no preventDefault, no stopPropagation. */
+     Sent only with consent and only through the loaded tag. Never delays or
+     blocks the click: no preventDefault, no stopPropagation. */
   function track(name, params) {
-    if (typeof window.gtag !== 'function') return;
+    if (!choice || !choice.analytics || typeof window.gtag !== 'function') return;
     params = params || {};
     params.page_language = cfg.lang;
     window.gtag('event', name, params);
@@ -330,8 +299,5 @@
     }
   }, true);
 
-  if (!redirecting && bannerState({ choice: choice, gpc: gpc, redirecting: redirecting }) === 'banner') {
-    showView('banner');
-    box.hidden = false;
-  }
+  if (bannerState({ choice: choice, gpc: gpc, redirecting: redirecting }) === 'banner') show(false);
 })();

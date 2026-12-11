@@ -10,8 +10,9 @@ metaKey: metaPrivacy
 eleventyComputed:
   lang: "{{ pageLang.code }}"
 ---
-{#- Privacy policy (spec 013-analytics-consent, contracts/privacy-page.md) -
-    one template for every language. The measurement sections and the
+{#- Privacy policy (spec 013-analytics-consent, contracts/privacy-page.md;
+    one purpose, Google Analytics only, since spec 014-analytics-basic-consent,
+    contracts/privacy-page.md) - one template for every language. The measurement sections and the
     measurement rows of the storage table appear only when a measurement ID
     is configured (FR-020); the controller comes from site.author, the table
     from _data/storage.js (kept true to the code by a test, FR-019). -#}
@@ -38,16 +39,8 @@ eleventyComputed:
 
       {%- if on %}
       <h2>{{ lang | t("privacy.consentTitle") }}</h2>
-      <p>{{ lang | t("privacy.consentIntro") }}</p>
-      <dl class="privacy-purposes">
-        {%- for cat in ["analytics", "ads", "personalization"] %}
-        <dt>{{ lang | t("consent." + cat) }}</dt>
-        <dd>{{ lang | t("privacy." + cat + "Text") }}</dd>
-        {%- endfor %}
-      </dl>
-
-      <h2>{{ lang | t("privacy.pingsTitle") }}</h2>
-      <p>{{ lang | t("privacy.pingsText") }}</p>
+      <p><strong>{{ lang | t("privacy.analyticsTitle") }}:</strong> {{ lang | t("privacy.analyticsText") }}</p>
+      <p>{{ lang | t("privacy.noConsentText") }}</p>
 
       <h2>{{ lang | t("privacy.recipientsTitle") }}</h2>
       <p>{{ lang | t("privacy.recipientsText") }}</p>
@@ -83,7 +76,6 @@ eleventyComputed:
         </table>
       </div>
       {%- if on %}
-      <p>{{ lang | t("privacy.storageNote") }} <a href="https://adssettings.google.com/">{{ lang | t("privacy.adSettingsLink") }}</a></p>
 
       <h2>{{ lang | t("privacy.retentionTitle") }}</h2>
       <p>{{ lang | t("privacy.retentionText") }}</p>

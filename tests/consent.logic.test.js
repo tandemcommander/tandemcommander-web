@@ -1,23 +1,19 @@
-// Pure logic of src/js/consent.js (specs/013-analytics-consent/data-model.md
-// §3-§4, research R7, R9, R10). The same file runs the banner in the browser.
+// Pure logic of src/js/consent.js (specs/014-analytics-basic-consent/
+// data-model.md §3, research R4-R6; events: specs/013-analytics-consent/
+// research R9). The same file runs the cookie bar in the browser.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 
 const consent = require("../src/js/consent.js");
 
-const TODAY = new Date("2026-12-09T12:00:00Z");
-const ALL = { analytics: true, ads: true, personalization: true };
-const NONE = { analytics: false, ads: false, personalization: false };
+const TODAY = new Date("2026-12-11T12:00:00Z");
 const stored = (o) => JSON.stringify(o);
 
-// ---- stored choice -------------------------------------------------------
+// ---- stored choice (version 2: one purpose) -------------------------------
 
 test("readChoice accepts a valid stored choice", () => {
-  assert.deepEqual(consent.readChoice(stored({ v: 1, at: "2026-12-09", ...ALL }), 1, 12, TODAY), ALL);
-  assert.deepEqual(
-    consent.readChoice(stored({ v: 1, at: "2025-12-10", analytics: true, ads: false, personalization: false }), 1, 12, TODAY),
-    { analytics: true, ads: false, personalization: false }
-  );
+  assert.deepEqual(consent.readChoice(stored({ v: 2, at: "2026-12-11", analytics: true }), 2, 12, TODAY), { analytics: true });
+  assert.deepEqual(consent.readChoice(stored({ v: 2, at: "2025-12-12", analytics: false }), 2, 12, TODAY), { analytics: false });
 });
 
 test("readChoice rejects missing, malformed, outdated and expired choices", () => {
@@ -26,96 +22,54 @@ test("readChoice rejects missing, malformed, outdated and expired choices", () =
     "",
     "{not json",
     "null",
-    stored({ v: 1, at: "2026-12-09", analytics: true, ads: true }),
-    stored({ v: 1, at: "2026-12-09", analytics: "yes", ads: true, personalization: false }),
-    stored({ v: 0, at: "2026-12-09", ...ALL }),
-    stored({ v: 2, at: "2026-12-09", ...ALL }), // consent version raised (US5)
-    stored({ v: 1, at: "2025-12-09", ...ALL }), // exactly 12 months
-    stored({ v: 1, at: "2024-06-01", ...ALL }),
-    stored({ v: 1, at: "09.12.2026", ...ALL }),
+    stored({ v: 2, at: "2026-12-11" }),
+    stored({ v: 2, at: "2026-12-11", analytics: "yes" }),
+    stored({ v: 3, at: "2026-12-11", analytics: true }),
+    stored({ v: 2, at: "2025-12-11", analytics: true }), // exactly 12 months
+    stored({ v: 2, at: "2024-06-01", analytics: true }),
+    stored({ v: 2, at: "11.12.2026", analytics: true }),
   ]) {
-    assert.equal(consent.readChoice(raw, 1, 12, TODAY), null, String(raw));
+    assert.equal(consent.readChoice(raw, 2, 12, TODAY), null, String(raw));
   }
 });
 
-test("readChoice applies the personalisation invariant", () => {
-  assert.deepEqual(
-    consent.readChoice(stored({ v: 1, at: "2026-12-09", analytics: false, ads: false, personalization: true }), 1, 12, TODAY),
-    { analytics: false, ads: true, personalization: true }
-  );
-});
-
-test("normalize: personalisation needs ad measurement", () => {
-  assert.deepEqual(consent.normalize({ analytics: false, ads: false, personalization: true }), { analytics: false, ads: true, personalization: true });
-  assert.deepEqual(consent.normalize({ analytics: true, ads: true, personalization: false }), { analytics: true, ads: true, personalization: false });
-  assert.deepEqual(consent.normalize(NONE), NONE);
+test("a three-purpose choice of consent version 1 counts as no choice (spec 014 US5)", () => {
+  for (const old of [
+    { v: 1, at: "2026-12-10", analytics: true, ads: true, personalization: true },
+    { v: 1, at: "2026-12-10", analytics: false, ads: false, personalization: false },
+  ]) {
+    assert.equal(consent.readChoice(stored(old), 2, 12, TODAY), null);
+  }
 });
 
 test("serialize writes the stored form with today's date and the version", () => {
-  assert.deepEqual(JSON.parse(consent.serialize({ analytics: true, ads: false, personalization: true }, 3, TODAY)), {
-    v: 3,
-    at: "2026-12-09",
-    analytics: true,
-    ads: true,
-    personalization: true,
-  });
+  assert.deepEqual(JSON.parse(consent.serialize(true, 2, TODAY)), { v: 2, at: "2026-12-11", analytics: true });
+  assert.deepEqual(JSON.parse(consent.serialize(false, 2, TODAY)), { v: 2, at: "2026-12-11", analytics: false });
 });
 
-// ---- consent signals -----------------------------------------------------
-
-test("toSignals maps the three categories to Google's four signals", () => {
-  assert.deepEqual(consent.toSignals(null), {
-    analytics_storage: "denied",
-    ad_storage: "denied",
-    ad_user_data: "denied",
-    ad_personalization: "denied",
-  });
-  assert.deepEqual(consent.toSignals({ analytics: true, ads: false, personalization: false }), {
-    analytics_storage: "granted",
-    ad_storage: "denied",
-    ad_user_data: "denied",
-    ad_personalization: "denied",
-  });
-  assert.deepEqual(consent.toSignals({ analytics: false, ads: true, personalization: false }), {
-    analytics_storage: "denied",
-    ad_storage: "granted",
-    ad_user_data: "granted",
-    ad_personalization: "denied",
-  });
-  assert.deepEqual(consent.toSignals(ALL), {
-    analytics_storage: "granted",
-    ad_storage: "granted",
-    ad_user_data: "granted",
-    ad_personalization: "granted",
-  });
-});
-
-// ---- banner --------------------------------------------------------------
+// ---- the bar --------------------------------------------------------------
 
 test("bannerState: shown only without a choice, GPC and redirect", () => {
   assert.equal(consent.bannerState({ choice: null, gpc: false, redirecting: false }), "banner");
-  assert.equal(consent.bannerState({ choice: NONE, gpc: false, redirecting: false }), "hidden");
-  assert.equal(consent.bannerState({ choice: ALL, gpc: false, redirecting: false }), "hidden");
+  assert.equal(consent.bannerState({ choice: { analytics: false }, gpc: false, redirecting: false }), "hidden");
+  assert.equal(consent.bannerState({ choice: { analytics: true }, gpc: false, redirecting: false }), "hidden");
   assert.equal(consent.bannerState({ choice: null, gpc: true, redirecting: false }), "hidden");
   assert.equal(consent.bannerState({ choice: null, gpc: false, redirecting: true }), "hidden");
 });
 
-// ---- withdrawing consent removes cookies ----------------------------------
-
-const NAMES = ["_ga", "_ga_9BR9PWC6ZB", "_gcl_au", "_gcl_aw", "tc-other", "_gat"];
-
-test("cookiesToRemove: only the categories that go from granted to denied", () => {
-  assert.deepEqual(consent.cookiesToRemove(ALL, NONE, NAMES).sort(), ["_ga", "_ga_9BR9PWC6ZB", "_gcl_au", "_gcl_aw"]);
-  assert.deepEqual(consent.cookiesToRemove(ALL, { analytics: false, ads: true, personalization: true }, NAMES).sort(), ["_ga", "_ga_9BR9PWC6ZB"]);
-  assert.deepEqual(consent.cookiesToRemove(ALL, { analytics: true, ads: false, personalization: false }, NAMES).sort(), ["_gcl_au", "_gcl_aw"]);
-  assert.deepEqual(consent.cookiesToRemove(NONE, ALL, NAMES), []);
-  assert.deepEqual(consent.cookiesToRemove(null, NONE, NAMES), [], "nothing was granted before");
+test("statusOf: allowed only for a stored yes", () => {
+  assert.equal(consent.statusOf({ analytics: true }), "on");
+  assert.equal(consent.statusOf({ analytics: false }), "off");
+  assert.equal(consent.statusOf(null), "off");
 });
 
-test("cookiesToRemove after GPC or a first refusal still clears stray cookies", () => {
-  // From "unknown" (null) to an explicit refusal nothing was granted, but
-  // cookies from an earlier consent version may linger: clearAll covers them.
-  assert.deepEqual(consent.cookiesToRemove(null, NONE, NAMES, true).sort(), ["_ga", "_ga_9BR9PWC6ZB", "_gcl_au", "_gcl_aw"]);
+// ---- refusal removes Google Analytics cookies only -------------------------
+
+test("cookiesToRemove: the Google Analytics cookies, never Google Ads ones (FR-009)", () => {
+  const names = ["_ga", "_ga_9BR9PWC6ZB", "_gcl_au", "_gcl_aw", "_gcl_dc", "tc-other", "_gat", "_gax"];
+  assert.deepEqual(consent.cookiesToRemove(names).sort(), ["_ga", "_ga_9BR9PWC6ZB"]);
+  assert.deepEqual(consent.cookiesToRemove(["_gcl_au", "_gcl_aw"]), []);
+  assert.deepEqual(consent.cookiesToRemove([]), []);
 });
 
 test("cookieDomains: host-only, the host and the registrable domain", () => {

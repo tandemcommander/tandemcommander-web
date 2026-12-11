@@ -1236,17 +1236,18 @@ html:not([data-theme="dark"]) .gallery-link--dark { display: none; }
 }
 
 /* ==========================================================================
-   Consent box (spec 013-analytics-consent, contracts/consent-ui.md)
+   Cookie bar (spec 013-analytics-consent; one purpose and two buttons since
+   spec 014-analytics-basic-consent, contracts/consent-ui.md)
    A floating "snackbar" on an inverse surface: a dark ink bar on the light
    theme, a pale bar on the dark theme - so it always reads as a layer above
    the page, never as part of it. Fixed (no layout shift), centred at the
    bottom; z-index above the sticky header (50), below the picture viewer.
-   Desktop: one slim row - [icon Cookies | text + Privacy | 3 buttons].
-   Phones: a compact floating sheet, the three buttons in one row.
-   Settings view: a small panel with switches (native checkboxes) and an
-   icon Close in the corner. The three choices share one style and one
-   width (equal grid columns sized by the longest label), FR-003.
-   Variant chosen by the author 2026-12-10 (replaces the white/navy card).
+   Desktop: one slim row - [icon Cookies | text + Privacy | 2 buttons].
+   Phones: a compact floating sheet, the two buttons in one row.
+   Reopened from "Cookie settings": a status line under the text and an
+   icon Close (at the end of the slim row, in the corner otherwise). Accept
+   and Reject share one style and one width (equal grid columns sized by the
+   longer label), FR-003. Look chosen by the author 2026-12-10.
    ========================================================================== */
 .consent {
   /* Light theme: dark ink bar */
@@ -1264,9 +1265,6 @@ html:not([data-theme="dark"]) .gallery-link--dark { display: none; }
   --c-btn-hover-bg: rgba(255,255,255,.16);
   --c-btn-hover-line: #FFB35C;
   --c-ring: #FFB35C;
-  --c-track: #5F708B;
-  --c-track-on: #D2692E;
-  --c-knob: #FFFFFF;
   --c-shadow: 0 2px 6px rgba(10,20,36,.16), 0 18px 48px rgba(10,20,36,.30);
 
   position: fixed;
@@ -1304,12 +1302,9 @@ html:not([data-theme="dark"]) .gallery-link--dark { display: none; }
   --c-btn-hover-bg: #FFFFFF;
   --c-btn-hover-line: #D2692E;
   --c-ring: #C2612A;
-  --c-track: #6E809B;
-  --c-track-on: #D2692E;
-  --c-knob: #FFFFFF;
   --c-shadow: 0 2px 6px rgba(0,0,0,.35), 0 22px 56px rgba(0,0,0,.55);
 }
-.consent[hidden], .consent-view[hidden] { display: none !important; }
+.consent[hidden], .consent [hidden] { display: none !important; }
 .consent * { transition: none; }
 
 /* ---- Title: icon + one word ---- */
@@ -1331,8 +1326,8 @@ html:not([data-theme="dark"]) .gallery-link--dark { display: none; }
 .consent a:hover { color: var(--c-fg); }
 .consent-text a { white-space: nowrap; }
 
-/* ---- Buttons: one style for all choices ---- */
-.consent-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+/* ---- Buttons: one style for both choices ---- */
+.consent-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .consent-btn {
   display: inline-flex;
   align-items: center;
@@ -1355,90 +1350,12 @@ html:not([data-theme="dark"]) .gallery-link--dark { display: none; }
 
 .consent-btn:focus-visible,
 .consent-close:focus-visible,
-.consent a:focus-visible,
-.consent input:focus-visible { outline: 2px solid var(--c-ring); outline-offset: 2px; }
+.consent a:focus-visible { outline: 2px solid var(--c-ring); outline-offset: 2px; }
 
-/* ---- Banner view ---- */
+/* ---- The bar ---- */
 .consent-view[data-consent-view="banner"] .consent-actions { margin-top: 12px; }
-
-/* ---- Settings view ---- */
-.consent-options { margin: 4px 0 0; padding: 0; border: 0; min-width: 0; }
-.consent-option {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 9px 0;
-  border-top: 1px solid var(--c-sep);
-  cursor: pointer;
-}
-.consent-option:first-of-type { border-top: 0; }
-.consent-option-body { flex: 1; min-width: 0; display: grid; gap: 1px; }
-.consent-option-name { font-weight: 700; color: var(--c-fg); }
-.consent-option-note {
-  margin-left: 6px;
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--c-fg-3);
-}
-.consent-option-text { color: var(--c-fg-2); font-size: 12.5px; line-height: 1.4; }
-
-/* Native checkboxes drawn as switches. */
-.consent-option input {
-  -webkit-appearance: none;
-  appearance: none;
-  flex: none;
-  position: relative;
-  width: 34px;
-  height: 20px;
-  margin: 0;
-  border-radius: 999px;
-  background: var(--c-track);
-  cursor: pointer;
-  transition: background-color .15s ease;
-}
-.consent-option input::before {
-  content: "";
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--c-knob);
-  box-shadow: 0 1px 2px rgba(0,0,0,.3);
-  transition: transform .15s ease;
-}
-.consent-option input:checked { background: var(--c-track-on); }
-.consent-option input:checked::before { transform: translateX(14px); }
-.consent-option input:disabled { opacity: .6; cursor: default; }
-.consent-option:has(input:disabled) { cursor: default; }
-@media (prefers-reduced-motion: reduce) {
-  .consent-option input, .consent-option input::before { transition: none; }
-}
-
-/* The footer stays at the bottom edge of the box while a long settings list
-   scrolls (short or narrow screens), so the choices are always in view. */
-.consent-foot {
-  position: sticky;
-  bottom: -16px;
-  margin: 4px 0 -16px;
-  padding: 12px 0 16px;
-  border-top: 1px solid var(--c-sep);
-  background: var(--c-bg);
-}
-/* The privacy link sits in the header row, left of the Close button (it is
-   the first element of the settings view, so it is positioned against the
-   box, not against the sticky footer). */
-.consent-privacy {
-  position: absolute;
-  top: 16px;
-  right: 50px;
-  font-size: 13px;
-  line-height: 1.4;
-}
+/* Current state, shown only when reopened from "Cookie settings". */
+.consent-status { margin: 6px 0 0; color: var(--c-fg); font-weight: 600; }
 
 .consent-close {
   position: absolute;
@@ -1482,8 +1399,15 @@ html:not([data-theme="dark"]) .gallery-link--dark { display: none; }
     gap: 20px;
     min-width: 0;
   }
-  .consent-view[data-consent-view="banner"] .consent-text { flex: 1 1 auto; max-width: 92ch; }
+  .consent-view[data-consent-view="banner"] .consent-body { flex: 1 1 auto; max-width: 92ch; }
+  .consent-view[data-consent-view="banner"] .consent-status { margin-top: 2px; }
   .consent-view[data-consent-view="banner"] .consent-actions { margin-top: 0; flex: none; }
+  /* Reopened: Close ends the row instead of sitting in the corner. */
+  .consent:not([hidden]):has(> [data-consent-view="banner"]:not([hidden])) .consent-close {
+    position: static;
+    flex: none;
+    margin-left: 10px;
+  }
   /* Between 860 and 1199 px only the icon stays visible (the word is kept for
      screen readers), so the text keeps to two lines. */
 }
@@ -1508,22 +1432,7 @@ html:not([data-theme="dark"]) .gallery-link--dark { display: none; }
   .consent-text { font-size: 13.5px; }
   .consent-actions { gap: 6px; }
   .consent-btn { height: 42px; padding: 0 4px; font-size: 13.5px; }
-  .consent-foot .consent-btn { padding: 0 6px; font-size: 13px; }
-  .consent-option { padding: 8px 0; }
   .consent-close { top: 7px; right: 7px; width: 36px; height: 36px; }
-  .consent-privacy { top: 15px; right: 50px; }
-}
-@media (max-width: 599px) {
-  .consent-foot { bottom: -14px; margin-bottom: -14px; padding-bottom: 14px; }
-  .consent { scroll-padding-bottom: 84px; }
-}
-/* Very narrow phones: Accept all and Reject all side by side (still equal),
-   Settings / Save choice on a full-width row of their own. */
-@media (max-width: 359px) {
-  .consent-actions { grid-template-columns: 1fr 1fr; }
-  .consent { scroll-padding-bottom: 132px; }
-  .consent-btn[data-consent-action="settings"],
-  .consent-btn[data-consent-action="save"] { grid-column: 1 / -1; }
 }
 
 /* Footer legal line: Privacy link and the "Cookie settings" button (spec 013).
@@ -1550,9 +1459,6 @@ html:not([data-theme="dark"]) .gallery-link--dark { display: none; }
 .privacy p { margin: 0 0 14px; }
 .privacy a { color: var(--brand); }
 .privacy [data-consent-open][hidden] { display: none; }
-.privacy-purposes { margin: 0 0 14px; }
-.privacy-purposes dt { color: var(--fg); font-weight: 700; margin-top: 12px; }
-.privacy-purposes dd { margin: 2px 0 0; }
 .privacy-table-wrap { overflow-x: auto; margin: 0 0 14px; border: 1px solid var(--line); border-radius: 10px; }
 .privacy-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.45; }
 .privacy-table th, .privacy-table td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }

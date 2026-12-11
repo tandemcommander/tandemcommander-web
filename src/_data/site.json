@@ -22,10 +22,10 @@
   },
   "analytics": {
     "measurementId": "G-9BR9PWC6ZB",
-    "consentVersion": 1,
+    "consentVersion": 2,
     "consentMonths": 12,
     "hosts": ["tandemcommander.org", "www.tandemcommander.org"],
-    "policyUpdated": "2026-12-09"
+    "policyUpdated": "2026-12-11"
   },
   "author": {
     "name": "Pavel Stupka",
