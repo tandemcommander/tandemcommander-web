@@ -31,7 +31,7 @@
 
 <script>(function(){try{var t=localStorage.getItem('tc-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
 
-<script id="tc-analytics" type="application/json">{"id":"G-9BR9PWC6ZB","hosts":["tandemcommander.org","www.tandemcommander.org"],"cv":2,"months":12,"lang":"en","domain":"tandemcommander.org","version":"0.5.0","repo":"https://github.com/tandemcommander/tandemcommander"}</script>
+<script id="tc-analytics" type="application/json">{"id":"G-9BR9PWC6ZB","hosts":["tandemcommander.org","www.tandemcommander.org"],"cv":2,"months":12,"lang":"en","domain":"tandemcommander.org","version":"0.6.0","repo":"https://github.com/tandemcommander/tandemcommander"}</script>
 <script>(function(){try{
 /* Measurement bootstrap (spec 014-analytics-basic-consent, contracts/measurement.md).
    Inlined after the language routing, only when a measurement ID is configured.
@@ -127,13 +127,42 @@ if(!isNaN(until.getTime())&&new Date().getTime()<until.getTime()){m.load();}
       <p class="section-lead">What each version of Tandem Commander brought, in a few sentences. The complete, technical notes of every release are on GitHub.</p>
     </div>
     <div class="release-list">
-      <article class="release release--current" id="v0.5.0">
+      <article class="release release--current" id="v0.6.0">
+        <header class="release-head">
+          <h2 class="release-version"><a href="#v0.6.0">0.6.0</a></h2>
+          <p class="release-meta">
+            <time datetime="2026-12-12">December 12, 2026</time>
+            <span class="release-kind">Bug-fix release</span>
+            <span class="version-chip version-chip--current">current</span>
+          </p>
+        </header>
+        <p class="release-summary">A fix release with minor new features in the Git Client: with the beta UTF-8 setting of Windows on, menus show whole labels with the right letters and dialog texts are read whole.</p>
+        <ul class="release-highlights">
+          <li>
+            <strong class="release-highlight-title">Menus right when Windows uses UTF-8</strong>
+            <span class="release-highlight-text">With the Windows setting Beta: Use Unicode UTF-8 for worldwide language support turned on, context menus show whole labels, and menus and About boxes show the right letters. Reported on GitHub.</span>
+          </li>
+          <li>
+            <strong class="release-highlight-title">Whole dialog texts with UTF-8</strong>
+            <span class="release-highlight-text">With Windows UTF-8 on, a long Master Password no longer closes the program or gets shortened. Text too long for a list or most dialog fields is refused with a message instead of being cut silently.</span>
+          </li>
+          <li>
+            <strong class="release-highlight-title">Master Password keeps every letter</strong>
+            <span class="release-highlight-text">A new Master Password with letters the program cannot keep, such as Cyrillic on a Western system, is refused instead of being stored as question marks anyone could type. Older ones keep working.</span>
+          </li>
+          <li>
+            <strong class="release-highlight-title">Long paths in Find&#39;s ignore list</strong>
+            <span class="release-highlight-text">Ignoring a deeply nested folder in Find no longer crashes the program. The path is kept whole in the settings, so later searches skip just that folder.</span>
+          </li>
+        </ul>
+        <p class="release-notes"><a href="https://github.com/tandemcommander/tandemcommander/releases/tag/v0.6.0">Full release notes on GitHub ↗</a></p>
+      </article>
+      <article class="release" id="v0.5.0">
         <header class="release-head">
           <h2 class="release-version"><a href="#v0.5.0">0.5.0</a></h2>
           <p class="release-meta">
             <time datetime="2026-12-10">December 10, 2026</time>
             <span class="release-kind">Feature release</span>
-            <span class="version-chip version-chip--current">current</span>
           </p>
         </header>
         <p class="release-summary">This version adds the Git Client for working with Git repositories, a Tree view of the panel, and copying files to and from a phone.</p>
@@ -1058,7 +1087,7 @@ if(!isNaN(until.getTime())&&new Date().getTime()<until.getTime()){m.load();}
       data-fullscreen-title="Full screen"
       data-error-msg="The picture could not be loaded."></span>
 
-    <p class="release-get"><a href="/#download" class="btn btn--primary">Get version 0.5.0</a></p>
+    <p class="release-get"><a href="/#download" class="btn btn--primary">Get version 0.6.0</a></p>
   </div>
 </section>
 </main>

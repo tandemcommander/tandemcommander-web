@@ -1,0 +1,56 @@
+{
+  "version": "0.6.0",
+  "date": "2026-12-12",
+  "build": 199,
+  "kind": "bugfix",
+  "summary": {
+    "en": "A fix release with minor new features in the Git Client: with the beta UTF-8 setting of Windows on, menus show whole labels with the right letters and dialog texts are read whole.",
+    "cs": "Opravné vydání s drobnými novinkami v Git Clientu: se zapnutým beta nastavením UTF-8 ve Windows ukazují menu celé popisky se správnými písmeny a texty z dialogů se čtou celé."
+  },
+  "highlights": [
+    {
+      "id": "utf8-menus",
+      "title": {
+        "en": "Menus right when Windows uses UTF-8",
+        "cs": "Správná menu při UTF-8 ve Windows"
+      },
+      "text": {
+        "en": "With the Windows setting Beta: Use Unicode UTF-8 for worldwide language support turned on, context menus show whole labels, and menus and About boxes show the right letters. Reported on GitHub.",
+        "cs": "Se zapnutým nastavením Windows Beta: Použít Unicode UTF-8 pro celosvětovou jazykovou podporu ukazují místní nabídky celé popisky a menu i okna O programu správná písmena. Nahlášeno na GitHubu."
+      }
+    },
+    {
+      "id": "utf8-dialogs",
+      "title": {
+        "en": "Whole dialog texts with UTF-8",
+        "cs": "Celé texty v dialozích při UTF-8"
+      },
+      "text": {
+        "en": "With Windows UTF-8 on, a long Master Password no longer closes the program or gets shortened. Text too long for a list or most dialog fields is refused with a message instead of being cut silently.",
+        "cs": "Při UTF-8 ve Windows už dlouhé hlavní heslo program neukončí ani se nezkrátí. Text příliš dlouhý pro seznam nebo většinu polí dialogů program odmítne se zprávou, místo aby ho potichu usekl."
+      }
+    },
+    {
+      "id": "master-password-letters",
+      "title": {
+        "en": "Master Password keeps every letter",
+        "cs": "Hlavní heslo zachová každé písmeno"
+      },
+      "text": {
+        "en": "A new Master Password with letters the program cannot keep, such as Cyrillic on a Western system, is refused instead of being stored as question marks anyone could type. Older ones keep working.",
+        "cs": "Nové hlavní heslo s písmeny, která program neudrží, třeba s azbukou na západním systému, se odmítne, místo aby se uložilo jako otazníky, které napíše kdokoli. Starší hesla fungují dál."
+      }
+    },
+    {
+      "id": "find-ignore-long-path",
+      "title": {
+        "en": "Long paths in Find's ignore list",
+        "cs": "Dlouhé cesty mezi ignorovanými v Hledání"
+      },
+      "text": {
+        "en": "Ignoring a deeply nested folder in Find no longer crashes the program. The path is kept whole in the settings, so later searches skip just that folder.",
+        "cs": "Ignorování hluboko vnořené složky v Hledání už program neshodí. Cesta se v nastavení uloží celá, takže další hledání vynechá jen tuto složku."
+      }
+    }
+  ]
+}

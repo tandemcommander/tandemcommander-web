@@ -31,7 +31,7 @@
 
 <script>(function(){try{var t=localStorage.getItem('tc-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
 
-<script id="tc-analytics" type="application/json">{"id":"G-9BR9PWC6ZB","hosts":["tandemcommander.org","www.tandemcommander.org"],"cv":2,"months":12,"lang":"cs","domain":"tandemcommander.org","version":"0.5.0","repo":"https://github.com/tandemcommander/tandemcommander"}</script>
+<script id="tc-analytics" type="application/json">{"id":"G-9BR9PWC6ZB","hosts":["tandemcommander.org","www.tandemcommander.org"],"cv":2,"months":12,"lang":"cs","domain":"tandemcommander.org","version":"0.6.0","repo":"https://github.com/tandemcommander/tandemcommander"}</script>
 <script>(function(){try{
 /* Measurement bootstrap (spec 014-analytics-basic-consent, contracts/measurement.md).
    Inlined after the language routing, only when a measurement ID is configured.
@@ -128,13 +128,42 @@ if(!isNaN(until.getTime())&&new Date().getTime()<until.getTime()){m.load();}
       <p class="section-lead">Co přinesla každá verze Tandem Commanderu, v několika větách. Úplné technické poznámky ke každému vydání najdete na GitHubu.</p>
     </div>
     <div class="release-list">
-      <article class="release release--current" id="v0.5.0">
+      <article class="release release--current" id="v0.6.0">
+        <header class="release-head">
+          <h2 class="release-version"><a href="#v0.6.0">0.6.0</a></h2>
+          <p class="release-meta">
+            <time datetime="2026-12-12">12. prosince 2026</time>
+            <span class="release-kind">Opravné vydání</span>
+            <span class="version-chip version-chip--current">aktuální</span>
+          </p>
+        </header>
+        <p class="release-summary">Opravné vydání s drobnými novinkami v Git Clientu: se zapnutým beta nastavením UTF-8 ve Windows ukazují menu celé popisky se správnými písmeny a texty z dialogů se čtou celé.</p>
+        <ul class="release-highlights">
+          <li>
+            <strong class="release-highlight-title">Správná menu při UTF-8 ve Windows</strong>
+            <span class="release-highlight-text">Se zapnutým nastavením Windows Beta: Použít Unicode UTF-8 pro celosvětovou jazykovou podporu ukazují místní nabídky celé popisky a menu i okna O programu správná písmena. Nahlášeno na GitHubu.</span>
+          </li>
+          <li>
+            <strong class="release-highlight-title">Celé texty v dialozích při UTF-8</strong>
+            <span class="release-highlight-text">Při UTF-8 ve Windows už dlouhé hlavní heslo program neukončí ani se nezkrátí. Text příliš dlouhý pro seznam nebo většinu polí dialogů program odmítne se zprávou, místo aby ho potichu usekl.</span>
+          </li>
+          <li>
+            <strong class="release-highlight-title">Hlavní heslo zachová každé písmeno</strong>
+            <span class="release-highlight-text">Nové hlavní heslo s písmeny, která program neudrží, třeba s azbukou na západním systému, se odmítne, místo aby se uložilo jako otazníky, které napíše kdokoli. Starší hesla fungují dál.</span>
+          </li>
+          <li>
+            <strong class="release-highlight-title">Dlouhé cesty mezi ignorovanými v Hledání</strong>
+            <span class="release-highlight-text">Ignorování hluboko vnořené složky v Hledání už program neshodí. Cesta se v nastavení uloží celá, takže další hledání vynechá jen tuto složku.</span>
+          </li>
+        </ul>
+        <p class="release-notes"><a href="https://github.com/tandemcommander/tandemcommander/releases/tag/v0.6.0">Úplné poznámky k vydání na GitHubu ↗</a></p>
+      </article>
+      <article class="release" id="v0.5.0">
         <header class="release-head">
           <h2 class="release-version"><a href="#v0.5.0">0.5.0</a></h2>
           <p class="release-meta">
             <time datetime="2026-12-10">10. prosince 2026</time>
             <span class="release-kind">Vydání s novinkami</span>
-            <span class="version-chip version-chip--current">aktuální</span>
           </p>
         </header>
         <p class="release-summary">Tato verze přidává Git Client pro práci s repozitáři Git, stromové zobrazení panelu a kopírování souborů do telefonu i z něj.</p>
@@ -1059,7 +1088,7 @@ if(!isNaN(until.getTime())&&new Date().getTime()<until.getTime()){m.load();}
       data-fullscreen-title="Celá obrazovka"
       data-error-msg="Obrázek se nepodařilo načíst."></span>
 
-    <p class="release-get"><a href="/cs/#download" class="btn btn--primary">Stáhnout verzi 0.5.0</a></p>
+    <p class="release-get"><a href="/cs/#download" class="btn btn--primary">Stáhnout verzi 0.6.0</a></p>
   </div>
 </section>
 </main>
