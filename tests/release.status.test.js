@@ -76,25 +76,42 @@ test("record state: missing, skeleton, filled", async () => {
   assert.equal(recordState(filled), "filled");
 });
 
-// The home page's "What's new" for a version (specs/012-whats-new-showcase/data-model.md §5).
+// The home page's "What's new" around a version (specs/015-whats-new-multi-release/data-model.md §3).
 const both = (text) => ({ en: text, cs: text });
 const shown = (id) => ({ id, themes: ["light"], title: both(id), caption: both(id), alt: both(id),
   images: { light: { full: `/${id}.webp`, width: 1200, height: 800 } } });
 const showcaseGallery = { hasCaptures: true, published: [shown("quick-search"), shown("panel-tabs")] };
-const mainRecord = {
-  version: "0.3.0", summary: both("Main."),
-  highlights: [{ id: "a", scene: "quick-search" }, { id: "b" }, { id: "c", scene: "panel-tabs" }, { id: "d" }],
-};
+const h = (id, scene) => ({ id, title: both(`T ${id}`), ...(scene ? { scene } : {}) });
+const mainRecord = { version: "0.3.0", summary: both("Main."), highlights: [h("a", "quick-search"), h("b"), h("c", "panel-tabs")] };
+const older = { version: "0.2.0", summary: both("Old."), highlights: [h("x"), h("y", "panel-tabs"), h("z")] };
+const lists = { featured: ["0.2.0/y"], other: ["0.2.0/z", "0.2.0/x"] };
 
-test("home page: a main release lists its picture panels and compact items", async () => {
+test("home page: a main release lists the current lists and the candidates, newest first", async () => {
   const { buildStatus } = await load();
-  const s = buildStatus(input({ version: "0.3.0", record: mainRecord, gallery: showcaseGallery }));
-  assert.deepEqual(s.homePage, { main: "0.3.0", isPatch: false, blocks: ["quick-search", "panel-tabs"], compact: 2 });
+  const s = buildStatus(input({ version: "0.3.0", record: mainRecord, gallery: showcaseGallery,
+    whatsNew: lists, records: [older, mainRecord] }));
+  assert.equal(s.homePage.main, "0.3.0");
+  assert.equal(s.homePage.isPatch, false);
+  assert.deepEqual(s.homePage.featured, ["0.2.0/y"]);
+  assert.deepEqual(s.homePage.other, ["0.2.0/z", "0.2.0/x"]);
+  assert.deepEqual(s.homePage.candidates.map((c) => c.key), ["0.3.0/a", "0.3.0/b", "0.3.0/c", "0.2.0/x", "0.2.0/y", "0.2.0/z"]);
+  assert.deepEqual(s.homePage.candidates[0], { key: "0.3.0/a", title: "T a", scene: "quick-search", listed: null });
+  assert.equal(s.homePage.candidates[1].scene, null);
+  assert.equal(s.homePage.candidates.find((c) => c.key === "0.2.0/y").listed, "featured");
+  assert.equal(s.homePage.currentListed, 0);
 });
 
-test("home page: a patch leaves What's new at its main release", async () => {
+test("home page: listed novelties of the release are counted, candidates deduplicated", async () => {
   const { buildStatus } = await load();
-  const s = buildStatus(input({ version: "0.3.1", record: null, mainRecord, gallery: showcaseGallery }));
+  const s = buildStatus(input({ version: "0.3.0", record: mainRecord, gallery: showcaseGallery,
+    whatsNew: { featured: ["0.3.0/a"], other: ["0.3.0/b"] }, records: [mainRecord] }));
+  assert.equal(s.homePage.currentListed, 2);
+  assert.deepEqual(s.homePage.candidates.map((c) => c.key), ["0.3.0/a", "0.3.0/b", "0.3.0/c"]);
+});
+
+test("home page: a patch leaves What's new unchanged", async () => {
+  const { buildStatus } = await load();
+  const s = buildStatus(input({ version: "0.3.1", record: null, mainRecord, gallery: showcaseGallery, whatsNew: lists }));
   assert.deepEqual(s.homePage, { main: "0.3.0", isPatch: true });
 });
 
@@ -102,12 +119,4 @@ test("home page: a main release without its record says so", async () => {
   const { buildStatus } = await load();
   assert.deepEqual(buildStatus(input({ version: "0.3.0", gallery: showcaseGallery })).homePage,
     { main: "0.3.0", isPatch: false, missing: true });
-});
-
-test("home page: a first highlight without a picture is named as the lead", async () => {
-  const { buildStatus } = await load();
-  const record = { ...mainRecord, highlights: [{ id: "portable" }, ...mainRecord.highlights] };
-  const s = buildStatus(input({ version: "0.3.0", record, gallery: showcaseGallery }));
-  assert.deepEqual(s.homePage,
-    { main: "0.3.0", isPatch: false, lead: "portable", blocks: ["quick-search", "panel-tabs"], compact: 2 });
 });

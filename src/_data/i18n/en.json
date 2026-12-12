@@ -45,10 +45,10 @@
   "whatsNew": {
     "kicker": "What's new",
     "title": "What's new in Tandem Commander.",
-    "lead": "What the current version brought - shown in the program. Every earlier release is in the release history.",
+    "lead": "The latest version and the most important novelties of earlier ones - shown in the program. Every release is in the release history.",
     "currentLine": "Version {version} · {date}",
-    "leadCta": "Download version {version}",
-    "alsoIn": "Also in {version}",
+    "versionLabel": "Version {version} in the release history",
+    "more": "More novelties",
     "seeIt": "See it →",
     "allReleases": "All releases →"
   },

@@ -14,27 +14,51 @@ export function recordState(record) {
   return summaries.length && summaries.every((s) => typeof s === "string" && s.trim()) ? "filled" : "skeleton";
 }
 
-// What the home page's "What's new" will show for <version> (spec 012,
-// data-model §5): a patch leaves it at its main release X.Y.0; a main release
-// names the headline without a picture (lead), lists the scenes of the
-// highlights that become picture panels and how many highlights are compact. Same rule as the build (content.buildShowcase).
-export function homePageOf(version, mainRecord, gallery) {
+// What the home page's "What's new" looks like around <version> (spec 015,
+// data-model §3). A patch leaves it alone. For a main release it lists the
+// author's current lists and the candidates for the next ones - every
+// highlight of the new release plus every listed novelty, newest version
+// first, record order within a version - for the keep / drop proposal of the
+// release review. `currentListed` counts listed novelties of <version>.
+export function homePageOf(version, mainRecord, gallery, lists = { featured: [], other: [] }, records = []) {
   const main = content.mainVersionOf(version);
   if (main !== version) return { main, isPatch: true };
   if (!mainRecord) return { main, isPatch: false, missing: true };
-  const showcase = content.buildShowcase({ ...mainRecord, highlights: mainRecord.highlights || [] }, gallery);
+  const featured = [...(lists.featured || [])];
+  const other = [...(lists.other || [])];
+  const published = new Set(gallery && gallery.hasCaptures ? gallery.published.map((s) => s.id) : []);
+  const byVersion = new Map(records.map((r) => [r.version, r]));
+  byVersion.set(mainRecord.version, mainRecord);
+  const listedAs = (key) => (featured.includes(key) ? "featured" : other.includes(key) ? "other" : null);
+  const keys = [...(mainRecord.highlights || []).map((h) => `${version}/${h.id}`), ...featured, ...other];
+  const candidates = [...new Set(keys)].map((key) => {
+    const [v, id] = key.split("/");
+    const highlights = (byVersion.get(v) || {}).highlights || [];
+    const index = highlights.findIndex((h) => h.id === id);
+    const h = highlights[index];
+    return {
+      key,
+      title: h && h.title ? h.title.en : null,
+      scene: h && h.scene && published.has(h.scene) ? h.scene : null,
+      listed: listedAs(key),
+      order: [v, index < 0 ? Number.MAX_SAFE_INTEGER : index],
+    };
+  });
+  candidates.sort((a, b) => content.compareVersions(b.order[0], a.order[0]) || a.order[1] - b.order[1]);
+  for (const c of candidates) delete c.order;
   return {
     main,
     isPatch: false,
-    ...(showcase.lead ? { lead: showcase.lead.id } : {}),
-    blocks: showcase.blocks.map((b) => b.scene.id),
-    compact: showcase.compact.length,
+    featured,
+    other,
+    candidates,
+    currentListed: [...featured, ...other].filter((key) => key.startsWith(`${version}/`)).length,
   };
 }
 
 // git: { branch, releaseBranchExists, develBehindOrigin, dirty: [paths], recordCommits }
 // mainRecord: the record X.Y.0 of <version> (the record itself for a main release).
-export function buildStatus({ version, siteVersion, recordVersions, record, mainRecord = record, gallery, git }) {
+export function buildStatus({ version, siteVersion, recordVersions, record, mainRecord = record, gallery, git, whatsNew, records }) {
   const older = recordVersions.filter((v) => content.compareVersions(v, version) < 0);
   older.sort(content.compareVersions);
   const state = recordState(record);
@@ -54,7 +78,7 @@ export function buildStatus({ version, siteVersion, recordVersions, record, main
     },
     record: state,
     captures: content.capturePlan(gallery, version, highlightScenes),
-    homePage: homePageOf(version, mainRecord, gallery),
+    homePage: homePageOf(version, mainRecord, gallery, whatsNew, records),
   };
   status.next = nextStep(status);
   return status;

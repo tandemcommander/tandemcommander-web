@@ -268,17 +268,29 @@ function releaseStatus(version) {
     record: records.find((r) => r.version === version) || null,
     mainRecord: records.find((r) => r.version === content.mainVersionOf(version)) || null,
     gallery: content.loadGallery(),
+    whatsNew: readWhatsNew(),
+    records,
     git: gatherGit(version),
   });
 }
 
-// One line on what "What's new" will show (specs/012-whats-new-showcase/contracts/content-rules.md).
+// The author's lists for "What's new" (content/whats-new.json); empty when
+// the file is missing - the build reports that, the status only describes.
+function readWhatsNew() {
+  try {
+    return content.loadWhatsNew();
+  } catch {
+    return { featured: [], other: [] };
+  }
+}
+
+// One line on "What's new" (specs/015-whats-new-multi-release/contracts/whats-new-file.md);
+// the candidates for the keep / drop proposal are in --json (homePage.candidates).
 function homePageLine(home, version) {
   if (home.isPatch) return `unchanged - ${version} is a patch of ${home.main}`;
   if (home.missing) return `${home.main} - no record yet`;
-  const lead = home.lead ? `lead ${home.lead}, ` : "";
-  const blocks = home.blocks.length ? ` (${home.blocks.join(", ")})` : "";
-  return `${home.main} - ${lead}${home.blocks.length} panel${home.blocks.length === 1 ? "" : "s"}${blocks}, ${home.compact} compact`;
+  const line = `${home.featured.length} featured, ${home.other.length} other listed; ${home.candidates.length} candidates`;
+  return home.currentListed ? line : `${line} - no novelty of ${version} is listed yet (approve the lists at the review)`;
 }
 
 // Read-only: where the release of <version> stands (contracts/release-cli.md).

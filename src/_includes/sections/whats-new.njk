@@ -1,15 +1,20 @@
-{#- "What's new" on the home page (spec 012, contracts/showcase-ui.md): the
-    main release X.Y.0 of the current version - patches live only on the
-    release history page. Each highlight with a published scene is one panel:
-    title and text on the left, the scene's picture on the right, exactly the
-    size of a gallery picture (at most three panels); the first highlight
-    without a picture is the lead, a text panel above them. The other highlights form
-    a compact list; older releases are one link away. Every picture opens in
-    the PhotoSwipe viewer. Generated from content/releases/ and content/gallery/. -#}
+{#- "What's new" on the home page (spec 015, contracts/showcase-ui.md): the
+    version line of the current main release X.Y.0, then the novelties the
+    author chose in content/whats-new.json - featured ones as panels (title and
+    text on the left, the scene's picture on the right, exactly the size of a
+    gallery picture), the other ones as a compact list. Novelties may come from
+    several main releases; each carries a chip with its version - after the
+    title, never above it: the novelty matters, not its number - that leads to
+    that release on the release history page. Every picture opens in the
+    PhotoSwipe viewer, one set for the whole section. Patches live only on the
+    release history page. -#}
 {%- import "components/gallery-card.njk" as cards -%}
 {%- import "components/release-shots.njk" as shotsList -%}
 {%- set locale = lang | locale -%}
 {%- set show = releases.showcase -%}
+{%- macro versionChip(item) -%}
+<a class="version-chip version-chip--link{% if item.isCurrent %} version-chip--new{% endif %}" href="{{ locale.url }}releases/#v{{ item.version }}" aria-label="{{ lang | t("whatsNew.versionLabel") | replace("{version}", item.version) }}">{{ item.version }}</a>
+{%- endmacro -%}
 <section id="new" class="section band section--roomy">
   <div class="section-inner">
     <div class="section-head">
@@ -21,33 +26,30 @@
       <p class="whats-new-version">{{ lang | t("whatsNew.currentLine") | replace("{version}", show.version) | replace("{date}", show.date | releaseDate(locale.intl)) }}</p>
       <p class="whats-new-summary">{{ show.summary[lang] | inline | safe }}</p>
     </div>
-    {%- if show.lead or show.blocks.length or show.compact.length %}
+    {%- if show.featured.length or show.other.length %}
     <div class="showcase" data-showcase>
-      {#- the release's headline without a picture: a text panel above the
-          picture panels, with the way to the download (release 0.4.0) -#}
-      {%- if show.lead %}
-      <article class="showcase-lead" id="new-{{ show.lead.id }}">
-        <h3 class="showcase-lead-title">{{ show.lead.title[lang] }}</h3>
-        <p class="showcase-lead-body">{{ show.lead.text[lang] | inline | safe }}</p>
-        <a href="#download" class="btn btn--primary showcase-lead-cta">{{ lang | t("whatsNew.leadCta") | replace("{version}", site.version) }}</a>
-      </article>
-      {%- endif %}
-      {%- for item in show.blocks %}
-      <article class="showcase-block" id="new-{{ item.id }}">
+      {%- for item in show.featured %}
+      <article class="showcase-block" id="{{ item.anchor }}">
         <div class="showcase-text">
-          <h3 class="showcase-title">{{ item.title[lang] }}</h3>
+          <div class="showcase-head">
+            <h3 class="showcase-title">{{ item.title[lang] }}</h3>
+            {{ versionChip(item) }}
+          </div>
           <p class="showcase-body">{{ item.text[lang] | inline | safe }}</p>
         </div>
         {{ cards.galleryShots(item.scene, lang, { wide: true, label: item.title[lang] }) }}
       </article>
       {%- endfor %}
-      {%- if show.compact.length %}
-      <section class="showcase-more" aria-labelledby="new-also">
-        <h3 class="showcase-more-title" id="new-also">{{ lang | t("whatsNew.alsoIn") | replace("{version}", show.version) }}</h3>
+      {%- if show.other.length %}
+      <section class="showcase-more" aria-labelledby="whats-new-more">
+        <h3 class="showcase-more-title" id="whats-new-more">{{ lang | t("whatsNew.more") }}</h3>
         <ul class="showcase-list">
-          {%- for item in show.compact %}
-          <li class="showcase-item" id="new-{{ item.id }}">
-            <strong class="showcase-item-title">{{ item.title[lang] }}</strong>
+          {%- for item in show.other %}
+          <li class="showcase-item" id="{{ item.anchor }}">
+            <span class="showcase-head showcase-head--item">
+              <strong class="showcase-item-title">{{ item.title[lang] }}</strong>
+              {{ versionChip(item) }}
+            </span>
             <span class="showcase-item-text">{{ item.text[lang] | inline | safe }}</span>
             {%- if item.scene %}
             {%- for theme, image in item.scene.images %}

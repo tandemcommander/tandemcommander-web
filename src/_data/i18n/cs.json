@@ -45,10 +45,10 @@
   "whatsNew": {
     "kicker": "Novinky",
     "title": "Co je nového v Tandem Commanderu.",
-    "lead": "Co přinesla aktuální verze - ukázané přímo v programu. Všechna dřívější vydání najdete v historii vydání.",
+    "lead": "Novinky poslední verze a ty nejdůležitější z verzí předchozích - ukázané přímo v programu. Všechna vydání najdete v historii vydání.",
     "currentLine": "Verze {version} · {date}",
-    "leadCta": "Stáhněte si verzi {version}",
-    "alsoIn": "Také ve verzi {version}",
+    "versionLabel": "Verze {version} v historii vydání",
+    "more": "Další novinky",
     "seeIt": "Ukázka →",
     "allReleases": "Všechna vydání →"
   },

@@ -90,9 +90,9 @@ if(!isNaN(until.getTime())&&new Date().getTime()<until.getTime()){m.load();}
 <link rel="preload" href="/fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 
 <link rel="stylesheet" href="/js/vendor/photoswipe/photoswipe.css">
-<link rel="stylesheet" href="/css/main.css?v=9eabb9c274">
+<link rel="stylesheet" href="/css/main.css?v=62980facbd">
 <script defer src="/js/main.js?v=5bce32de68" data-gallery-module="/js/gallery.js?v=ac511016ba"></script>
-<script defer src="/js/consent.js?v=032a9e9e07"></script>
+<script defer src="/js/consent.js?v=6f2f8048bd"></script>
 </head>
 <body>
 <header class="site-header">
@@ -168,7 +168,7 @@ if(!isNaN(until.getTime())&&new Date().getTime()<until.getTime()){m.load();}
     <div class="section-head">
       <p class="kicker">What&#39;s new</p>
       <h2 class="section-title">What&#39;s new in Tandem Commander.</h2>
-      <p class="section-lead">What the current version brought - shown in the program. Every earlier release is in the release history.</p>
+      <p class="section-lead">The latest version and the most important novelties of earlier ones - shown in the program. Every release is in the release history.</p>
     </div>
     <div class="whats-new-current">
       <p class="whats-new-version">Version 0.5.0 · December 10, 2026</p>
@@ -177,7 +177,10 @@ if(!isNaN(until.getTime())&&new Date().getTime()<until.getTime()){m.load();}
     <div class="showcase" data-showcase>
       <article class="showcase-block" id="new-git-client">
         <div class="showcase-text">
-          <h3 class="showcase-title">Git Client</h3>
+          <div class="showcase-head">
+            <h3 class="showcase-title">Git Client</h3>
+            <a class="version-chip version-chip--link version-chip--new" href="/releases/#v0.5.0" aria-label="Version 0.5.0 in the release history">0.5.0</a>
+          </div>
           <p class="showcase-body"><span class="mono">Ctrl+Shift+G</span> opens a window for the Git repository of the current folder. It covers staging, commits, branches, merge, rebase, pull, push, history and diffs. It requires Git for Windows 2.41 or newer.</p>
         </div>
         <div class="gallery-shots" data-scene="git-client">
@@ -203,7 +206,10 @@ if(!isNaN(until.getTime())&&new Date().getTime()<until.getTime()){m.load();}
       </article>
       <article class="showcase-block" id="new-tree-view">
         <div class="showcase-text">
-          <h3 class="showcase-title">Tree view in the panel</h3>
+          <div class="showcase-head">
+            <h3 class="showcase-title">Tree view in the panel</h3>
+            <a class="version-chip version-chip--link version-chip--new" href="/releases/#v0.5.0" aria-label="Version 0.5.0 in the release history">0.5.0</a>
+          </div>
           <p class="showcase-body"><span class="mono">Alt+1</span> shows the panel's folder as an expandable tree. Copy, move, delete and rename work on the displayed items, and the panel remembers its expanded folders.</p>
         </div>
         <div class="gallery-shots" data-scene="tree-view">
@@ -227,24 +233,147 @@ if(!isNaN(until.getTime())&&new Date().getTime()<until.getTime()){m.load();}
   </a>
 </div>
       </article>
-      <section class="showcase-more" aria-labelledby="new-also">
-        <h3 class="showcase-more-title" id="new-also">Also in 0.5.0</h3>
+      <article class="showcase-block" id="new-0.4.0-portable-edition">
+        <div class="showcase-text">
+          <div class="showcase-head">
+            <h3 class="showcase-title">Portable edition</h3>
+            <a class="version-chip version-chip--link" href="/releases/#v0.4.0" aria-label="Version 0.4.0 in the release history">0.4.0</a>
+          </div>
+          <p class="showcase-body">Unpack the portable ZIP anywhere you can write - a USB stick, a folder, a network share - and run it. Settings, histories and saved passwords stay in its <span class="mono">settings</span> folder, nothing goes to the registry.</p>
+        </div>
+        <div class="gallery-shots" data-scene="main-window">
+  <a class="gallery-link gallery-link--any"
+     href="/assets/gallery/main-window-light.1a51bcdcd8.webp"
+     data-pswp-width="1200" data-pswp-height="800"
+     data-pswp-title="Two panels, many tabs" data-pswp-caption="Source on the left, target on the right - and each panel keeps several directories open in tabs."
+     target="_blank" rel="noopener"
+     aria-label="Portable edition - view full size">
+    <img class="shot-img"
+         src="/assets/gallery/main-window-light-640.668d1c6e8d.webp" srcset="/assets/gallery/main-window-light-640.668d1c6e8d.webp 640w, /assets/gallery/main-window-light.1a51bcdcd8.webp 1200w" sizes="(min-width: 1100px) 560px, (min-width: 860px) 46vw, 92vw"
+         width="640" height="427"
+         alt="The Tandem Commander main window in its light theme: two file panels side by side, each with a strip of directory tabs above it, function keys along the bottom."
+         loading="lazy" decoding="async">
+    <span class="shot-zoom-icon">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+        <circle cx="10.5" cy="10.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M14.8 14.8L19 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </span>
+  </a>
+</div>
+      </article>
+      <article class="showcase-block" id="new-0.3.0-fluent-icons">
+        <div class="showcase-text">
+          <div class="showcase-head">
+            <h3 class="showcase-title">Fluent 2 icons</h3>
+            <a class="version-chip version-chip--link" href="/releases/#v0.3.0" aria-label="Version 0.3.0 in the release history">0.3.0</a>
+          </div>
+          <p class="showcase-body">Toolbars, menus, drives and plug-ins share one modern icon style with dark variants. Prefer the original icons? Choose Classic in Configuration ▸ Appearance - no restart needed.</p>
+        </div>
+        <div class="gallery-shots" data-scene="icon-style">
+  <a class="gallery-link gallery-link--any"
+     href="/assets/gallery/icon-style-light.94e8fc1a7a.webp"
+     data-pswp-width="1200" data-pswp-height="800"
+     data-pswp-title="Fluent 2 icons, or the classic ones" data-pswp-caption="Fluent 2 icons with dark variants are the default. Choose Classic here and the original Salamander icons are back at once, no restart."
+     target="_blank" rel="noopener"
+     aria-label="Fluent 2 icons - view full size">
+    <img class="shot-img"
+         src="/assets/gallery/icon-style-light-640.3115986bf4.webp" srcset="/assets/gallery/icon-style-light-640.3115986bf4.webp 640w, /assets/gallery/icon-style-light.94e8fc1a7a.webp 1200w" sizes="(min-width: 1100px) 560px, (min-width: 860px) 46vw, 92vw"
+         width="640" height="427"
+         alt="The Configuration dialog open on its Appearance page, with the Icon style setting and a preview of the Fluent 2 and Classic icon sets."
+         loading="lazy" decoding="async">
+    <span class="shot-zoom-icon">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+        <circle cx="10.5" cy="10.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M14.8 14.8L19 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </span>
+  </a>
+</div>
+      </article>
+      <article class="showcase-block" id="new-0.2.0-quick-search-anywhere">
+        <div class="showcase-text">
+          <div class="showcase-head">
+            <h3 class="showcase-title">Quick search finds any part of a name</h3>
+            <a class="version-chip version-chip--link" href="/releases/#v0.2.0" aria-label="Version 0.2.0 in the release history">0.2.0</a>
+          </div>
+          <p class="showcase-body">Typing <span class="mono">chat</span> finds &quot;2024_chatbot&quot;: the panel shows only the matches, lightly tinted, with &quot;Search: chat (3 of 12)&quot; in its directory line. Commands act only on what is shown.</p>
+        </div>
+        <div class="gallery-shots" data-scene="quick-search">
+  <a class="gallery-link gallery-link--any"
+     href="/assets/gallery/quick-search-light.667ebd659c.webp"
+     data-pswp-width="1200" data-pswp-height="800"
+     data-pswp-title="Quick search shows only the matches" data-pswp-caption="Type part of a name - here &quot;chat&quot; - and the panel keeps only the matching items, lightly tinted, with the number of matches in its directory line."
+     target="_blank" rel="noopener"
+     aria-label="Quick search finds any part of a name - view full size">
+    <img class="shot-img"
+         src="/assets/gallery/quick-search-light-640.e46d36a52c.webp" srcset="/assets/gallery/quick-search-light-640.e46d36a52c.webp 640w, /assets/gallery/quick-search-light.667ebd659c.webp 1200w" sizes="(min-width: 1100px) 560px, (min-width: 860px) 46vw, 92vw"
+         width="640" height="427"
+         alt="The main window with the left panel filtered by quick search: only the items whose names contain &quot;chat&quot; are listed, the panel is lightly tinted and its directory line shows the search text and the number of matches."
+         loading="lazy" decoding="async">
+    <span class="shot-zoom-icon">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+        <circle cx="10.5" cy="10.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M14.8 14.8L19 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </span>
+  </a>
+</div>
+      </article>
+      <section class="showcase-more" aria-labelledby="whats-new-more">
+        <h3 class="showcase-more-title" id="whats-new-more">More novelties</h3>
         <ul class="showcase-list">
-          <li class="showcase-item" id="new-git-safety">
-            <strong class="showcase-item-title">Git Client: sign-in, progress, undo</strong>
-            <span class="showcase-item-text">The Git Client asks for a password or token and can store it protected by Windows. Long operations show a progress window; Cancel stops only steps that can be stopped safely. Commands that discard work can be undone.</span>
-          </li>
           <li class="showcase-item" id="new-phone-files">
-            <strong class="showcase-item-title">Copying to and from a phone</strong>
+            <span class="showcase-head showcase-head--item">
+              <strong class="showcase-item-title">Copying to and from a phone</strong>
+              <a class="version-chip version-chip--link version-chip--new" href="/releases/#v0.5.0" aria-label="Version 0.5.0 in the release history">0.5.0</a>
+            </span>
             <span class="showcase-item-text">With a phone open in a panel, Copy and Move work in both directions, including drag and drop. Delete, Create Directory and Rename work on the phone as well.</span>
           </li>
           <li class="showcase-item" id="new-viewer-refresh">
-            <strong class="showcase-item-title">Viewer changes</strong>
+            <span class="showcase-head showcase-head--item">
+              <strong class="showcase-item-title">Viewer changes</strong>
+              <a class="version-chip version-chip--link version-chip--new" href="/releases/#v0.5.0" aria-label="Version 0.5.0 in the release history">0.5.0</a>
+            </span>
             <span class="showcase-item-text">The Markdown Viewer reloads the file with <span class="mono">F5</span>, or automatically when Automatic Refresh is on, and keeps the scroll position. The Code Viewer remembers its search term. Both open without delay on a slow network.</span>
           </li>
-          <li class="showcase-item" id="new-folder-picker">
-            <strong class="showcase-item-title">Standard folder picker</strong>
-            <span class="showcase-item-text">Browsing for a folder, in the program and in the plug-ins, opens the standard Windows folder picker with an address bar and search. Its title is now correct in every language.</span>
+          <li class="showcase-item" id="new-0.4.0-tab-style">
+            <span class="showcase-head showcase-head--item">
+              <strong class="showcase-item-title">Square or rounded tabs</strong>
+              <a class="version-chip version-chip--link" href="/releases/#v0.4.0" aria-label="Version 0.4.0 in the release history">0.4.0</a>
+            </span>
+            <span class="showcase-item-text">Panel tabs can be square or rounded - choose what suits you in Configuration ▸ Appearance ▸ Tab style. Square is the new default: the active tab runs straight into the directory line.</span>
+            <a class="card-link card-link--inline"
+               href="/assets/gallery/panel-tabs-light.bd30ee9b37.webp" data-scene="panel-tabs"
+               data-pswp-width="1200" data-pswp-height="800"
+               data-pswp-title="Panel tabs, square or rounded" data-pswp-caption="Square or rounded tabs - choose what suits you - each with an icon for its content. Middle-click a folder to open it in a background tab."
+               target="_blank" rel="noopener">See it →</a>
+          </li>
+          <li class="showcase-item" id="new-0.4.0-desktop-item">
+            <span class="showcase-head showcase-head--item">
+              <strong class="showcase-item-title">Desktop in the drive menu</strong>
+              <a class="version-chip version-chip--link" href="/releases/#v0.4.0" aria-label="Version 0.4.0 in the release history">0.4.0</a>
+            </span>
+            <span class="showcase-item-text"><span class="mono">Alt+F1</span> / <span class="mono">Alt+F2</span> and the drive bar have a real Desktop item right after Documents: it opens your Desktop folder as an ordinary folder, also one redirected to OneDrive.</span>
+          </li>
+          <li class="showcase-item" id="new-0.3.0-rounded-tabs">
+            <span class="showcase-head showcase-head--item">
+              <strong class="showcase-item-title">Redesigned panel tabs</strong>
+              <a class="version-chip version-chip--link" href="/releases/#v0.3.0" aria-label="Version 0.3.0 in the release history">0.3.0</a>
+            </span>
+            <span class="showcase-item-text">Tabs have the rounded Windows 11 look and an icon for their content: drive, folder, archive or plug-in. A dragged tab follows the mouse while the others slide aside, and its menu can move it to the other panel.</span>
+          </li>
+          <li class="showcase-item" id="new-0.3.0-rename-in-place">
+            <span class="showcase-head showcase-head--item">
+              <strong class="showcase-item-title">Rename in place with Shift+F6</strong>
+              <a class="version-chip version-chip--link" href="/releases/#v0.3.0" aria-label="Version 0.3.0 in the release history">0.3.0</a>
+            </span>
+            <span class="showcase-item-text"><span class="mono">Shift+F6</span> opens an edit box right over the focused name with the name selected, the extension not; <span class="mono">Enter</span> renames, <span class="mono">Esc</span> cancels. <span class="mono">F2</span> still opens the Rename dialog.</span>
+            <a class="card-link card-link--inline"
+               href="/assets/gallery/rename-in-place-light.76edc3cd0b.webp" data-scene="rename-in-place"
+               data-pswp-width="1200" data-pswp-height="800"
+               data-pswp-title="Rename right in the panel" data-pswp-caption="Shift+F6 opens an edit box over the focused name, the name selected without its extension. Enter renames, Esc cancels."
+               target="_blank" rel="noopener">See it →</a>
           </li>
         </ul>
       </section>

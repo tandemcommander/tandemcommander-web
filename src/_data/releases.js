@@ -6,7 +6,7 @@
 // Exports a function (canonical Eleventy JS-data shape, see installer.js).
 const fs = require("fs");
 const path = require("path");
-const { loadReleases, loadGallery, buildShowcase, releaseShots } = require("../../lib/content.js");
+const { loadReleases, loadGallery, loadWhatsNew, buildShowcase, releaseShots } = require("../../lib/content.js");
 
 module.exports = function () {
   const site = JSON.parse(
@@ -18,11 +18,13 @@ module.exports = function () {
   const publishedScenes = gallery.hasCaptures
     ? new Set(gallery.published.map((s) => s.id))
     : null;
-  // releases.main is the X.Y.0 record the home page presents; the showcase
-  // splits its highlights into picture panels and compact items (spec 012).
+  // releases.main is the X.Y.0 record whose version line opens "What's new";
+  // the novelties below it are the author's lists in content/whats-new.json -
+  // featured ones as picture panels, the other ones compact (spec 015). A bad
+  // entry fails the build, naming it.
   const releases = loadReleases(site, { publishedScenes });
   releases.linkScenes = Boolean(publishedScenes);
-  releases.showcase = buildShowcase(releases.main, gallery);
+  releases.showcase = buildShowcase(loadWhatsNew(), releases, gallery);
   // Each release keeps the pictures taken with it - current or archived.
   for (const record of releases.all) record.shots = releaseShots(gallery, record.version);
   return releases;

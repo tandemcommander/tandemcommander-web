@@ -17,7 +17,8 @@
       "text": {
         "en": "Unpack the portable ZIP anywhere you can write - a USB stick, a folder, a network share - and run it. Settings, histories and saved passwords stay in its `settings` folder, nothing goes to the registry.",
         "cs": "Portable ZIP rozbalte kamkoli, kam lze zapisovat - na USB disk, do složky, na síťové sdílení - a spusťte. Nastavení, historie i uložená hesla zůstávají v jeho složce `settings`, nic nejde do registru."
-      }
+      },
+      "scene": "main-window"
     },
     {
       "id": "portable-carry",

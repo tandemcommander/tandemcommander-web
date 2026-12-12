@@ -134,10 +134,19 @@ Present in one message:
 3. any highlight that deserves a **new** gallery scene (none is created here);
 4. anything in a non-English text you are unsure about;
 5. the content proposals, numbered (or "no stale text found", with the number of sources read);
-6. the **home page** - its "What's new" presents only the main release `X.Y.0`
-   (specs/012-whats-new-showcase): for a patch say "What's new stays unchanged (it shows X.Y.0)";
-   for a main release list which highlights become picture panels (those with a published scene,
-   in order, at most three, each scene once) and which are compact items.
+6. the **home page** - "What's new" shows the novelties the author lists in
+   `content/whats-new.json` (specs/015-whats-new-multi-release, contracts/whats-new-file.md):
+   **featured** ones as picture panels, **other** ones as a compact list, each with its version.
+   For a patch say "What's new stays unchanged" - the lists are not touched. For a main release
+   take `homePage.candidates` from `release:status --json` (every highlight of the new release plus
+   every novelty listed now) and present one table - novelty, version, picture (published scene or
+   "-"), now (featured / other / -), **proposal** (featured / other / drop) and a one-line reason.
+   Propose `featured` only for a candidate with a published scene, never two with the same scene;
+   weigh how fundamental a novelty is - a headline may stay for several releases, a small change
+   rarely outlives its own. Order: newest version first, record order within a version. Then show
+   the resulting section in order (featured, then other, with versions) and the novelties leaving
+   the home page. Warn when no novelty of the new release would be listed, or both lists would be
+   empty.
 
 Ask: accept, edit or reject - per item, or all at once. **Wait for the answer.** Apply requested
 edits and show the changed items again until the author approves. Rejected proposals are dropped
@@ -155,6 +164,9 @@ Only now change the repository:
    newline.
 4. Apply the accepted proposals exactly as approved, in every language. Keep the catalogs' key sets
    identical.
+5. Main release only: write the approved lists to `content/whats-new.json` - `featured` and
+   `other`, entries `"<version>/<highlight id>"` in the approved order, 2-space JSON, UTF-8,
+   trailing newline. A patch release never changes this file.
 
 ### 8. Pictures
 
@@ -189,8 +201,8 @@ the author's choice.
 
 ### 9. Check
 
-`npm run release:status -- <version>` and compare its `home page` line with item 6 of stop 2; say
-so if they differ. Then `npm run release:check` - tests, build, verification of the generated site, stale-image report. If
+`npm run release:status -- <version>` and compare its `home page` line (list sizes) with item 6 of
+stop 2; say so if they differ. Then `npm run release:check` - tests, build, verification of the generated site, stale-image report. If
 it fails, show the message (it names the file and field or the page and value). Fix only what is
 yours - the record texts and the accepted corrections - and run it again. Ask before touching
 anything else.
@@ -199,10 +211,12 @@ anything else.
 
 Report:
 
-- changed files grouped by purpose: release facts (`site.json`), release record, content
-  corrections, pictures (`captures.json`, images, and the replaced pictures that the capture moved
+- changed files grouped by purpose: release facts (`site.json`), release record, the "What's new"
+  lists (`content/whats-new.json`), content corrections, pictures (`captures.json`, images, and the replaced pictures that the capture moved
   to `src/assets/gallery/archive/<old version>/` with `archive.json`), regenerated `public/`;
 - the result of every check (tests, build, each verification check, picture check);
+- "What's new" after the release: the featured and other novelties in order with their versions,
+  and the novelties that left the home page (or "unchanged" for a patch);
 - open items: pictures kept from the previous version (by choice or after a failed capture),
   pictures that are merely older (*older, review*), rejected proposals, highlights that deserve a
   new scene, and the social image `src/assets/og-image.png` if the main-window picture changed

@@ -1,5 +1,5 @@
-// The home page's "What's new" showcase: blocks and compact items built from
-// the main release (specs/012-whats-new-showcase/data-model.md §4, rule S4).
+// The home page's "What's new": the author's lists turned into panels and
+// compact items (specs/015-whats-new-multi-release/data-model.md §2).
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 
@@ -7,77 +7,80 @@ const content = require("../lib/content.js");
 
 const both = (text) => ({ en: text, cs: text });
 const highlight = (id, scene) => ({ id, title: both(`Title ${id}`), text: both(`Text ${id}.`), ...(scene ? { scene } : {}) });
-const main = (highlights) => ({ version: "0.2.0", date: "2026-10-25", summary: both("Summary."), highlights });
+const record = (version, highlights) => ({ version, date: "2026-12-10", summary: both(`Summary ${version}.`), highlights });
 
 const image = { full: "/assets/gallery/x.webp", card: "/assets/gallery/x-640.webp", width: 1200, height: 800 };
 const sceneOf = (id) => ({ id, title: both(id), caption: both(`Caption ${id}.`), alt: both(`Alt ${id}.`),
   themes: ["light"], images: { light: image } });
 const gallery = (ids, hasCaptures = true) => ({ hasCaptures, published: hasCaptures ? ids.map(sceneOf) : [] });
 
-const ids = (list) => list.map((x) => x.id);
+const r050 = record("0.5.0", [highlight("git-client", "git"), highlight("tree-view", "tree"), highlight("phone"), highlight("viewer", "code")]);
+const r040 = record("0.4.0", [highlight("portable"), highlight("tab-style", "tabs")]);
+const releases = { all: [r050, r040], main: r050 };
+const shots = gallery(["git", "tree", "tabs", "code"]);
 
-test("highlights with a published scene become blocks, the rest compact, in record order", () => {
-  const s = content.buildShowcase(main([highlight("a", "s1"), highlight("b"), highlight("c", "s2"), highlight("d")]),
-    gallery(["s1", "s2"]));
-  assert.deepEqual(ids(s.blocks), ["a", "c"]);
-  assert.deepEqual(ids(s.compact), ["b", "d"]);
-  assert.equal(s.blocks[0].scene.id, "s1");
-  assert.equal(s.blocks[0].scene.images.light.full, image.full);
-  assert.equal(s.compact[0].scene, undefined);
-  assert.equal(s.version, "0.2.0");
-  assert.equal(s.date, "2026-10-25");
-  assert.deepEqual(s.summary, both("Summary."));
-});
+const keys = (items) => items.map((i) => i.key);
 
-test("at most three blocks; later eligible highlights stay compact with their scene", () => {
+test("lists keep their order, across versions", () => {
   const s = content.buildShowcase(
-    main([highlight("a", "s1"), highlight("b", "s2"), highlight("c", "s3"), highlight("d", "s4")]),
-    gallery(["s1", "s2", "s3", "s4"]));
-  assert.equal(content.SHOWCASE_MAX_BLOCKS, 3);
-  assert.deepEqual(ids(s.blocks), ["a", "b", "c"]);
-  assert.deepEqual(ids(s.compact), ["d"]);
-  assert.equal(s.compact[0].scene.id, "s4");
+    { featured: ["0.4.0/tab-style", "0.5.0/git-client"], other: ["0.5.0/phone", "0.4.0/portable"] }, releases, shots);
+  assert.deepEqual(keys(s.featured), ["0.4.0/tab-style", "0.5.0/git-client"]);
+  assert.deepEqual(keys(s.other), ["0.5.0/phone", "0.4.0/portable"]);
 });
 
-test("a scene already shown by a block makes a later highlight compact", () => {
-  const s = content.buildShowcase(main([highlight("a", "s1"), highlight("b", "s1")]), gallery(["s1"]));
-  assert.deepEqual(ids(s.blocks), ["a"]);
-  assert.deepEqual(ids(s.compact), ["b"]);
-  assert.equal(s.compact[0].scene.id, "s1");
+test("the version line is the current main release", () => {
+  const s = content.buildShowcase({ featured: [], other: ["0.4.0/portable"] }, releases, shots);
+  assert.equal(s.version, "0.5.0");
+  assert.equal(s.date, "2026-12-10");
+  assert.deepEqual(s.summary, both("Summary 0.5.0."));
 });
 
-test("without captures nothing carries a scene: the first highlight is the lead, the rest compact", () => {
-  const s = content.buildShowcase(main([highlight("a", "s1"), highlight("b")]), gallery(["s1"], false));
-  assert.deepEqual(s.blocks, []);
-  assert.equal(s.lead.id, "a");
-  assert.equal(s.lead.scene, undefined);
-  assert.deepEqual(ids(s.compact), ["b"]);
-  assert.ok(s.compact.every((c) => c.scene === undefined));
+test("items carry version, texts, isCurrent and anchors (new-<id> / new-<version>-<id>)", () => {
+  const s = content.buildShowcase({ featured: ["0.5.0/git-client", "0.4.0/tab-style"], other: [] }, releases, shots);
+  const [current, older] = s.featured;
+  assert.equal(current.version, "0.5.0");
+  assert.equal(current.id, "git-client");
+  assert.equal(current.isCurrent, true);
+  assert.equal(current.anchor, "new-git-client");
+  assert.deepEqual(current.title, both("Title git-client"));
+  assert.deepEqual(current.text, both("Text git-client."));
+  assert.equal(older.isCurrent, false);
+  assert.equal(older.anchor, "new-0.4.0-tab-style");
 });
 
-test("every highlight of the main release appears exactly once (S4)", () => {
-  const hs = ["a", "b", "c", "d", "e", "f"].map((id, i) => highlight(id, i % 2 ? undefined : `s${i}`));
-  const s = content.buildShowcase(main(hs), gallery(["s0", "s2", "s4"]));
-  assert.deepEqual([...(s.lead ? [s.lead.id] : []), ...ids(s.blocks), ...ids(s.compact)].sort(), ["a", "b", "c", "d", "e", "f"]);
+test("panels carry their published scene; compact items keep theirs for See it", () => {
+  const s = content.buildShowcase({ featured: ["0.5.0/tree-view"], other: ["0.5.0/viewer", "0.5.0/phone"] }, releases, shots);
+  assert.equal(s.featured[0].scene.id, "tree");
+  assert.equal(s.featured[0].scene.images.light.full, image.full);
+  assert.equal(s.other[0].scene.id, "code");
+  assert.equal(s.other[1].scene, undefined);
 });
 
-test("a main release without highlights yields an empty showcase", () => {
-  const s = content.buildShowcase(main([]), gallery(["s1"]));
-  assert.equal(s.lead, null);
-  assert.deepEqual(s.blocks, []);
-  assert.deepEqual(s.compact, []);
-});
-
-test("a first highlight without a picture is the lead, never compact (release 0.4.0)", () => {
+test("without captures nothing has a picture: featured items become compact, ahead of the others", () => {
   const s = content.buildShowcase(
-    main([highlight("portable"), highlight("more"), highlight("tabs", "s1"), highlight("desktop")]), gallery(["s1"]));
-  assert.equal(s.lead.id, "portable");
-  assert.deepEqual(ids(s.blocks), ["tabs"]);
-  assert.deepEqual(ids(s.compact), ["more", "desktop"]);
+    { featured: ["0.5.0/git-client", "0.4.0/portable"], other: ["0.5.0/phone"] }, releases, gallery([], false));
+  assert.deepEqual(s.featured, []);
+  assert.deepEqual(keys(s.other), ["0.5.0/git-client", "0.4.0/portable", "0.5.0/phone"]);
+  assert.ok(s.other.every((i) => i.scene === undefined));
 });
 
-test("a first highlight with a picture is a block and there is no lead", () => {
-  const s = content.buildShowcase(main([highlight("a", "s1"), highlight("b")]), gallery(["s1"]));
-  assert.equal(s.lead, null);
-  assert.deepEqual(ids(s.blocks), ["a"]);
+test("empty lists give an empty showcase", () => {
+  const s = content.buildShowcase({ featured: [], other: [] }, releases, shots);
+  assert.deepEqual(s.featured, []);
+  assert.deepEqual(s.other, []);
+});
+
+test("only listed novelties appear - a highlight of the current release on no list is left out", () => {
+  const s = content.buildShowcase({ featured: ["0.5.0/git-client"], other: [] }, releases, shots);
+  assert.deepEqual([...keys(s.featured), ...keys(s.other)], ["0.5.0/git-client"]);
+});
+
+test("a picture appears once: no See it for a scene a panel or an earlier item already shows", () => {
+  const twice = record("0.3.0", [highlight("rounded", "tabs"), highlight("gitty", "git")]);
+  const rel = { all: [r050, r040, twice], main: r050 };
+  const s = content.buildShowcase(
+    { featured: ["0.5.0/git-client"], other: ["0.4.0/tab-style", "0.3.0/rounded", "0.3.0/gitty"] }, rel, shots);
+  assert.equal(s.other[0].scene.id, "tabs");
+  assert.equal(s.other[1].scene, undefined);
+  assert.equal(s.other[2].scene, undefined);
 });

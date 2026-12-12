@@ -46,6 +46,8 @@ src/                           # SOURCES - this is what you edit
 content/                       # structured, list-shaped content - NOT Eleventy input
   releases/<version>.json      # one release record per published version (EN + CS inline);
                                #   source of "What's new", the PAD change-info (and the release history)
+  whats-new.json               # the novelties "What's new" shows: featured (picture panels) and
+                               #   other (compact), "<version>/<highlight id>", curated per release
 lib/content.js                 # loading + validation of content/ - shared by build, tools, tests
 tools/release/                 # website release procedure: release.mjs (facts | apply | status |
                                #   scan | verify | check), changelog.mjs, status.mjs, scan.mjs,
@@ -73,10 +75,15 @@ in `RICH_TEXT_KEYS` in `eleventy.config.js`.
 **Release a new version** - the website follows the application's release; it can no longer be
 done by bumping three numbers. Every published version has a *release record*
 (`content/releases/<version>.json`): a one-sentence summary and 0-6 highlights, in English and
-Czech. The home page "What's new" (the current release on top, six cards topped up from earlier
-releases) and the PAD change-info are generated from the records. **The build fails** when the
-version in `site.json` has no record, when a text is missing or empty in any language, or when the
-record's date disagrees with `releaseDate` - the message names the file and the field.
+Czech. The PAD change-info is generated from the records. The home page "What's new" opens with
+the current main release's version line and shows the novelties listed in `content/whats-new.json`:
+`featured` ones as picture panels, `other` ones as a compact list, each with a chip of its version -
+novelties of several main releases may stay as long as the author wants (spec 015). The lists are
+approved at every main release in `/tandem-new-version`; patches never change them. **The build
+fails** when the version in `site.json` has no record, when a text is missing or empty in any
+language, when the record's date disagrees with `releaseDate`, or when a list entry is unknown, a
+patch, listed twice, or featured without a published picture - the message names the file and the
+field or entry.
 
 Order at a release: publish the application release on GitHub (with its installer and a dated
 `CHANGELOG.md` section) → website release → preview → commit, merge, deploy.

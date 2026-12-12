@@ -72,9 +72,9 @@ if(!isNaN(until.getTime())&&new Date().getTime()<until.getTime()){m.load();}
 <link rel="preload" href="/fonts/archivo-latin-ext-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 
 <link rel="stylesheet" href="/js/vendor/photoswipe/photoswipe.css">
-<link rel="stylesheet" href="/css/main.css?v=9eabb9c274">
+<link rel="stylesheet" href="/css/main.css?v=62980facbd">
 <script defer src="/js/main.js?v=5bce32de68" data-gallery-module="/js/gallery.js?v=ac511016ba"></script>
-<script defer src="/js/consent.js?v=032a9e9e07"></script>
+<script defer src="/js/consent.js?v=6f2f8048bd"></script>
 </head>
 <body>
 <header class="site-header">
@@ -150,7 +150,7 @@ if(!isNaN(until.getTime())&&new Date().getTime()<until.getTime()){m.load();}
     <div class="section-head">
       <p class="kicker">Novinky</p>
       <h2 class="section-title">Co je nového v Tandem Commanderu.</h2>
-      <p class="section-lead">Co přinesla aktuální verze - ukázané přímo v programu. Všechna dřívější vydání najdete v historii vydání.</p>
+      <p class="section-lead">Novinky poslední verze a ty nejdůležitější z verzí předchozích - ukázané přímo v programu. Všechna vydání najdete v historii vydání.</p>
     </div>
     <div class="whats-new-current">
       <p class="whats-new-version">Verze 0.5.0 · 10. prosince 2026</p>
@@ -159,7 +159,10 @@ if(!isNaN(until.getTime())&&new Date().getTime()<until.getTime()){m.load();}
     <div class="showcase" data-showcase>
       <article class="showcase-block" id="new-git-client">
         <div class="showcase-text">
-          <h3 class="showcase-title">Git Client</h3>
+          <div class="showcase-head">
+            <h3 class="showcase-title">Git Client</h3>
+            <a class="version-chip version-chip--link version-chip--new" href="/cs/releases/#v0.5.0" aria-label="Verze 0.5.0 v historii vydání">0.5.0</a>
+          </div>
           <p class="showcase-body"><span class="mono">Ctrl+Shift+G</span> otevře okno pro repozitář Git aktuální složky. Pokrývá přípravu změn ke commitu, commity, větve, merge, rebase, pull, push, historii a rozdíly. Vyžaduje Git for Windows 2.41 nebo novější.</p>
         </div>
         <div class="gallery-shots" data-scene="git-client">
@@ -185,7 +188,10 @@ if(!isNaN(until.getTime())&&new Date().getTime()<until.getTime()){m.load();}
       </article>
       <article class="showcase-block" id="new-tree-view">
         <div class="showcase-text">
-          <h3 class="showcase-title">Stromové zobrazení v panelu</h3>
+          <div class="showcase-head">
+            <h3 class="showcase-title">Stromové zobrazení v panelu</h3>
+            <a class="version-chip version-chip--link version-chip--new" href="/cs/releases/#v0.5.0" aria-label="Verze 0.5.0 v historii vydání">0.5.0</a>
+          </div>
           <p class="showcase-body"><span class="mono">Alt+1</span> zobrazí složku panelu jako rozbalovací strom. Kopírování, přesun, mazání i přejmenování pracují se zobrazenými položkami a panel si pamatuje rozbalené složky.</p>
         </div>
         <div class="gallery-shots" data-scene="tree-view">
@@ -209,24 +215,147 @@ if(!isNaN(until.getTime())&&new Date().getTime()<until.getTime()){m.load();}
   </a>
 </div>
       </article>
-      <section class="showcase-more" aria-labelledby="new-also">
-        <h3 class="showcase-more-title" id="new-also">Také ve verzi 0.5.0</h3>
+      <article class="showcase-block" id="new-0.4.0-portable-edition">
+        <div class="showcase-text">
+          <div class="showcase-head">
+            <h3 class="showcase-title">Portable verze</h3>
+            <a class="version-chip version-chip--link" href="/cs/releases/#v0.4.0" aria-label="Verze 0.4.0 v historii vydání">0.4.0</a>
+          </div>
+          <p class="showcase-body">Portable ZIP rozbalte kamkoli, kam lze zapisovat - na USB disk, do složky, na síťové sdílení - a spusťte. Nastavení, historie i uložená hesla zůstávají v jeho složce <span class="mono">settings</span>, nic nejde do registru.</p>
+        </div>
+        <div class="gallery-shots" data-scene="main-window">
+  <a class="gallery-link gallery-link--any"
+     href="/assets/gallery/main-window-light.1a51bcdcd8.webp"
+     data-pswp-width="1200" data-pswp-height="800"
+     data-pswp-title="Dva panely, spousta záložek" data-pswp-caption="Zdroj vlevo, cíl vpravo - a každý panel drží několik adresářů otevřených v záložkách."
+     target="_blank" rel="noopener"
+     aria-label="Portable verze - zobrazit v plné velikosti">
+    <img class="shot-img"
+         src="/assets/gallery/main-window-light-640.668d1c6e8d.webp" srcset="/assets/gallery/main-window-light-640.668d1c6e8d.webp 640w, /assets/gallery/main-window-light.1a51bcdcd8.webp 1200w" sizes="(min-width: 1100px) 560px, (min-width: 860px) 46vw, 92vw"
+         width="640" height="427"
+         alt="Hlavní okno Tandem Commanderu ve světlém motivu: dva panely souborů vedle sebe, nad každým lišta se záložkami adresářů, dole funkční klávesy."
+         loading="lazy" decoding="async">
+    <span class="shot-zoom-icon">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+        <circle cx="10.5" cy="10.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M14.8 14.8L19 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </span>
+  </a>
+</div>
+      </article>
+      <article class="showcase-block" id="new-0.3.0-fluent-icons">
+        <div class="showcase-text">
+          <div class="showcase-head">
+            <h3 class="showcase-title">Ikony Fluent 2</h3>
+            <a class="version-chip version-chip--link" href="/cs/releases/#v0.3.0" aria-label="Verze 0.3.0 v historii vydání">0.3.0</a>
+          </div>
+          <p class="showcase-body">Panely nástrojů, menu, disky i pluginy mají jednotný moderní styl ikon s tmavými variantami. Chcete původní ikony? Zvolte Classic v Konfiguraci ▸ Vzhled - bez restartu.</p>
+        </div>
+        <div class="gallery-shots" data-scene="icon-style">
+  <a class="gallery-link gallery-link--any"
+     href="/assets/gallery/icon-style-light.94e8fc1a7a.webp"
+     data-pswp-width="1200" data-pswp-height="800"
+     data-pswp-title="Ikony Fluent 2, nebo ty klasické" data-pswp-caption="Výchozí jsou ikony Fluent 2 s tmavými variantami. Zvolte zde Classic a původní ikony Salamanderu jsou zpět hned, bez restartu."
+     target="_blank" rel="noopener"
+     aria-label="Ikony Fluent 2 - zobrazit v plné velikosti">
+    <img class="shot-img"
+         src="/assets/gallery/icon-style-light-640.3115986bf4.webp" srcset="/assets/gallery/icon-style-light-640.3115986bf4.webp 640w, /assets/gallery/icon-style-light.94e8fc1a7a.webp 1200w" sizes="(min-width: 1100px) 560px, (min-width: 860px) 46vw, 92vw"
+         width="640" height="427"
+         alt="Dialog Konfigurace otevřený na stránce Vzhled s nastavením stylu ikon a náhledem sad ikon Fluent 2 a Classic."
+         loading="lazy" decoding="async">
+    <span class="shot-zoom-icon">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+        <circle cx="10.5" cy="10.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M14.8 14.8L19 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </span>
+  </a>
+</div>
+      </article>
+      <article class="showcase-block" id="new-0.2.0-quick-search-anywhere">
+        <div class="showcase-text">
+          <div class="showcase-head">
+            <h3 class="showcase-title">Rychlé hledání kdekoli v názvu</h3>
+            <a class="version-chip version-chip--link" href="/cs/releases/#v0.2.0" aria-label="Verze 0.2.0 v historii vydání">0.2.0</a>
+          </div>
+          <p class="showcase-body">Napíšete <span class="mono">chat</span> a najde se i „2024_chatbot“: panel ukáže jen shody, jemně podbarvený, a v řádku s cestou hledaný text a počet shod. Příkazy pracují jen s tím, co je vidět.</p>
+        </div>
+        <div class="gallery-shots" data-scene="quick-search">
+  <a class="gallery-link gallery-link--any"
+     href="/assets/gallery/quick-search-light.667ebd659c.webp"
+     data-pswp-width="1200" data-pswp-height="800"
+     data-pswp-title="Rychlé hledání ukáže jen shody" data-pswp-caption="Napište část názvu - tady „chat“ - a panel ponechá jen odpovídající položky, jemně podbarvené, s počtem shod v řádku s cestou."
+     target="_blank" rel="noopener"
+     aria-label="Rychlé hledání kdekoli v názvu - zobrazit v plné velikosti">
+    <img class="shot-img"
+         src="/assets/gallery/quick-search-light-640.e46d36a52c.webp" srcset="/assets/gallery/quick-search-light-640.e46d36a52c.webp 640w, /assets/gallery/quick-search-light.667ebd659c.webp 1200w" sizes="(min-width: 1100px) 560px, (min-width: 860px) 46vw, 92vw"
+         width="640" height="427"
+         alt="Hlavní okno s levým panelem zúženým rychlým hledáním: zobrazené jsou jen položky, jejichž název obsahuje „chat“, panel je jemně podbarvený a řádek s cestou ukazuje hledaný text a počet shod."
+         loading="lazy" decoding="async">
+    <span class="shot-zoom-icon">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+        <circle cx="10.5" cy="10.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M14.8 14.8L19 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </span>
+  </a>
+</div>
+      </article>
+      <section class="showcase-more" aria-labelledby="whats-new-more">
+        <h3 class="showcase-more-title" id="whats-new-more">Další novinky</h3>
         <ul class="showcase-list">
-          <li class="showcase-item" id="new-git-safety">
-            <strong class="showcase-item-title">Git Client: přihlášení, průběh, vrácení</strong>
-            <span class="showcase-item-text">Git Client se ptá na heslo nebo token a může je uložit chráněné systémem Windows. Dlouhé operace zobrazují okno s průběhem; Zrušit zastaví jen kroky, které lze bezpečně přerušit. Příkazy zahazující práci lze vrátit.</span>
-          </li>
           <li class="showcase-item" id="new-phone-files">
-            <strong class="showcase-item-title">Kopírování do telefonu a z telefonu</strong>
+            <span class="showcase-head showcase-head--item">
+              <strong class="showcase-item-title">Kopírování do telefonu a z telefonu</strong>
+              <a class="version-chip version-chip--link version-chip--new" href="/cs/releases/#v0.5.0" aria-label="Verze 0.5.0 v historii vydání">0.5.0</a>
+            </span>
             <span class="showcase-item-text">U telefonu otevřeného v panelu fungují kopírování a přesun oběma směry, včetně přetažení. Na telefonu fungují také mazání, vytvoření adresáře a přejmenování.</span>
           </li>
           <li class="showcase-item" id="new-viewer-refresh">
-            <strong class="showcase-item-title">Změny v prohlížečích</strong>
+            <span class="showcase-head showcase-head--item">
+              <strong class="showcase-item-title">Změny v prohlížečích</strong>
+              <a class="version-chip version-chip--link version-chip--new" href="/cs/releases/#v0.5.0" aria-label="Verze 0.5.0 v historii vydání">0.5.0</a>
+            </span>
             <span class="showcase-item-text">Prohlížeč Markdownu načte soubor znovu klávesou <span class="mono">F5</span>, nebo automaticky při zapnutém automatickém obnovení, a zachová pozici. Prohlížeč kódu si pamatuje hledaný text. Oba se na pomalé síti otevírají bez zdržení.</span>
           </li>
-          <li class="showcase-item" id="new-folder-picker">
-            <strong class="showcase-item-title">Standardní výběr složky</strong>
-            <span class="showcase-item-text">Výběr složky v programu i v pluginech otevírá standardní dialog Windows s adresním řádkem a hledáním. Titulek dialogu je nyní správně ve všech jazycích.</span>
+          <li class="showcase-item" id="new-0.4.0-tab-style">
+            <span class="showcase-head showcase-head--item">
+              <strong class="showcase-item-title">Hranaté, nebo oblé záložky</strong>
+              <a class="version-chip version-chip--link" href="/cs/releases/#v0.4.0" aria-label="Verze 0.4.0 v historii vydání">0.4.0</a>
+            </span>
+            <span class="showcase-item-text">Záložky panelů mohou být hranaté, nebo oblé - vyberte si, co vám vyhovuje, v Konfiguraci ▸ Vzhled ▸ Styl záložek. Nově jsou výchozí hranaté a aktivní záložka plynule přechází do řádku s cestou.</span>
+            <a class="card-link card-link--inline"
+               href="/assets/gallery/panel-tabs-light.bd30ee9b37.webp" data-scene="panel-tabs"
+               data-pswp-width="1200" data-pswp-height="800"
+               data-pswp-title="Záložky hranaté, nebo oblé" data-pswp-caption="Hranaté, nebo oblé záložky - vyberte si, co vám vyhovuje - každá s ikonou podle obsahu. Prostřední tlačítko otevře složku v záložce na pozadí."
+               target="_blank" rel="noopener">Ukázka →</a>
+          </li>
+          <li class="showcase-item" id="new-0.4.0-desktop-item">
+            <span class="showcase-head showcase-head--item">
+              <strong class="showcase-item-title">Plocha v menu disků</strong>
+              <a class="version-chip version-chip--link" href="/cs/releases/#v0.4.0" aria-label="Verze 0.4.0 v historii vydání">0.4.0</a>
+            </span>
+            <span class="showcase-item-text"><span class="mono">Alt+F1</span> / <span class="mono">Alt+F2</span> i lišta disků mají hned za Dokumenty skutečnou položku Plocha: otevře vaši složku Plochy jako běžnou složku, i když je přesměrovaná na OneDrive.</span>
+          </li>
+          <li class="showcase-item" id="new-0.3.0-rounded-tabs">
+            <span class="showcase-head showcase-head--item">
+              <strong class="showcase-item-title">Nový vzhled záložek</strong>
+              <a class="version-chip version-chip--link" href="/cs/releases/#v0.3.0" aria-label="Verze 0.3.0 v historii vydání">0.3.0</a>
+            </span>
+            <span class="showcase-item-text">Záložky mají oblý vzhled Windows 11 a ikonu podle obsahu: disk, složka, archiv nebo plugin. Tažená záložka sleduje myš, ostatní uhýbají, a přes své menu se dá přesunout do druhého panelu.</span>
+          </li>
+          <li class="showcase-item" id="new-0.3.0-rename-in-place">
+            <span class="showcase-head showcase-head--item">
+              <strong class="showcase-item-title">Přejmenování na místě přes Shift+F6</strong>
+              <a class="version-chip version-chip--link" href="/cs/releases/#v0.3.0" aria-label="Verze 0.3.0 v historii vydání">0.3.0</a>
+            </span>
+            <span class="showcase-item-text"><span class="mono">Shift+F6</span> otevře editaci přímo nad názvem položky pod kurzorem, název bez přípony je označený; <span class="mono">Enter</span> přejmenuje, <span class="mono">Esc</span> zruší. <span class="mono">F2</span> dál otevírá dialog Přejmenovat.</span>
+            <a class="card-link card-link--inline"
+               href="/assets/gallery/rename-in-place-light.76edc3cd0b.webp" data-scene="rename-in-place"
+               data-pswp-width="1200" data-pswp-height="800"
+               data-pswp-title="Přejmenování přímo v panelu" data-pswp-caption="Shift+F6 otevře editaci nad názvem pod kurzorem, označený je název bez přípony. Enter přejmenuje, Esc zruší."
+               target="_blank" rel="noopener">Ukázka →</a>
           </li>
         </ul>
       </section>
