@@ -1372,5 +1372,255 @@
         "cs": "Dialog Konfigurace otevřený na stránce Obecné s nastavením, co se stane, když vyjde nová verze."
       }
     }
+  },
+  "0.5.0": {
+    "dark-theme/dark": {
+      "appVersion": "0.5.0",
+      "appBuild": 198,
+      "capturedAt": "2026-12-10",
+      "environment": "sandbox",
+      "dpi": 96,
+      "width": 1200,
+      "height": 800,
+      "files": {
+        "full": "assets/gallery/archive/0.5.0/dark-theme-dark.afda416f18.webp",
+        "card": "assets/gallery/archive/0.5.0/dark-theme-dark-640.a0ff8cc0aa.webp",
+        "cardWidth": 640,
+        "cardHeight": 427
+      },
+      "bytes": {
+        "full": 14934,
+        "card": 12904
+      },
+      "title": {
+        "en": "Dark theme",
+        "cs": "Tmavý motiv"
+      },
+      "caption": {
+        "en": "The same layout and the same information density, for the people who stopped enjoying white rectangles at 2 a.m.",
+        "cs": "Stejné rozložení i hustota informací, pro ty, koho ve dvě ráno přestaly bavit bílé obdélníky :)"
+      },
+      "alt": {
+        "en": "The Tandem Commander main window in its dark theme, showing the same two panels with light text on a dark background.",
+        "cs": "Hlavní okno Tandem Commanderu v tmavém motivu se stejnými dvěma panely, světlý text na tmavém pozadí."
+      }
+    },
+    "main-window/light": {
+      "appVersion": "0.5.0",
+      "appBuild": 198,
+      "capturedAt": "2026-12-10",
+      "environment": "sandbox",
+      "dpi": 96,
+      "width": 1200,
+      "height": 800,
+      "files": {
+        "full": "assets/gallery/archive/0.5.0/main-window-light.1a51bcdcd8.webp",
+        "card": "assets/gallery/archive/0.5.0/main-window-light-640.668d1c6e8d.webp",
+        "cardWidth": 640,
+        "cardHeight": 427
+      },
+      "bytes": {
+        "full": 16992,
+        "card": 15322
+      },
+      "title": {
+        "en": "Two panels, many tabs",
+        "cs": "Dva panely, spousta záložek"
+      },
+      "caption": {
+        "en": "Source on the left, target on the right - and each panel keeps several directories open in tabs.",
+        "cs": "Zdroj vlevo, cíl vpravo - a každý panel drží několik adresářů otevřených v záložkách."
+      },
+      "alt": {
+        "en": "The Tandem Commander main window in its light theme: two file panels side by side, each with a strip of directory tabs above it, function keys along the bottom.",
+        "cs": "Hlavní okno Tandem Commanderu ve světlém motivu: dva panely souborů vedle sebe, nad každým lišta se záložkami adresářů, dole funkční klávesy."
+      }
+    },
+    "panel-tabs/light": {
+      "appVersion": "0.5.0",
+      "appBuild": 198,
+      "capturedAt": "2026-12-10",
+      "environment": "sandbox",
+      "dpi": 96,
+      "width": 1200,
+      "height": 800,
+      "files": {
+        "full": "assets/gallery/archive/0.5.0/panel-tabs-light.bd30ee9b37.webp",
+        "card": "assets/gallery/archive/0.5.0/panel-tabs-light-640.156925a3ef.webp",
+        "cardWidth": 640,
+        "cardHeight": 427
+      },
+      "bytes": {
+        "full": 17984,
+        "card": 13820
+      },
+      "title": {
+        "en": "Panel tabs, square or rounded",
+        "cs": "Záložky hranaté, nebo oblé"
+      },
+      "caption": {
+        "en": "Square or rounded tabs - choose what suits you - each with an icon for its content. Middle-click a folder to open it in a background tab.",
+        "cs": "Hranaté, nebo oblé záložky - vyberte si, co vám vyhovuje - každá s ikonou podle obsahu. Prostřední tlačítko otevře složku v záložce na pozadí."
+      },
+      "alt": {
+        "en": "The main window with three square directory tabs above the left panel, each with a folder icon; the active tab carries a close button and a plus button follows the last tab.",
+        "cs": "Hlavní okno se třemi hranatými záložkami adresářů nad levým panelem, každá s ikonou složky; aktivní záložka má tlačítko pro zavření a za poslední záložkou je tlačítko plus."
+      }
+    },
+    "quick-search/light": {
+      "appVersion": "0.5.0",
+      "appBuild": 198,
+      "capturedAt": "2026-12-10",
+      "environment": "sandbox",
+      "dpi": 96,
+      "width": 1200,
+      "height": 800,
+      "files": {
+        "full": "assets/gallery/archive/0.5.0/quick-search-light.667ebd659c.webp",
+        "card": "assets/gallery/archive/0.5.0/quick-search-light-640.e46d36a52c.webp",
+        "cardWidth": 640,
+        "cardHeight": 427
+      },
+      "bytes": {
+        "full": 18306,
+        "card": 14240
+      },
+      "title": {
+        "en": "Quick search shows only the matches",
+        "cs": "Rychlé hledání ukáže jen shody"
+      },
+      "caption": {
+        "en": "Type part of a name - here \"chat\" - and the panel keeps only the matching items, lightly tinted, with the number of matches in its directory line.",
+        "cs": "Napište část názvu - tady „chat“ - a panel ponechá jen odpovídající položky, jemně podbarvené, s počtem shod v řádku s cestou."
+      },
+      "alt": {
+        "en": "The main window with the left panel filtered by quick search: only the items whose names contain \"chat\" are listed, the panel is lightly tinted and its directory line shows the search text and the number of matches.",
+        "cs": "Hlavní okno s levým panelem zúženým rychlým hledáním: zobrazené jsou jen položky, jejichž název obsahuje „chat“, panel je jemně podbarvený a řádek s cestou ukazuje hledaný text a počet shod."
+      }
+    },
+    "rename-in-place/light": {
+      "appVersion": "0.5.0",
+      "appBuild": 198,
+      "capturedAt": "2026-12-10",
+      "environment": "sandbox",
+      "dpi": 96,
+      "width": 1200,
+      "height": 800,
+      "files": {
+        "full": "assets/gallery/archive/0.5.0/rename-in-place-light.76edc3cd0b.webp",
+        "card": "assets/gallery/archive/0.5.0/rename-in-place-light-640.0ad6214b03.webp",
+        "cardWidth": 640,
+        "cardHeight": 427
+      },
+      "bytes": {
+        "full": 16844,
+        "card": 16482
+      },
+      "title": {
+        "en": "Rename right in the panel",
+        "cs": "Přejmenování přímo v panelu"
+      },
+      "caption": {
+        "en": "Shift+F6 opens an edit box over the focused name, the name selected without its extension. Enter renames, Esc cancels.",
+        "cs": "Shift+F6 otevře editaci nad názvem pod kurzorem, označený je název bez přípony. Enter přejmenuje, Esc zruší."
+      },
+      "alt": {
+        "en": "The main window with an edit box open over a file name in the left panel, the name selected without its extension.",
+        "cs": "Hlavní okno s editačním polem otevřeným nad názvem souboru v levém panelu, označený je název bez přípony."
+      }
+    },
+    "thumbnails/light": {
+      "appVersion": "0.5.0",
+      "appBuild": 198,
+      "capturedAt": "2026-12-10",
+      "environment": "sandbox",
+      "dpi": 96,
+      "width": 1200,
+      "height": 800,
+      "files": {
+        "full": "assets/gallery/archive/0.5.0/thumbnails-light.9f07c70b42.webp",
+        "card": "assets/gallery/archive/0.5.0/thumbnails-light-640.948c18f847.webp",
+        "cardWidth": 640,
+        "cardHeight": 427
+      },
+      "bytes": {
+        "full": 136910,
+        "card": 23024
+      },
+      "title": {
+        "en": "Thumbnails without the wait",
+        "cs": "Náhledy bez čekání"
+      },
+      "caption": {
+        "en": "A folder of photographs fills in at once, and pictures taken sideways are shown the right way up.",
+        "cs": "Složka fotek se naplní naráz a snímky pořízené na výšku se zobrazí správně otočené."
+      },
+      "alt": {
+        "en": "A panel in thumbnails view showing a folder of landscape photographs as a grid of previews, two of them in portrait orientation.",
+        "cs": "Panel v zobrazení náhledů se složkou krajinářských fotografií jako mřížka náhledů, dvě z nich na výšku."
+      }
+    },
+    "tree-view/light": {
+      "appVersion": "0.5.0",
+      "appBuild": 198,
+      "capturedAt": "2026-12-10",
+      "environment": "sandbox",
+      "dpi": 96,
+      "width": 1200,
+      "height": 800,
+      "files": {
+        "full": "assets/gallery/archive/0.5.0/tree-view-light.a0bfa32203.webp",
+        "card": "assets/gallery/archive/0.5.0/tree-view-light-640.b83a4a2825.webp",
+        "cardWidth": 640,
+        "cardHeight": 427
+      },
+      "bytes": {
+        "full": 19502,
+        "card": 16050
+      },
+      "title": {
+        "en": "Tree view of the panel",
+        "cs": "Stromové zobrazení panelu"
+      },
+      "caption": {
+        "en": "Alt+1 shows the panel's folder as an expandable tree. Right and Left expand and collapse a folder, Alt+Shift+Right expands all its subfolders.",
+        "cs": "Alt+1 zobrazí složku panelu jako rozbalovací strom. Šipka vpravo a vlevo složku rozbalí a sbalí, Alt+Shift+šipka vpravo rozbalí i všechny podsložky."
+      },
+      "alt": {
+        "en": "The main window with the left panel in Tree view: the Projects folder with its subfolders engine, src, notes and website expanded and indented beneath each other; the right panel shows the Documents folder as a list.",
+        "cs": "Hlavní okno s levým panelem ve stromovém zobrazení: složka Projects s rozbalenými podsložkami engine, src, notes a website odsazenými pod sebou; pravý panel ukazuje složku Documents jako seznam."
+      }
+    },
+    "unicode-long-paths/light": {
+      "appVersion": "0.5.0",
+      "appBuild": 198,
+      "capturedAt": "2026-12-10",
+      "environment": "sandbox",
+      "dpi": 96,
+      "width": 1200,
+      "height": 800,
+      "files": {
+        "full": "assets/gallery/archive/0.5.0/unicode-long-paths-light.807adb776d.webp",
+        "card": "assets/gallery/archive/0.5.0/unicode-long-paths-light-640.4738d34168.webp",
+        "cardWidth": 640,
+        "cardHeight": 427
+      },
+      "bytes": {
+        "full": 17872,
+        "card": 14568
+      },
+      "title": {
+        "en": "Unicode and long paths",
+        "cs": "Unicode a dlouhé cesty"
+      },
+      "caption": {
+        "en": "Accented, Greek, Japanese and emoji names, and a path well past the old 260-character limit.",
+        "cs": "Názvy s diakritikou, řecké, japonské i emoji - a cesta výrazně za starým limitem 260 znaků."
+      },
+      "alt": {
+        "en": "A panel listing files whose names use Czech, Greek and Japanese characters and an emoji, beside a directory nested far beyond 260 characters.",
+        "cs": "Panel se soubory, jejichž názvy používají českou diakritiku, řečtinu, japonštinu a emoji, vedle adresáře zanořeného daleko za 260 znaků."
+      }
+    }
   }
 }

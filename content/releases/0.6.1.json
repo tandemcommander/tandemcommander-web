@@ -1,0 +1,35 @@
+{
+  "version": "0.6.1",
+  "date": "2026-12-18",
+  "build": 200,
+  "kind": "bugfix",
+  "summary": {
+    "en": "The Dark theme is consistent across the whole program, including the viewers and plug-ins. Also security and stability fixes for archives, disc images, SFTP and the Git Client.",
+    "cs": "Tmavý motiv je jednotný v celém programu, včetně prohlížečů a pluginů. K tomu opravy bezpečnosti a stability u archivů, obrazů disků, SFTP a Git Clientu."
+  },
+  "highlights": [
+    {
+      "id": "dark-theme-consistent",
+      "title": {
+        "en": "Dark theme throughout the program",
+        "cs": "Tmavý motiv v celém programu"
+      },
+      "text": {
+        "en": "Checkboxes, fields, lists, buttons and menu bars follow one dark palette, also in the viewers, File Comparator, Disk Map and the Registry Editor. Menus drawn by Windows itself keep the system look.",
+        "cs": "Zaškrtávací políčka, pole, seznamy, tlačítka i lišty menu mají jednu tmavou paletu, i v prohlížečích, File Comparatoru, Disk Map a Registry Editoru. Menu kreslená samotnými Windows zůstávají systémová."
+      },
+      "scene": "dark-theme"
+    },
+    {
+      "id": "dark-menus-pictview",
+      "title": {
+        "en": "Readable menus, dark PictView",
+        "cs": "Čitelná menu a tmavý PictView"
+      },
+      "text": {
+        "en": "Disabled menu items are a readable grey, PictView has no light bars and a near-black background, plug-in settings are dark, and File Comparator's Colors page no longer crashes.",
+        "cs": "Neaktivní položky menu jsou čitelně šedé, PictView nemá světlé lišty a pozadí je téměř černé, nastavení pluginů je tmavé a stránka Barvy File Comparatoru už program neshodí."
+      }
+    }
+  ]
+}

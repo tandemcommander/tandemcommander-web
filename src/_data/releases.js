@@ -18,7 +18,7 @@ module.exports = function () {
   const publishedScenes = gallery.hasCaptures
     ? new Set(gallery.published.map((s) => s.id))
     : null;
-  // releases.main is the X.Y.0 record whose version line opens "What's new";
+  // The newest record (a patch too) gives the version line that opens "What's new";
   // the novelties below it are the author's lists in content/whats-new.json -
   // featured ones as picture panels, the other ones compact (spec 015). A bad
   // entry fails the build, naming it.
