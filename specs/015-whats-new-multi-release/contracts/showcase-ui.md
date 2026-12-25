@@ -26,7 +26,8 @@ section#new.section.band.section--roomy
   `--new` (accent) when the item belongs to the current main release.
 - **Anchors**: `new-<id>` (current main release), `new-<version>-<id>` (older).
 - **Viewer**: `[data-showcase]` is one PhotoSwipe set (panels + "See it" links); chips are plain
-  links and never open the viewer.
+  links and never open the viewer. The viewer shows the novelty's title and text, never the
+  scene's caption (author's correction, 2026-12-25).
 - **Retired**: `.showcase-lead`, `whatsNew.leadCta`, `whatsNew.alsoIn`, the 3-panel cap.
 - **Layout**: panels as in spec 012 (text left, gallery-sized picture right, stacked < 860 px); no
   scroll box, no horizontal scroll at 360 px.

@@ -69,8 +69,9 @@ heights, no `overflow: auto/scroll` anywhere in the section.
 
 ## 4. Behaviour
 
-- Every enlargeable picture (gallery, panels, compact "See it") opens in PhotoSwipe with the
-  scene title and caption - **never as the bare image file**. Arrows in the "What's new" viewer
+- Every enlargeable picture (gallery, panels, compact "See it") opens in PhotoSwipe -
+  **never as the bare image file**. The gallery shows the scene title and caption; "What's new"
+  (panels, "See it") shows the novelty's own title and text (author's correction, 2026-12-25). Arrows in the "What's new" viewer
   move only between its pictures; Escape or the close button closes and focus returns.
 - `main.js` holds a plain left click on such a link while the viewer module is not ready
   (`preventDefault`, remembered in `window.tcViewerPending`); `gallery.js` replays it after both

@@ -119,7 +119,14 @@ full - not only the lines with findings - against the changelog section and the 
 
 Leave alone: historical mentions ("since 0.1.7", "first released in", quotes of past releases),
 everything in `content/releases/`, `README.md`, and anything that is only a matter of style or
-wording - this is a factual check. The story texts are in scope, but only for facts.
+wording - this is a factual check (scene captions follow their own rule below). The story texts are in scope, but only for facts.
+
+**Scene captions** (`content/gallery/scenes.json`) - the author's standing rule: no old text next
+to a new picture. For every scene a highlight of this release points to and every scene that will be
+re-captured, compare title, caption and alt with what the new version changed. A caption written for
+an earlier version that says nothing about a change visible in the picture is stale even when it is
+not factually wrong: always propose a new one, based on the approved highlight. Captions also appear
+in the gallery and in "Screenshots of this version", so check them there after the build.
 
 For each real case prepare a **proposal**: location (file + key or line), the current text and the
 proposed text in every language, and the reason quoting the changelog line or fact it rests on.

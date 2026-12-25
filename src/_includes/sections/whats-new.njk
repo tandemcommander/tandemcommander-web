@@ -6,7 +6,9 @@
     several main releases; each carries a chip with its version - after the
     title, never above it: the novelty matters, not its number - that leads to
     that release on the release history page. Every picture opens in the
-    PhotoSwipe viewer, one set for the whole section. Patches live only on the
+    PhotoSwipe viewer, one set for the whole section, with the NOVELTY's title
+    and text - never the scene's caption, which is not about the version
+    (tests/whatsnew.build.test.js guards it). Patches live only on the
     release history page. -#}
 {%- import "components/gallery-card.njk" as cards -%}
 {%- import "components/release-shots.njk" as shotsList -%}
@@ -37,7 +39,7 @@
           </div>
           <p class="showcase-body">{{ item.text[lang] | inline | safe }}</p>
         </div>
-        {{ cards.galleryShots(item.scene, lang, { wide: true, label: item.title[lang] }) }}
+        {{ cards.galleryShots(item.scene, lang, { wide: true, label: item.title[lang], caption: item.text[lang] }) }}
       </article>
       {%- endfor %}
       {%- if show.other.length %}
@@ -56,7 +58,7 @@
             <a class="card-link card-link--inline{% if item.scene.themes.length > 1 %} gallery-link--{{ theme }}{% endif %}"
                href="{{ image.full }}" data-scene="{{ item.scene.id }}"
                data-pswp-width="{{ image.width }}" data-pswp-height="{{ image.height }}"
-               data-pswp-title="{{ item.scene.title[lang] }}" data-pswp-caption="{{ item.scene.caption[lang] }}"
+               data-pswp-title="{{ item.title[lang] }}" data-pswp-caption="{{ item.text[lang] | plain }}"
                target="_blank" rel="noopener">{{ lang | t("whatsNew.seeIt") }}</a>
             {%- endfor %}
             {%- endif %}

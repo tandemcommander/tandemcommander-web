@@ -12,14 +12,16 @@
     hidden image is never fetched. -#}
 
 {#- The picture part alone - also used by the "What's new" panels (spec 012),
-    so a novelty's picture is exactly the size of a gallery picture. -#}
+    so a novelty's picture is exactly the size of a gallery picture.
+    opts.label and opts.caption replace the scene's title and caption in the
+    viewer: a novelty passes its own texts, never the scene's general ones. -#}
 {%- macro galleryShots(scene, lang, opts = {}) -%}
 <div class="gallery-shots" data-scene="{{ scene.id }}">
   {%- for theme, image in scene.images %}
   <a class="gallery-link{% if scene.themes.length > 1 %} gallery-link--{{ theme }}{% else %} gallery-link--any{% endif %}"
      href="{{ image.full }}"
      data-pswp-width="{{ image.width }}" data-pswp-height="{{ image.height }}"
-     data-pswp-title="{{ scene.title[lang] }}" data-pswp-caption="{{ scene.caption[lang] }}"
+     data-pswp-title="{{ opts.label | default(scene.title[lang]) }}" data-pswp-caption="{{ opts.caption | default(scene.caption[lang]) | plain }}"
      target="_blank" rel="noopener"
      aria-label="{{ opts.label | default(scene.title[lang]) }} - {{ lang | t("gallery.zoomLabel") }}">
     <img class="shot-img"

@@ -13,7 +13,7 @@ const crypto = require("crypto");
 // ---------------------------------------------------------------------------
 
 const LANGUAGES = require("./src/_data/languages.json");
-const { renderInline } = require("./lib/content.js");
+const { renderInline, stripInline } = require("./lib/content.js");
 
 // Keys whose values intentionally contain HTML; templates render exactly
 // these with `| safe`. Any other value containing markup fails the build.
@@ -518,6 +518,9 @@ module.exports = function (eleventyConfig) {
   // whose only markup is `backticks`; this escapes the text and renders those
   // as the site's mono span (spec: specs/007-release-news-gallery/).
   eleventyConfig.addFilter("inline", (text) => renderInline(text));
+
+  // {{ text | plain }} - the same texts without the backticks, for attributes.
+  eleventyConfig.addFilter("plain", (text) => stripInline(text));
 
   // "/js/main.js" → "/js/main.js?v=<content hash>" (spec 012): /css and /js
   // have no cache rule, so without a version a browser may keep an old script
