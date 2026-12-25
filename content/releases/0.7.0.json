@@ -1,0 +1,79 @@
+{
+  "version": "0.7.0",
+  "date": "2026-12-25",
+  "build": 201,
+  "kind": "feature",
+  "summary": {
+    "en": "The program now stays sharp on monitors with different scaling, SFTP accepts one-time codes, and the internal viewer shows UTF-16 text.",
+    "cs": "Program nově zůstává ostrý i na monitorech s různým měřítkem, SFTP přijímá jednorázové kódy a interní prohlížeč zobrazuje text v UTF-16."
+  },
+  "highlights": [
+    {
+      "id": "sharp-scaling",
+      "title": {
+        "en": "Sharp on monitors with other scaling",
+        "cs": "Ostrý obraz při různém měřítku"
+      },
+      "text": {
+        "en": "The main window, dialogs, Find and the internal viewer redraw themselves sharp on a monitor with another scaling, or when you change it in Settings. Windows of some plug-ins may still be blurry there.",
+        "cs": "Hlavní okno, dialogy, Hledání i interní prohlížeč se na monitoru s jiným měřítkem nebo po jeho změně v Nastavení překreslí ostře. Okna některých pluginů tam mohou být dál rozmazaná."
+      }
+    },
+    {
+      "id": "sftp-one-time-codes",
+      "title": {
+        "en": "SFTP with one-time codes",
+        "cs": "SFTP s jednorázovými kódy"
+      },
+      "text": {
+        "en": "When a server asks for a one-time code, the program shows you the question. Saved FTP and SFTP passwords are now encrypted by Windows, except in the portable edition; 0.6.1 and older cannot read them afterwards.",
+        "cs": "Když se server zeptá na jednorázový kód, program vám otázku ukáže. Uložená hesla FTP a SFTP nově šifruje Windows, kromě portable verze; verze 0.6.1 a starší je pak nepřečtou."
+      }
+    },
+    {
+      "id": "utf16-text",
+      "title": {
+        "en": "UTF-16 in the viewer and in Find",
+        "cs": "UTF-16 v prohlížeči i v Hledání"
+      },
+      "text": {
+        "en": "The internal viewer shows UTF-16 files as text instead of garbage. Find Files finds text in UTF-8, UTF-16 and older encodings and can ignore letter case in any language, not only in English.",
+        "cs": "Interní prohlížeč ukáže soubory v UTF-16 jako text místo nesmyslů. Hledání najde text v UTF-8, UTF-16 i starších kódováních a velikost písmen umí ignorovat v každém jazyce, nejen v angličtině."
+      }
+    },
+    {
+      "id": "calmer-dark-theme",
+      "title": {
+        "en": "Calmer Dark theme",
+        "cs": "Klidnější tmavý motiv"
+      },
+      "text": {
+        "en": "File names stand out in a softer white, while the other columns, the column header and the information line step back. The cursor frame, the red of selected items and the icons are softer, too.",
+        "cs": "Názvy souborů vystupují v jemnější bílé, ostatní sloupce, jejich záhlaví a informační řádek ustupují do pozadí. Jemnější je i rámeček kurzoru, červená označených položek a barvy ikon."
+      },
+      "scene": "dark-theme"
+    },
+    {
+      "id": "deep-folders",
+      "title": {
+        "en": "Deep folders in archives, on servers",
+        "cs": "Hluboké složky v archivech i na serveru"
+      },
+      "text": {
+        "en": "Folders deeper than 259 characters open, copy, delete and rename like any other in archives, on SFTP and FTP servers and in the Registry Editor. FTP transfers from and to deep local folders work, too.",
+        "cs": "Složky hlubší než 259 znaků jdou v archivech, na serverech SFTP a FTP i v Registry Editoru otevřít, kopírovat, mazat a přejmenovat jako každé jiné. Fungují i přenosy FTP z hlubokých místních složek a do nich."
+      }
+    },
+    {
+      "id": "safer-delete",
+      "title": {
+        "en": "Safer deleting",
+        "cs": "Bezpečnější mazání"
+      },
+      "text": {
+        "en": "What the Recycle Bin cannot take, such as files with very long paths, is deleted only after a question. A name ending with a dot or a space no longer makes the program delete, copy or open another file.",
+        "cs": "Co Koš nepojme, třeba soubory s velmi dlouhou cestou, se smaže až po dotazu. A název končící tečkou nebo mezerou už nezpůsobí, že program smaže, zkopíruje nebo otevře jiný soubor."
+      }
+    }
+  ]
+}
