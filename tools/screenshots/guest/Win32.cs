@@ -153,11 +153,26 @@ namespace TcShots
 
         public static bool IsResizable(IntPtr hwnd) { return (GetWindowLong(hwnd, GWL_STYLE) & WS_THICKFRAME) != 0; }
 
+        // Windows lets a process bring a window to the foreground only when that
+        // process produced the last input. Until the driver has sent something,
+        // SetForegroundWindow is refused silently: the first scenes came out
+        // with an inactive window and the first chord was lost (0.7.0). An empty
+        // mouse input - no movement, no button - earns the right and changes
+        // nothing in the picture.
         public static void Activate(IntPtr hwnd)
         {
             ShowWindow(hwnd, SW_RESTORE);
-            SetForegroundWindow(hwnd);
-            Thread.Sleep(150);
+            for (int attempt = 0; attempt < 5; attempt++)
+            {
+                if (GetForegroundWindow() != hwnd)
+                {
+                    INPUT nothing = new INPUT(); // type 0 = INPUT_MOUSE, all zeros
+                    SendInput(1, new INPUT[] { nothing }, Marshal.SizeOf(typeof(INPUT)));
+                    SetForegroundWindow(hwnd);
+                }
+                Thread.Sleep(150);
+                if (GetForegroundWindow() == hwnd) return;
+            }
         }
 
         // The visible frame (without the invisible resize border and drop shadow).
