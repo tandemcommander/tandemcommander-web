@@ -1,0 +1,79 @@
+{
+  "version": "0.8.0",
+  "date": "2026-12-29",
+  "build": 202,
+  "kind": "feature",
+  "summary": {
+    "en": "Files on a phone open and show previews, waiting for a server that stopped answering can be cancelled, and files unpacked from a downloaded archive keep the Windows download mark.",
+    "cs": "Soubory v telefonu jdou otevřít a mají náhledy, čekání na server, který přestal odpovídat, jde zrušit a soubory rozbalené ze staženého archivu si nechají značku stažení."
+  },
+  "highlights": [
+    {
+      "id": "phone-open-previews",
+      "title": {
+        "en": "Open and preview files on a phone",
+        "cs": "Otevírání a náhledy souborů v telefonu"
+      },
+      "text": {
+        "en": "`F3` shows a file, `Enter` opens a temporary copy in its program; changes are not written back. Thumbnails show the previews the phone has ready, and a folder full of photos no longer freezes the program.",
+        "cs": "`F3` soubor zobrazí, `Enter` otevře dočasnou kopii v jeho programu; změny se zpět nezapisují. Náhledy ukážou miniatury, které má telefon připravené, a složka plná fotek už program nezmrazí."
+      }
+    },
+    {
+      "id": "cancel-stalled-server",
+      "title": {
+        "en": "Cancel when a server stops answering",
+        "cs": "Čekání na server jde zrušit"
+      },
+      "text": {
+        "en": "When a server stops answering during copying, unpacking or a panel refresh, the program says what it waits for and lets you cancel. Unpacking by plug-ins (ZIP, 7z), packing and deleting there still wait.",
+        "cs": "Když server přestane odpovídat při kopírování, rozbalování nebo obnovení panelu, program řekne, na co čeká, a čekání jde zrušit. Rozbalování pluginy (ZIP, 7z), balení a mazání na serveru čekají jako dřív."
+      }
+    },
+    {
+      "id": "download-mark",
+      "title": {
+        "en": "Unpacked files keep the download mark",
+        "cs": "Značka stažení zůstane i po rozbalení"
+      },
+      "text": {
+        "en": "Files unpacked from a downloaded archive keep the mark Windows gives to files from the Internet, so Office opens them in Protected View and SmartScreen checks programs. FAT and exFAT disks cannot hold it.",
+        "cs": "Soubory rozbalené ze staženého archivu si nechají značku, kterou Windows dává souborům z internetu. Office je pak otevře v chráněném zobrazení a SmartScreen prověří programy. Disky FAT a exFAT značku neudrží."
+      }
+    },
+    {
+      "id": "segoe-ui",
+      "title": {
+        "en": "One modern font, in the size you set",
+        "cs": "Jedno moderní písmo ve vaší velikosti"
+      },
+      "text": {
+        "en": "Dialogs, Configuration, messages and plug-ins use Segoe UI instead of Tahoma, and the whole program follows the text size set in Windows, up to 150%. Older third-party plug-ins keep their own font.",
+        "cs": "Dialogy, Konfigurace, zprávy i pluginy používají Segoe UI místo písma Tahoma a celý program se řídí velikostí textu nastavenou ve Windows, až do 150 %. Starší pluginy jiných autorů si nechají své písmo."
+      },
+      "scene": "update-settings"
+    },
+    {
+      "id": "undelete-retry",
+      "title": {
+        "en": "Undelete no longer damages files",
+        "cs": "Undelete už soubory nepoškodí"
+      },
+      "text": {
+        "en": "Retry after a failed write, for example on a full disk, continues where the restored file stopped, or shows the error again. Until now it silently overwrote the beginning of the file with zeros.",
+        "cs": "Opakování po chybě zápisu, třeba na plném disku, pokračuje tam, kde obnovovaný soubor skončil, nebo chybu ukáže znovu. Dosud potichu přepsalo začátek souboru nulami."
+      }
+    },
+    {
+      "id": "sftp-hardened-servers",
+      "title": {
+        "en": "SFTP connects to hardened servers",
+        "cs": "SFTP i na přísně nastavené servery"
+      },
+      "text": {
+        "en": "SFTP connects to servers that allow only encrypt-then-MAC algorithms with HMAC-SHA2. When nothing matches, the message says what is missing. AES-GCM, Ed25519 and Curve25519 are still not supported.",
+        "cs": "SFTP se připojí k serverům, které povolují jen algoritmy encrypt-then-MAC s HMAC-SHA2. Když se nic neshoduje, zpráva řekne, co chybí. AES-GCM, Ed25519 a Curve25519 zatím podporované nejsou."
+      }
+    }
+  ]
+}

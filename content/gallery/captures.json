@@ -19,41 +19,41 @@
     }
   },
   "command-shell/light": {
-    "appVersion": "0.5.0",
-    "appBuild": 198,
-    "capturedAt": "2026-12-10",
+    "appVersion": "0.8.0",
+    "appBuild": 202,
+    "capturedAt": "2026-12-29",
     "environment": "sandbox",
     "dpi": 96,
     "width": 1200,
     "height": 800,
     "files": {
-      "full": "assets/gallery/command-shell-light.d56e94b29c.webp",
-      "card": "assets/gallery/command-shell-light-640.c1b4eb043e.webp",
+      "full": "assets/gallery/command-shell-light.4dcddbfda9.webp",
+      "card": "assets/gallery/command-shell-light-640.c9d62b9527.webp",
       "cardWidth": 640,
       "cardHeight": 427
     },
     "bytes": {
-      "full": 25568,
-      "card": 19686
+      "full": 25126,
+      "card": 19116
     }
   },
   "dark-theme/dark": {
-    "appVersion": "0.7.0",
-    "appBuild": 201,
-    "capturedAt": "2026-12-25",
+    "appVersion": "0.8.0",
+    "appBuild": 202,
+    "capturedAt": "2026-12-29",
     "environment": "sandbox",
     "dpi": 96,
     "width": 1200,
     "height": 800,
     "files": {
-      "full": "assets/gallery/dark-theme-dark.e21cf8599f.webp",
-      "card": "assets/gallery/dark-theme-dark-640.d3490174a5.webp",
+      "full": "assets/gallery/dark-theme-dark.4b4664f698.webp",
+      "card": "assets/gallery/dark-theme-dark-640.a69a2d6274.webp",
       "cardWidth": 640,
       "cardHeight": 427
     },
     "bytes": {
-      "full": 16400,
-      "card": 11902
+      "full": 16410,
+      "card": 11912
     }
   },
   "git-client/light": {
@@ -95,22 +95,22 @@
     }
   },
   "main-window/light": {
-    "appVersion": "0.7.0",
-    "appBuild": 201,
-    "capturedAt": "2026-12-25",
+    "appVersion": "0.8.0",
+    "appBuild": 202,
+    "capturedAt": "2026-12-29",
     "environment": "sandbox",
     "dpi": 96,
     "width": 1200,
     "height": 800,
     "files": {
-      "full": "assets/gallery/main-window-light.f8cf892fec.webp",
-      "card": "assets/gallery/main-window-light-640.0b1580d993.webp",
+      "full": "assets/gallery/main-window-light.0cc2953634.webp",
+      "card": "assets/gallery/main-window-light-640.14af5bae3f.webp",
       "cardWidth": 640,
       "cardHeight": 427
     },
     "bytes": {
-      "full": 17812,
-      "card": 15626
+      "full": 17816,
+      "card": 15560
     }
   },
   "markdown-viewer/light": {
@@ -133,155 +133,155 @@
     }
   },
   "panel-tabs/light": {
-    "appVersion": "0.7.0",
-    "appBuild": 201,
-    "capturedAt": "2026-12-25",
+    "appVersion": "0.8.0",
+    "appBuild": 202,
+    "capturedAt": "2026-12-29",
     "environment": "sandbox",
     "dpi": 96,
     "width": 1200,
     "height": 800,
     "files": {
-      "full": "assets/gallery/panel-tabs-light.39c4e2dab6.webp",
-      "card": "assets/gallery/panel-tabs-light-640.b94ed1b553.webp",
+      "full": "assets/gallery/panel-tabs-light.9f465b4244.webp",
+      "card": "assets/gallery/panel-tabs-light-640.1992049dfb.webp",
       "cardWidth": 640,
       "cardHeight": 427
     },
     "bytes": {
-      "full": 18022,
-      "card": 13866
+      "full": 18032,
+      "card": 13804
     }
   },
   "quick-search/light": {
-    "appVersion": "0.7.0",
-    "appBuild": 201,
-    "capturedAt": "2026-12-25",
+    "appVersion": "0.8.0",
+    "appBuild": 202,
+    "capturedAt": "2026-12-29",
     "environment": "sandbox",
     "dpi": 96,
     "width": 1200,
     "height": 800,
     "files": {
-      "full": "assets/gallery/quick-search-light.17bb53b0a1.webp",
-      "card": "assets/gallery/quick-search-light-640.21faa8d927.webp",
+      "full": "assets/gallery/quick-search-light.10582d2693.webp",
+      "card": "assets/gallery/quick-search-light-640.9d90cb6d6a.webp",
       "cardWidth": 640,
       "cardHeight": 427
     },
     "bytes": {
-      "full": 18328,
-      "card": 14244
+      "full": 18336,
+      "card": 14196
     }
   },
   "rename-in-place/light": {
-    "appVersion": "0.7.0",
-    "appBuild": 201,
-    "capturedAt": "2026-12-25",
+    "appVersion": "0.8.0",
+    "appBuild": 202,
+    "capturedAt": "2026-12-29",
     "environment": "sandbox",
     "dpi": 96,
     "width": 1200,
     "height": 800,
     "files": {
-      "full": "assets/gallery/rename-in-place-light.605cca7a48.webp",
-      "card": "assets/gallery/rename-in-place-light-640.c86e4fffb3.webp",
+      "full": "assets/gallery/rename-in-place-light.75040e5715.webp",
+      "card": "assets/gallery/rename-in-place-light-640.19c19f35e8.webp",
       "cardWidth": 640,
       "cardHeight": 427
     },
     "bytes": {
-      "full": 16874,
-      "card": 16448
+      "full": 16868,
+      "card": 16500
     }
   },
   "tabs-configuration/light": {
-    "appVersion": "0.5.0",
-    "appBuild": 198,
-    "capturedAt": "2026-12-10",
+    "appVersion": "0.8.0",
+    "appBuild": 202,
+    "capturedAt": "2026-12-29",
     "environment": "sandbox",
     "dpi": 96,
     "width": 1200,
     "height": 800,
     "files": {
-      "full": "assets/gallery/tabs-configuration-light.1a068b602c.webp",
-      "card": "assets/gallery/tabs-configuration-light-640.1d8e103288.webp",
+      "full": "assets/gallery/tabs-configuration-light.73a843fd27.webp",
+      "card": "assets/gallery/tabs-configuration-light-640.41aafaabb5.webp",
       "cardWidth": 640,
       "cardHeight": 427
     },
     "bytes": {
-      "full": 24700,
-      "card": 20994
+      "full": 24070,
+      "card": 20354
     }
   },
   "thumbnails/light": {
-    "appVersion": "0.7.0",
-    "appBuild": 201,
-    "capturedAt": "2026-12-25",
+    "appVersion": "0.8.0",
+    "appBuild": 202,
+    "capturedAt": "2026-12-29",
     "environment": "sandbox",
     "dpi": 96,
     "width": 1200,
     "height": 800,
     "files": {
-      "full": "assets/gallery/thumbnails-light.abca9ffedf.webp",
-      "card": "assets/gallery/thumbnails-light-640.cecdf47063.webp",
+      "full": "assets/gallery/thumbnails-light.07ec2a85f0.webp",
+      "card": "assets/gallery/thumbnails-light-640.d99cbd1cdc.webp",
       "cardWidth": 640,
       "cardHeight": 427
     },
     "bytes": {
-      "full": 136940,
-      "card": 23020
+      "full": 136936,
+      "card": 23084
     }
   },
   "tree-view/light": {
-    "appVersion": "0.7.0",
-    "appBuild": 201,
-    "capturedAt": "2026-12-25",
+    "appVersion": "0.8.0",
+    "appBuild": 202,
+    "capturedAt": "2026-12-29",
     "environment": "sandbox",
     "dpi": 96,
     "width": 1200,
     "height": 800,
     "files": {
-      "full": "assets/gallery/tree-view-light.30df2fdbc1.webp",
-      "card": "assets/gallery/tree-view-light-640.adf88b2651.webp",
+      "full": "assets/gallery/tree-view-light.08d52a57f8.webp",
+      "card": "assets/gallery/tree-view-light-640.8f8f39cd0c.webp",
       "cardWidth": 640,
       "cardHeight": 427
     },
     "bytes": {
-      "full": 19080,
-      "card": 16066
+      "full": 19030,
+      "card": 16086
     }
   },
   "unicode-long-paths/light": {
-    "appVersion": "0.7.0",
-    "appBuild": 201,
-    "capturedAt": "2026-12-25",
+    "appVersion": "0.8.0",
+    "appBuild": 202,
+    "capturedAt": "2026-12-29",
     "environment": "sandbox",
     "dpi": 96,
     "width": 1200,
     "height": 800,
     "files": {
-      "full": "assets/gallery/unicode-long-paths-light.b86480b07b.webp",
-      "card": "assets/gallery/unicode-long-paths-light-640.b891bb9fd2.webp",
+      "full": "assets/gallery/unicode-long-paths-light.7201839a37.webp",
+      "card": "assets/gallery/unicode-long-paths-light-640.4ce0f1e92a.webp",
       "cardWidth": 640,
       "cardHeight": 427
     },
     "bytes": {
-      "full": 17816,
-      "card": 14530
+      "full": 17862,
+      "card": 14602
     }
   },
   "update-settings/light": {
-    "appVersion": "0.5.0",
-    "appBuild": 198,
-    "capturedAt": "2026-12-10",
+    "appVersion": "0.8.0",
+    "appBuild": 202,
+    "capturedAt": "2026-12-29",
     "environment": "sandbox",
     "dpi": 96,
     "width": 1200,
     "height": 800,
     "files": {
-      "full": "assets/gallery/update-settings-light.eca7178e04.webp",
-      "card": "assets/gallery/update-settings-light-640.811956837e.webp",
+      "full": "assets/gallery/update-settings-light.11dda30668.webp",
+      "card": "assets/gallery/update-settings-light-640.d51d602802.webp",
       "cardWidth": 640,
       "cardHeight": 427
     },
     "bytes": {
-      "full": 28996,
-      "card": 25656
+      "full": 28282,
+      "card": 25672
     }
   }
 }

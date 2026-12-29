@@ -422,8 +422,8 @@
       "cs": "Aktualizace podle vás"
     },
     "caption": {
-      "en": "When a new version is found: only a notice, a download offered for installation (the default), or installation as soon as it is downloaded.",
-      "cs": "Když vyjde nová verze: jen upozornění, stažení s nabídkou instalace (výchozí), nebo instalace hned po stažení."
+      "en": "When a new version is found: a notice, a download ready to install (the default), or installation once downloaded. The window is in Segoe UI and can be widened.",
+      "cs": "Když vyjde nová verze: upozornění, stažení s nabídkou instalace (výchozí), nebo instalace hned po stažení. Okno je v písmu Segoe UI a jde rozšířit."
     },
     "alt": {
       "en": "The Configuration dialog open on its General page, showing the setting for what happens when a new version is found.",
@@ -485,8 +485,8 @@
       "cs": "Zkratky záložek po svém"
     },
     "caption": {
-      "en": "The Tabs page of Configuration: switch on browser-like shortcuts - Ctrl+T, Ctrl+W, Ctrl+Page Down / Up - and see every tab shortcut at a glance.",
-      "cs": "Stránka Záložky v Konfiguraci: zapněte zkratky jako v prohlížeči - Ctrl+T, Ctrl+W, Ctrl+Page Down / Up - a mějte všechny zkratky záložek na očích."
+      "en": "Switch on browser-like shortcuts - Ctrl+T, Ctrl+W, Ctrl+Page Down / Up - and see every tab shortcut in one list. A wider window widens the list, too.",
+      "cs": "Zapněte zkratky jako v prohlížeči - Ctrl+T, Ctrl+W, Ctrl+Page Down / Up - a mějte všechny v jednom seznamu. S rozšířením okna se rozšíří i seznam."
     },
     "alt": {
       "en": "The Configuration dialog open on its Tabs page, with tabs shown in panels, browser-like tab shortcuts switched on and the list of tab shortcuts that follows them.",
@@ -526,6 +526,31 @@
         },
         {
           "text": "Tabs"
+        },
+        {
+          "settle": {
+            "timeoutMs": 8000
+          }
+        },
+        {
+          "close": "foreground"
+        },
+        {
+          "keys": "Alt+O"
+        },
+        {
+          "keys": "C"
+        },
+        {
+          "waitWindow": {
+            "titleContains": "Configuration",
+            "timeoutMs": 30000
+          }
+        },
+        {
+          "settle": {
+            "timeoutMs": 8000
+          }
         },
         {
           "keys": "Alt+R"
@@ -832,8 +857,8 @@
       "cs": "Shell podle vaší volby"
     },
     "caption": {
-      "en": "Command Prompt, PowerShell 7, Windows Terminal, Git Bash or any program of your own - on one key.",
-      "cs": "Příkazový řádek, PowerShell 7, Windows Terminal, Git Bash nebo vlastní program - na jednu klávesu."
+      "en": "Command Prompt, PowerShell 7, Windows Terminal, Git Bash or any program of your own - on one key. A wider window gives long paths more room.",
+      "cs": "Příkazový řádek, PowerShell 7, Windows Terminal, Git Bash nebo vlastní program - na jednu klávesu. V širším okně mají dlouhé cesty víc místa."
     },
     "alt": {
       "en": "The Configuration dialog open on its Command Shell page, listing the shells that can be opened with the Command Shell key.",

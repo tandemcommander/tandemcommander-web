@@ -31,7 +31,7 @@
 
 <script>(function(){try{var t=localStorage.getItem('tc-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
 
-<script id="tc-analytics" type="application/json">{"id":"G-9BR9PWC6ZB","hosts":["tandemcommander.org","www.tandemcommander.org"],"cv":2,"months":12,"lang":"cs","domain":"tandemcommander.org","version":"0.7.0","repo":"https://github.com/tandemcommander/tandemcommander"}</script>
+<script id="tc-analytics" type="application/json">{"id":"G-9BR9PWC6ZB","hosts":["tandemcommander.org","www.tandemcommander.org"],"cv":2,"months":12,"lang":"cs","domain":"tandemcommander.org","version":"0.8.0","repo":"https://github.com/tandemcommander/tandemcommander"}</script>
 <script>(function(){try{
 /* Measurement bootstrap (spec 014-analytics-basic-consent, contracts/measurement.md).
    Inlined after the language routing, only when a measurement ID is configured.
@@ -128,13 +128,144 @@ if(!isNaN(until.getTime())&&new Date().getTime()<until.getTime()){m.load();}
       <p class="section-lead">Co přinesla každá verze Tandem Commanderu, v několika větách. Úplné technické poznámky ke každému vydání najdete na GitHubu.</p>
     </div>
     <div class="release-list">
-      <article class="release release--current" id="v0.7.0">
+      <article class="release release--current" id="v0.8.0">
+        <header class="release-head">
+          <h2 class="release-version"><a href="#v0.8.0">0.8.0</a></h2>
+          <p class="release-meta">
+            <time datetime="2026-12-29">29. prosince 2026</time>
+            <span class="release-kind">Vydání s novinkami</span>
+            <span class="version-chip version-chip--current">aktuální</span>
+          </p>
+        </header>
+        <p class="release-summary">Soubory v telefonu jdou otevřít a mají náhledy, čekání na server, který přestal odpovídat, jde zrušit a soubory rozbalené ze staženého archivu si nechají značku stažení.</p>
+        <ul class="release-highlights">
+          <li>
+            <strong class="release-highlight-title">Otevírání a náhledy souborů v telefonu</strong>
+            <span class="release-highlight-text"><span class="mono">F3</span> soubor zobrazí, <span class="mono">Enter</span> otevře dočasnou kopii v jeho programu; změny se zpět nezapisují. Náhledy ukážou miniatury, které má telefon připravené, a složka plná fotek už program nezmrazí.</span>
+          </li>
+          <li>
+            <strong class="release-highlight-title">Čekání na server jde zrušit</strong>
+            <span class="release-highlight-text">Když server přestane odpovídat při kopírování, rozbalování nebo obnovení panelu, program řekne, na co čeká, a čekání jde zrušit. Rozbalování pluginy (ZIP, 7z), balení a mazání na serveru čekají jako dřív.</span>
+          </li>
+          <li>
+            <strong class="release-highlight-title">Značka stažení zůstane i po rozbalení</strong>
+            <span class="release-highlight-text">Soubory rozbalené ze staženého archivu si nechají značku, kterou Windows dává souborům z internetu. Office je pak otevře v chráněném zobrazení a SmartScreen prověří programy. Disky FAT a exFAT značku neudrží.</span>
+          </li>
+          <li>
+            <strong class="release-highlight-title">Jedno moderní písmo ve vaší velikosti</strong>
+            <span class="release-highlight-text">Dialogy, Konfigurace, zprávy i pluginy používají Segoe UI místo písma Tahoma a celý program se řídí velikostí textu nastavenou ve Windows, až do 150 %. Starší pluginy jiných autorů si nechají své písmo.</span>
+            <a class="card-link card-link--inline" href="/cs/#update-settings">Ukázka →</a>
+          </li>
+          <li>
+            <strong class="release-highlight-title">Undelete už soubory nepoškodí</strong>
+            <span class="release-highlight-text">Opakování po chybě zápisu, třeba na plném disku, pokračuje tam, kde obnovovaný soubor skončil, nebo chybu ukáže znovu. Dosud potichu přepsalo začátek souboru nulami.</span>
+          </li>
+          <li>
+            <strong class="release-highlight-title">SFTP i na přísně nastavené servery</strong>
+            <span class="release-highlight-text">SFTP se připojí k serverům, které povolují jen algoritmy encrypt-then-MAC s HMAC-SHA2. Když se nic neshoduje, zpráva řekne, co chybí. AES-GCM, Ed25519 a Curve25519 zatím podporované nejsou.</span>
+          </li>
+        </ul>
+        <details class="release-shots" data-version="0.8.0">
+  <summary class="release-shots-toggle">Screenshoty této verze (11)</summary>
+  <div class="release-shots-grid" data-release-shots>
+    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/main-window-light.0cc2953634.webp"
+       data-pswp-width="1200" data-pswp-height="800"
+       data-pswp-title="Dva panely, spousta záložek · 0.8.0" data-pswp-caption="Zdroj vlevo, cíl vpravo - a každý panel drží několik adresářů otevřených v záložkách."
+       target="_blank" rel="noopener"
+       aria-label="Dva panely, spousta záložek (0.8.0) - zobrazit v plné velikosti">
+      <img class="shot-img" src="/assets/gallery/main-window-light-640.14af5bae3f.webp" width="640" height="427"
+           alt="Hlavní okno Tandem Commanderu ve světlém motivu: dva panely souborů vedle sebe, nad každým lišta se záložkami adresářů, dole funkční klávesy." loading="lazy" decoding="async">
+    </a>
+    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/dark-theme-dark.4b4664f698.webp"
+       data-pswp-width="1200" data-pswp-height="800"
+       data-pswp-title="Tmavý motiv · 0.8.0" data-pswp-caption="Názvy souborů vystupují v jemnější bílé, ostatní sloupce, záhlaví a informační řádek ustupují do pozadí. Jemnější je i červená označených položek a ikony."
+       target="_blank" rel="noopener"
+       aria-label="Tmavý motiv (0.8.0) - zobrazit v plné velikosti">
+      <img class="shot-img" src="/assets/gallery/dark-theme-dark-640.a69a2d6274.webp" width="640" height="427"
+           alt="Hlavní okno Tandem Commanderu v tmavém motivu se stejnými dvěma panely, světlý text na tmavém pozadí." loading="lazy" decoding="async">
+    </a>
+    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/tree-view-light.08d52a57f8.webp"
+       data-pswp-width="1200" data-pswp-height="800"
+       data-pswp-title="Stromové zobrazení panelu · 0.8.0" data-pswp-caption="Alt+1 zobrazí složku panelu jako rozbalovací strom. Šipka vpravo a vlevo složku rozbalí a sbalí, Alt+Shift+šipka vpravo rozbalí i všechny podsložky."
+       target="_blank" rel="noopener"
+       aria-label="Stromové zobrazení panelu (0.8.0) - zobrazit v plné velikosti">
+      <img class="shot-img" src="/assets/gallery/tree-view-light-640.8f8f39cd0c.webp" width="640" height="427"
+           alt="Hlavní okno s levým panelem ve stromovém zobrazení: složka Projects s rozbalenými podsložkami engine, src, notes a website odsazenými pod sebou; pravý panel ukazuje složku Documents jako seznam." loading="lazy" decoding="async">
+    </a>
+    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/panel-tabs-light.9f465b4244.webp"
+       data-pswp-width="1200" data-pswp-height="800"
+       data-pswp-title="Záložky hranaté, nebo oblé · 0.8.0" data-pswp-caption="Hranaté, nebo oblé záložky - vyberte si, co vám vyhovuje - každá s ikonou podle obsahu. Prostřední tlačítko otevře složku v záložce na pozadí."
+       target="_blank" rel="noopener"
+       aria-label="Záložky hranaté, nebo oblé (0.8.0) - zobrazit v plné velikosti">
+      <img class="shot-img" src="/assets/gallery/panel-tabs-light-640.1992049dfb.webp" width="640" height="427"
+           alt="Hlavní okno se třemi hranatými záložkami adresářů nad levým panelem, každá s ikonou složky; aktivní záložka má tlačítko pro zavření a za poslední záložkou je tlačítko plus." loading="lazy" decoding="async">
+    </a>
+    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/quick-search-light.10582d2693.webp"
+       data-pswp-width="1200" data-pswp-height="800"
+       data-pswp-title="Rychlé hledání ukáže jen shody · 0.8.0" data-pswp-caption="Napište část názvu - tady „chat“ - a panel ponechá jen odpovídající položky, jemně podbarvené, s počtem shod v řádku s cestou."
+       target="_blank" rel="noopener"
+       aria-label="Rychlé hledání ukáže jen shody (0.8.0) - zobrazit v plné velikosti">
+      <img class="shot-img" src="/assets/gallery/quick-search-light-640.9d90cb6d6a.webp" width="640" height="427"
+           alt="Hlavní okno s levým panelem zúženým rychlým hledáním: zobrazené jsou jen položky, jejichž název obsahuje „chat“, panel je jemně podbarvený a řádek s cestou ukazuje hledaný text a počet shod." loading="lazy" decoding="async">
+    </a>
+    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/update-settings-light.11dda30668.webp"
+       data-pswp-width="1200" data-pswp-height="800"
+       data-pswp-title="Aktualizace podle vás · 0.8.0" data-pswp-caption="Když vyjde nová verze: upozornění, stažení s nabídkou instalace (výchozí), nebo instalace hned po stažení. Okno je v písmu Segoe UI a jde rozšířit."
+       target="_blank" rel="noopener"
+       aria-label="Aktualizace podle vás (0.8.0) - zobrazit v plné velikosti">
+      <img class="shot-img" src="/assets/gallery/update-settings-light-640.d51d602802.webp" width="640" height="427"
+           alt="Dialog Konfigurace otevřený na stránce Obecné s nastavením, co se stane, když vyjde nová verze." loading="lazy" decoding="async">
+    </a>
+    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/tabs-configuration-light.73a843fd27.webp"
+       data-pswp-width="1200" data-pswp-height="800"
+       data-pswp-title="Zkratky záložek po svém · 0.8.0" data-pswp-caption="Zapněte zkratky jako v prohlížeči - Ctrl+T, Ctrl+W, Ctrl+Page Down / Up - a mějte všechny v jednom seznamu. S rozšířením okna se rozšíří i seznam."
+       target="_blank" rel="noopener"
+       aria-label="Zkratky záložek po svém (0.8.0) - zobrazit v plné velikosti">
+      <img class="shot-img" src="/assets/gallery/tabs-configuration-light-640.41aafaabb5.webp" width="640" height="427"
+           alt="Dialog Konfigurace otevřený na stránce Záložky: záložky v panelech zobrazené, zkratky jako v prohlížeči zapnuté a pod nimi seznam zkratek záložek, který se jim přizpůsobí." loading="lazy" decoding="async">
+    </a>
+    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/rename-in-place-light.75040e5715.webp"
+       data-pswp-width="1200" data-pswp-height="800"
+       data-pswp-title="Přejmenování přímo v panelu · 0.8.0" data-pswp-caption="Shift+F6 otevře editaci nad názvem pod kurzorem, označený je název bez přípony. Enter přejmenuje, Esc zruší."
+       target="_blank" rel="noopener"
+       aria-label="Přejmenování přímo v panelu (0.8.0) - zobrazit v plné velikosti">
+      <img class="shot-img" src="/assets/gallery/rename-in-place-light-640.19c19f35e8.webp" width="640" height="427"
+           alt="Hlavní okno s editačním polem otevřeným nad názvem souboru v levém panelu, označený je název bez přípony." loading="lazy" decoding="async">
+    </a>
+    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/unicode-long-paths-light.7201839a37.webp"
+       data-pswp-width="1200" data-pswp-height="800"
+       data-pswp-title="Unicode a dlouhé cesty · 0.8.0" data-pswp-caption="Názvy s diakritikou, řecké, japonské i emoji - a cesta výrazně za starým limitem 260 znaků."
+       target="_blank" rel="noopener"
+       aria-label="Unicode a dlouhé cesty (0.8.0) - zobrazit v plné velikosti">
+      <img class="shot-img" src="/assets/gallery/unicode-long-paths-light-640.4ce0f1e92a.webp" width="640" height="427"
+           alt="Panel se soubory, jejichž názvy používají českou diakritiku, řečtinu, japonštinu a emoji, vedle adresáře zanořeného daleko za 260 znaků." loading="lazy" decoding="async">
+    </a>
+    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/thumbnails-light.07ec2a85f0.webp"
+       data-pswp-width="1200" data-pswp-height="800"
+       data-pswp-title="Náhledy bez čekání · 0.8.0" data-pswp-caption="Složka fotek se naplní naráz a snímky pořízené na výšku se zobrazí správně otočené."
+       target="_blank" rel="noopener"
+       aria-label="Náhledy bez čekání (0.8.0) - zobrazit v plné velikosti">
+      <img class="shot-img" src="/assets/gallery/thumbnails-light-640.d99cbd1cdc.webp" width="640" height="427"
+           alt="Panel v zobrazení náhledů se složkou krajinářských fotografií jako mřížka náhledů, dvě z nich na výšku." loading="lazy" decoding="async">
+    </a>
+    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/command-shell-light.4dcddbfda9.webp"
+       data-pswp-width="1200" data-pswp-height="800"
+       data-pswp-title="Shell podle vaší volby · 0.8.0" data-pswp-caption="Příkazový řádek, PowerShell 7, Windows Terminal, Git Bash nebo vlastní program - na jednu klávesu. V širším okně mají dlouhé cesty víc místa."
+       target="_blank" rel="noopener"
+       aria-label="Shell podle vaší volby (0.8.0) - zobrazit v plné velikosti">
+      <img class="shot-img" src="/assets/gallery/command-shell-light-640.c9d62b9527.webp" width="640" height="427"
+           alt="Dialog Konfigurace otevřený na stránce Command Shell se seznamem shellů, které lze otevřít klávesou Command Shell." loading="lazy" decoding="async">
+    </a>
+  </div>
+</details>
+        <p class="release-notes"><a href="https://github.com/tandemcommander/tandemcommander/releases/tag/v0.8.0">Úplné poznámky k vydání na GitHubu ↗</a></p>
+      </article>
+      <article class="release" id="v0.7.0">
         <header class="release-head">
           <h2 class="release-version"><a href="#v0.7.0">0.7.0</a></h2>
           <p class="release-meta">
             <time datetime="2026-12-25">25. prosince 2026</time>
             <span class="release-kind">Vydání s novinkami</span>
-            <span class="version-chip version-chip--current">aktuální</span>
           </p>
         </header>
         <p class="release-summary">Program nově zůstává ostrý i na monitorech s různým měřítkem, SFTP přijímá jednorázové kódy a interní prohlížeč zobrazuje text v UTF-16.</p>
@@ -168,68 +299,68 @@ if(!isNaN(until.getTime())&&new Date().getTime()<until.getTime()){m.load();}
         <details class="release-shots" data-version="0.7.0">
   <summary class="release-shots-toggle">Screenshoty této verze (8)</summary>
   <div class="release-shots-grid" data-release-shots>
-    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/main-window-light.f8cf892fec.webp"
+    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/archive/0.7.0/main-window-light.f8cf892fec.webp"
        data-pswp-width="1200" data-pswp-height="800"
        data-pswp-title="Dva panely, spousta záložek · 0.7.0" data-pswp-caption="Zdroj vlevo, cíl vpravo - a každý panel drží několik adresářů otevřených v záložkách."
        target="_blank" rel="noopener"
        aria-label="Dva panely, spousta záložek (0.7.0) - zobrazit v plné velikosti">
-      <img class="shot-img" src="/assets/gallery/main-window-light-640.0b1580d993.webp" width="640" height="427"
+      <img class="shot-img" src="/assets/gallery/archive/0.7.0/main-window-light-640.0b1580d993.webp" width="640" height="427"
            alt="Hlavní okno Tandem Commanderu ve světlém motivu: dva panely souborů vedle sebe, nad každým lišta se záložkami adresářů, dole funkční klávesy." loading="lazy" decoding="async">
     </a>
-    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/dark-theme-dark.e21cf8599f.webp"
+    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/archive/0.7.0/dark-theme-dark.e21cf8599f.webp"
        data-pswp-width="1200" data-pswp-height="800"
        data-pswp-title="Tmavý motiv · 0.7.0" data-pswp-caption="Názvy souborů vystupují v jemnější bílé, ostatní sloupce, záhlaví a informační řádek ustupují do pozadí. Jemnější je i červená označených položek a ikony."
        target="_blank" rel="noopener"
        aria-label="Tmavý motiv (0.7.0) - zobrazit v plné velikosti">
-      <img class="shot-img" src="/assets/gallery/dark-theme-dark-640.d3490174a5.webp" width="640" height="427"
+      <img class="shot-img" src="/assets/gallery/archive/0.7.0/dark-theme-dark-640.d3490174a5.webp" width="640" height="427"
            alt="Hlavní okno Tandem Commanderu v tmavém motivu se stejnými dvěma panely, světlý text na tmavém pozadí." loading="lazy" decoding="async">
     </a>
-    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/tree-view-light.30df2fdbc1.webp"
+    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/archive/0.7.0/tree-view-light.30df2fdbc1.webp"
        data-pswp-width="1200" data-pswp-height="800"
        data-pswp-title="Stromové zobrazení panelu · 0.7.0" data-pswp-caption="Alt+1 zobrazí složku panelu jako rozbalovací strom. Šipka vpravo a vlevo složku rozbalí a sbalí, Alt+Shift+šipka vpravo rozbalí i všechny podsložky."
        target="_blank" rel="noopener"
        aria-label="Stromové zobrazení panelu (0.7.0) - zobrazit v plné velikosti">
-      <img class="shot-img" src="/assets/gallery/tree-view-light-640.adf88b2651.webp" width="640" height="427"
+      <img class="shot-img" src="/assets/gallery/archive/0.7.0/tree-view-light-640.adf88b2651.webp" width="640" height="427"
            alt="Hlavní okno s levým panelem ve stromovém zobrazení: složka Projects s rozbalenými podsložkami engine, src, notes a website odsazenými pod sebou; pravý panel ukazuje složku Documents jako seznam." loading="lazy" decoding="async">
     </a>
-    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/panel-tabs-light.39c4e2dab6.webp"
+    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/archive/0.7.0/panel-tabs-light.39c4e2dab6.webp"
        data-pswp-width="1200" data-pswp-height="800"
        data-pswp-title="Záložky hranaté, nebo oblé · 0.7.0" data-pswp-caption="Hranaté, nebo oblé záložky - vyberte si, co vám vyhovuje - každá s ikonou podle obsahu. Prostřední tlačítko otevře složku v záložce na pozadí."
        target="_blank" rel="noopener"
        aria-label="Záložky hranaté, nebo oblé (0.7.0) - zobrazit v plné velikosti">
-      <img class="shot-img" src="/assets/gallery/panel-tabs-light-640.b94ed1b553.webp" width="640" height="427"
+      <img class="shot-img" src="/assets/gallery/archive/0.7.0/panel-tabs-light-640.b94ed1b553.webp" width="640" height="427"
            alt="Hlavní okno se třemi hranatými záložkami adresářů nad levým panelem, každá s ikonou složky; aktivní záložka má tlačítko pro zavření a za poslední záložkou je tlačítko plus." loading="lazy" decoding="async">
     </a>
-    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/quick-search-light.17bb53b0a1.webp"
+    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/archive/0.7.0/quick-search-light.17bb53b0a1.webp"
        data-pswp-width="1200" data-pswp-height="800"
        data-pswp-title="Rychlé hledání ukáže jen shody · 0.7.0" data-pswp-caption="Napište část názvu - tady „chat“ - a panel ponechá jen odpovídající položky, jemně podbarvené, s počtem shod v řádku s cestou."
        target="_blank" rel="noopener"
        aria-label="Rychlé hledání ukáže jen shody (0.7.0) - zobrazit v plné velikosti">
-      <img class="shot-img" src="/assets/gallery/quick-search-light-640.21faa8d927.webp" width="640" height="427"
+      <img class="shot-img" src="/assets/gallery/archive/0.7.0/quick-search-light-640.21faa8d927.webp" width="640" height="427"
            alt="Hlavní okno s levým panelem zúženým rychlým hledáním: zobrazené jsou jen položky, jejichž název obsahuje „chat“, panel je jemně podbarvený a řádek s cestou ukazuje hledaný text a počet shod." loading="lazy" decoding="async">
     </a>
-    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/rename-in-place-light.605cca7a48.webp"
+    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/archive/0.7.0/rename-in-place-light.605cca7a48.webp"
        data-pswp-width="1200" data-pswp-height="800"
        data-pswp-title="Přejmenování přímo v panelu · 0.7.0" data-pswp-caption="Shift+F6 otevře editaci nad názvem pod kurzorem, označený je název bez přípony. Enter přejmenuje, Esc zruší."
        target="_blank" rel="noopener"
        aria-label="Přejmenování přímo v panelu (0.7.0) - zobrazit v plné velikosti">
-      <img class="shot-img" src="/assets/gallery/rename-in-place-light-640.c86e4fffb3.webp" width="640" height="427"
+      <img class="shot-img" src="/assets/gallery/archive/0.7.0/rename-in-place-light-640.c86e4fffb3.webp" width="640" height="427"
            alt="Hlavní okno s editačním polem otevřeným nad názvem souboru v levém panelu, označený je název bez přípony." loading="lazy" decoding="async">
     </a>
-    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/unicode-long-paths-light.b86480b07b.webp"
+    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/archive/0.7.0/unicode-long-paths-light.b86480b07b.webp"
        data-pswp-width="1200" data-pswp-height="800"
        data-pswp-title="Unicode a dlouhé cesty · 0.7.0" data-pswp-caption="Názvy s diakritikou, řecké, japonské i emoji - a cesta výrazně za starým limitem 260 znaků."
        target="_blank" rel="noopener"
        aria-label="Unicode a dlouhé cesty (0.7.0) - zobrazit v plné velikosti">
-      <img class="shot-img" src="/assets/gallery/unicode-long-paths-light-640.b891bb9fd2.webp" width="640" height="427"
+      <img class="shot-img" src="/assets/gallery/archive/0.7.0/unicode-long-paths-light-640.b891bb9fd2.webp" width="640" height="427"
            alt="Panel se soubory, jejichž názvy používají českou diakritiku, řečtinu, japonštinu a emoji, vedle adresáře zanořeného daleko za 260 znaků." loading="lazy" decoding="async">
     </a>
-    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/thumbnails-light.abca9ffedf.webp"
+    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/archive/0.7.0/thumbnails-light.abca9ffedf.webp"
        data-pswp-width="1200" data-pswp-height="800"
        data-pswp-title="Náhledy bez čekání · 0.7.0" data-pswp-caption="Složka fotek se naplní naráz a snímky pořízené na výšku se zobrazí správně otočené."
        target="_blank" rel="noopener"
        aria-label="Náhledy bez čekání (0.7.0) - zobrazit v plné velikosti">
-      <img class="shot-img" src="/assets/gallery/thumbnails-light-640.cecdf47063.webp" width="640" height="427"
+      <img class="shot-img" src="/assets/gallery/archive/0.7.0/thumbnails-light-640.cecdf47063.webp" width="640" height="427"
            alt="Panel v zobrazení náhledů se složkou krajinářských fotografií jako mřížka náhledů, dvě z nich na výšku." loading="lazy" decoding="async">
     </a>
   </div>
@@ -452,20 +583,20 @@ if(!isNaN(until.getTime())&&new Date().getTime()<until.getTime()){m.load();}
       <img class="shot-img" src="/assets/gallery/archive/0.5.0/quick-search-light-640.e46d36a52c.webp" width="640" height="427"
            alt="Hlavní okno s levým panelem zúženým rychlým hledáním: zobrazené jsou jen položky, jejichž název obsahuje „chat“, panel je jemně podbarvený a řádek s cestou ukazuje hledaný text a počet shod." loading="lazy" decoding="async">
     </a>
-    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/update-settings-light.eca7178e04.webp"
+    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/archive/0.5.0/update-settings-light.eca7178e04.webp"
        data-pswp-width="1200" data-pswp-height="800"
-       data-pswp-title="Aktualizace podle vás · 0.5.0" data-pswp-caption="Když vyjde nová verze: jen upozornění, stažení s nabídkou instalace (výchozí), nebo instalace hned po stažení."
+       data-pswp-title="Aktualizace podle vás · 0.5.0" data-pswp-caption="Když vyjde nová verze: upozornění, stažení s nabídkou instalace (výchozí), nebo instalace hned po stažení. Okno je v písmu Segoe UI a jde rozšířit."
        target="_blank" rel="noopener"
        aria-label="Aktualizace podle vás (0.5.0) - zobrazit v plné velikosti">
-      <img class="shot-img" src="/assets/gallery/update-settings-light-640.811956837e.webp" width="640" height="427"
+      <img class="shot-img" src="/assets/gallery/archive/0.5.0/update-settings-light-640.811956837e.webp" width="640" height="427"
            alt="Dialog Konfigurace otevřený na stránce Obecné s nastavením, co se stane, když vyjde nová verze." loading="lazy" decoding="async">
     </a>
-    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/tabs-configuration-light.1a068b602c.webp"
+    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/archive/0.5.0/tabs-configuration-light.1a068b602c.webp"
        data-pswp-width="1200" data-pswp-height="800"
-       data-pswp-title="Zkratky záložek po svém · 0.5.0" data-pswp-caption="Stránka Záložky v Konfiguraci: zapněte zkratky jako v prohlížeči - Ctrl+T, Ctrl+W, Ctrl+Page Down / Up - a mějte všechny zkratky záložek na očích."
+       data-pswp-title="Zkratky záložek po svém · 0.5.0" data-pswp-caption="Zapněte zkratky jako v prohlížeči - Ctrl+T, Ctrl+W, Ctrl+Page Down / Up - a mějte všechny v jednom seznamu. S rozšířením okna se rozšíří i seznam."
        target="_blank" rel="noopener"
        aria-label="Zkratky záložek po svém (0.5.0) - zobrazit v plné velikosti">
-      <img class="shot-img" src="/assets/gallery/tabs-configuration-light-640.1d8e103288.webp" width="640" height="427"
+      <img class="shot-img" src="/assets/gallery/archive/0.5.0/tabs-configuration-light-640.1d8e103288.webp" width="640" height="427"
            alt="Dialog Konfigurace otevřený na stránce Záložky: záložky v panelech zobrazené, zkratky jako v prohlížeči zapnuté a pod nimi seznam zkratek záložek, který se jim přizpůsobí." loading="lazy" decoding="async">
     </a>
     <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/archive/0.5.0/rename-in-place-light.76edc3cd0b.webp"
@@ -508,12 +639,12 @@ if(!isNaN(until.getTime())&&new Date().getTime()<until.getTime()){m.load();}
       <img class="shot-img" src="/assets/gallery/archive/0.5.0/thumbnails-light-640.948c18f847.webp" width="640" height="427"
            alt="Panel v zobrazení náhledů se složkou krajinářských fotografií jako mřížka náhledů, dvě z nich na výšku." loading="lazy" decoding="async">
     </a>
-    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/command-shell-light.d56e94b29c.webp"
+    <a class="release-shot gallery-link gallery-link--any" href="/assets/gallery/archive/0.5.0/command-shell-light.d56e94b29c.webp"
        data-pswp-width="1200" data-pswp-height="800"
-       data-pswp-title="Shell podle vaší volby · 0.5.0" data-pswp-caption="Příkazový řádek, PowerShell 7, Windows Terminal, Git Bash nebo vlastní program - na jednu klávesu."
+       data-pswp-title="Shell podle vaší volby · 0.5.0" data-pswp-caption="Příkazový řádek, PowerShell 7, Windows Terminal, Git Bash nebo vlastní program - na jednu klávesu. V širším okně mají dlouhé cesty víc místa."
        target="_blank" rel="noopener"
        aria-label="Shell podle vaší volby (0.5.0) - zobrazit v plné velikosti">
-      <img class="shot-img" src="/assets/gallery/command-shell-light-640.c1b4eb043e.webp" width="640" height="427"
+      <img class="shot-img" src="/assets/gallery/archive/0.5.0/command-shell-light-640.c1b4eb043e.webp" width="640" height="427"
            alt="Dialog Konfigurace otevřený na stránce Command Shell se seznamem shellů, které lze otevřít klávesou Command Shell." loading="lazy" decoding="async">
     </a>
   </div>
@@ -1286,7 +1417,7 @@ if(!isNaN(until.getTime())&&new Date().getTime()<until.getTime()){m.load();}
       data-fullscreen-title="Celá obrazovka"
       data-error-msg="Obrázek se nepodařilo načíst."></span>
 
-    <p class="release-get"><a href="/cs/#download" class="btn btn--primary">Stáhnout verzi 0.7.0</a></p>
+    <p class="release-get"><a href="/cs/#download" class="btn btn--primary">Stáhnout verzi 0.8.0</a></p>
   </div>
 </section>
 </main>
