@@ -240,8 +240,8 @@
       "cs": "Ikony Fluent 2, nebo ty klasické"
     },
     "caption": {
-      "en": "Fluent 2 icons with dark variants are the default. Choose Classic here and the original Salamander icons are back at once, no restart.",
-      "cs": "Výchozí jsou ikony Fluent 2 s tmavými variantami. Zvolte zde Classic a původní ikony Salamanderu jsou zpět hned, bez restartu."
+      "en": "Fluent 2 icons with dark variants are the default; choose Classic and the original Salamander icons are back at once. The window itself is in Segoe UI.",
+      "cs": "Výchozí jsou ikony Fluent 2 s tmavými variantami; zvolte Classic a původní ikony Salamanderu jsou hned zpět. Samotné okno je v písmu Segoe UI."
     },
     "alt": {
       "en": "The Configuration dialog open on its Appearance page, with the Icon style setting and a preview of the Fluent 2 and Classic icon sets.",
@@ -667,7 +667,7 @@
         },
         {
           "waitWindow": {
-            "titleContains": "renderer.cpp",
+            "titleContains": "- Code Viewer",
             "timeoutMs": 45000
           }
         },
@@ -733,7 +733,7 @@
         },
         {
           "waitWindow": {
-            "titleContains": "README",
+            "titleContains": "- Markdown Viewer",
             "timeoutMs": 45000
           }
         },

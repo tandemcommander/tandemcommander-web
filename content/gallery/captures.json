@@ -1,21 +1,21 @@
 {
   "code-viewer/light": {
-    "appVersion": "0.5.0",
-    "appBuild": 198,
-    "capturedAt": "2026-12-10",
+    "appVersion": "0.8.0",
+    "appBuild": 202,
+    "capturedAt": "2026-12-29",
     "environment": "sandbox",
     "dpi": 96,
     "width": 1100,
     "height": 760,
     "files": {
-      "full": "assets/gallery/code-viewer-light.7b5503fa6e.webp",
-      "card": "assets/gallery/code-viewer-light-640.fc9d615eba.webp",
+      "full": "assets/gallery/code-viewer-light.eb11ff0926.webp",
+      "card": "assets/gallery/code-viewer-light-640.ad85e77972.webp",
       "cardWidth": 640,
       "cardHeight": 442
     },
     "bytes": {
-      "full": 17718,
-      "card": 16372
+      "full": 17702,
+      "card": 16350
     }
   },
   "command-shell/light": {
@@ -57,9 +57,9 @@
     }
   },
   "git-client/light": {
-    "appVersion": "0.5.0",
-    "appBuild": 198,
-    "capturedAt": "2026-12-10",
+    "appVersion": "0.8.0",
+    "appBuild": 202,
+    "capturedAt": "2026-12-29",
     "environment": "sandbox",
     "dpi": 96,
     "width": 1200,
@@ -76,22 +76,22 @@
     }
   },
   "icon-style/light": {
-    "appVersion": "0.5.0",
-    "appBuild": 198,
-    "capturedAt": "2026-12-10",
+    "appVersion": "0.8.0",
+    "appBuild": 202,
+    "capturedAt": "2026-12-29",
     "environment": "sandbox",
     "dpi": 96,
     "width": 1200,
     "height": 800,
     "files": {
-      "full": "assets/gallery/icon-style-light.94e8fc1a7a.webp",
-      "card": "assets/gallery/icon-style-light-640.3115986bf4.webp",
+      "full": "assets/gallery/icon-style-light.3ba6ad5abd.webp",
+      "card": "assets/gallery/icon-style-light-640.991f48cdbd.webp",
       "cardWidth": 640,
       "cardHeight": 427
     },
     "bytes": {
-      "full": 30104,
-      "card": 23658
+      "full": 29840,
+      "card": 23100
     }
   },
   "main-window/light": {
@@ -114,22 +114,22 @@
     }
   },
   "markdown-viewer/light": {
-    "appVersion": "0.5.0",
-    "appBuild": 198,
-    "capturedAt": "2026-12-10",
+    "appVersion": "0.8.0",
+    "appBuild": 202,
+    "capturedAt": "2026-12-29",
     "environment": "sandbox",
     "dpi": 96,
     "width": 1100,
     "height": 760,
     "files": {
-      "full": "assets/gallery/markdown-viewer-light.98e7b472a0.webp",
-      "card": "assets/gallery/markdown-viewer-light-640.1b7fc2abb5.webp",
+      "full": "assets/gallery/markdown-viewer-light.423df73a83.webp",
+      "card": "assets/gallery/markdown-viewer-light-640.50e745030b.webp",
       "cardWidth": 640,
       "cardHeight": 442
     },
     "bytes": {
-      "full": 13776,
-      "card": 12606
+      "full": 13838,
+      "card": 12570
     }
   },
   "panel-tabs/light": {

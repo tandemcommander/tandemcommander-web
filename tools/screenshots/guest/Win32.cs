@@ -245,16 +245,19 @@ namespace TcShots
         }
 
         // A dialog rendered onto the window it belongs to, at the position it
-        // really occupies. Both parts are captured with PrintWindow, so the
-        // result does not depend on what covers the screen — and a small dialog
-        // still yields a full-size picture, which a card-sized thumbnail of the
-        // dialog alone would not.
+        // really occupies - so a small dialog still yields a full-size picture,
+        // which a card-sized thumbnail of the dialog alone would not. The dialog
+        // is copied from the screen (it is in front): PrintWindow left out parts
+        // of the 0.8.0 Configuration window - heading, fields, OK and Cancel -
+        // that were on the screen. Its edge is trimmed as in CaptureBitmap.
         public static void CaptureWithDialog(IntPtr main, IntPtr dialog, string path)
         {
             RECT mainFrame = GetFrameBounds(main);
             RECT dialogFrame = GetFrameBounds(dialog);
+            Activate(dialog);
             using (Bitmap background = CaptureBitmap(main))
-            using (Bitmap front = CaptureBitmap(dialog))
+            using (Bitmap screen = CaptureScreenBitmap(dialog))
+            using (Bitmap front = screen.Clone(new Rectangle(EdgeTrim, 0, screen.Width - 2 * EdgeTrim, screen.Height - EdgeTrim), screen.PixelFormat))
             using (Graphics g = Graphics.FromImage(background))
             {
                 int x = dialogFrame.Left - mainFrame.Left;

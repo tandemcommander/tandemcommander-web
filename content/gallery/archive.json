@@ -1374,6 +1374,37 @@
     }
   },
   "0.5.0": {
+    "code-viewer/light": {
+      "appVersion": "0.5.0",
+      "appBuild": 198,
+      "capturedAt": "2026-12-10",
+      "environment": "sandbox",
+      "dpi": 96,
+      "width": 1100,
+      "height": 760,
+      "files": {
+        "full": "assets/gallery/archive/0.5.0/code-viewer-light.7b5503fa6e.webp",
+        "card": "assets/gallery/archive/0.5.0/code-viewer-light-640.fc9d615eba.webp",
+        "cardWidth": 640,
+        "cardHeight": 442
+      },
+      "bytes": {
+        "full": 17718,
+        "card": 16372
+      },
+      "title": {
+        "en": "Code Viewer",
+        "cs": "Prohlížeč kódu"
+      },
+      "caption": {
+        "en": "F3 on a source file: syntax highlighting for over 200 formats in twelve colour schemes.",
+        "cs": "F3 na zdrojovém souboru: zvýraznění syntaxe pro více než 200 formátů ve dvanácti barevných schématech."
+      },
+      "alt": {
+        "en": "The Code Viewer window showing a C++ file with line numbers and coloured keywords, strings and comments.",
+        "cs": "Okno prohlížeče kódu se souborem C++, čísly řádků a barevně odlišenými klíčovými slovy, řetězci a komentáři."
+      }
+    },
     "command-shell/light": {
       "appVersion": "0.5.0",
       "appBuild": 198,
@@ -1436,6 +1467,68 @@
         "cs": "Hlavní okno Tandem Commanderu v tmavém motivu se stejnými dvěma panely, světlý text na tmavém pozadí."
       }
     },
+    "git-client/light": {
+      "appVersion": "0.5.0",
+      "appBuild": 198,
+      "capturedAt": "2026-12-10",
+      "environment": "sandbox",
+      "dpi": 96,
+      "width": 1200,
+      "height": 800,
+      "files": {
+        "full": "assets/gallery/archive/0.5.0/git-client-light.5d96d3fce9.webp",
+        "card": "assets/gallery/archive/0.5.0/git-client-light-640.1a3558cf0d.webp",
+        "cardWidth": 640,
+        "cardHeight": 427
+      },
+      "bytes": {
+        "full": 29258,
+        "card": 21066
+      },
+      "title": {
+        "en": "Git Client",
+        "cs": "Git Client"
+      },
+      "caption": {
+        "en": "Ctrl+Shift+G opens the Git repository of the current folder: branches in the sidebar, the commit history with its graph and the selected commit in detail.",
+        "cs": "Ctrl+Shift+G otevře repozitář Git aktuální složky: větve v postranním panelu, historii commitů s grafem a podrobnosti vybraného commitu."
+      },
+      "alt": {
+        "en": "The Git Client window with a demo repository open: a sidebar with File Status, History and the branches, the commit history with a branch graph, and the details of the selected commit below it.",
+        "cs": "Okno Git Clientu s otevřeným ukázkovým repozitářem: postranní panel se stavem souborů, historií a větvemi, historie commitů s grafem větví a pod ní podrobnosti vybraného commitu."
+      }
+    },
+    "icon-style/light": {
+      "appVersion": "0.5.0",
+      "appBuild": 198,
+      "capturedAt": "2026-12-10",
+      "environment": "sandbox",
+      "dpi": 96,
+      "width": 1200,
+      "height": 800,
+      "files": {
+        "full": "assets/gallery/archive/0.5.0/icon-style-light.94e8fc1a7a.webp",
+        "card": "assets/gallery/archive/0.5.0/icon-style-light-640.3115986bf4.webp",
+        "cardWidth": 640,
+        "cardHeight": 427
+      },
+      "bytes": {
+        "full": 30104,
+        "card": 23658
+      },
+      "title": {
+        "en": "Fluent 2 icons, or the classic ones",
+        "cs": "Ikony Fluent 2, nebo ty klasické"
+      },
+      "caption": {
+        "en": "Fluent 2 icons with dark variants are the default. Choose Classic here and the original Salamander icons are back at once, no restart.",
+        "cs": "Výchozí jsou ikony Fluent 2 s tmavými variantami. Zvolte zde Classic a původní ikony Salamanderu jsou zpět hned, bez restartu."
+      },
+      "alt": {
+        "en": "The Configuration dialog open on its Appearance page, with the Icon style setting and a preview of the Fluent 2 and Classic icon sets.",
+        "cs": "Dialog Konfigurace otevřený na stránce Vzhled s nastavením stylu ikon a náhledem sad ikon Fluent 2 a Classic."
+      }
+    },
     "main-window/light": {
       "appVersion": "0.5.0",
       "appBuild": 198,
@@ -1465,6 +1558,37 @@
       "alt": {
         "en": "The Tandem Commander main window in its light theme: two file panels side by side, each with a strip of directory tabs above it, function keys along the bottom.",
         "cs": "Hlavní okno Tandem Commanderu ve světlém motivu: dva panely souborů vedle sebe, nad každým lišta se záložkami adresářů, dole funkční klávesy."
+      }
+    },
+    "markdown-viewer/light": {
+      "appVersion": "0.5.0",
+      "appBuild": 198,
+      "capturedAt": "2026-12-10",
+      "environment": "sandbox",
+      "dpi": 96,
+      "width": 1100,
+      "height": 760,
+      "files": {
+        "full": "assets/gallery/archive/0.5.0/markdown-viewer-light.98e7b472a0.webp",
+        "card": "assets/gallery/archive/0.5.0/markdown-viewer-light-640.1b7fc2abb5.webp",
+        "cardWidth": 640,
+        "cardHeight": 442
+      },
+      "bytes": {
+        "full": 13776,
+        "card": 12606
+      },
+      "title": {
+        "en": "Markdown on F3",
+        "cs": "Markdown na F3"
+      },
+      "caption": {
+        "en": "Headings, lists, tables and code blocks instead of raw markup - rendered, scrollable, read-only.",
+        "cs": "Nadpisy, seznamy, tabulky a bloky kódu místo surového značkování - vykreslené, rolovatelné, jen pro čtení."
+      },
+      "alt": {
+        "en": "The Markdown viewer window showing a rendered README: headings, a table of file paths and a fenced code block.",
+        "cs": "Okno prohlížeče Markdownu s vykresleným souborem README: nadpisy, tabulka cest k souborům a blok kódu."
       }
     },
     "panel-tabs/light": {

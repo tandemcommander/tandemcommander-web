@@ -88,17 +88,34 @@ try {
     }
 
     # ---- WebView2 (Markdown and Code Viewer need it) --------------------
+    # The Sandbox can carry a registration whose files are gone (the host's
+    # runtime was updated since the Sandbox image was made). The viewers then
+    # give up and F3 opens the internal viewer - so a version counts only with
+    # its files, and a dead registration is removed before the installation.
+    $wv2Keys = 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}',
+               'HKLM:\SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}',
+               'HKCU:\SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}'
     function Get-WebView2Version {
-        foreach ($key in 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}',
-                         'HKLM:\SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}',
-                         'HKCU:\SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}') {
-            if (Test-Path $key) { $pv = (Get-ItemProperty $key).pv; if ($pv -and $pv -ne '0.0.0.0') { return $pv } }
+        foreach ($key in $wv2Keys) {
+            if (-not (Test-Path $key)) { continue }
+            $reg = Get-ItemProperty $key
+            if (-not $reg.pv -or $reg.pv -eq '0.0.0.0') { continue }
+            $folder = if ($reg.location) { $reg.location } else { 'C:\Program Files (x86)\Microsoft\EdgeWebView\Application' }
+            if (Test-Path (Join-Path $folder "$($reg.pv)\msedgewebview2.exe")) { return $reg.pv }
+            $script:wv2Dead = "$($reg.pv)"
         }
         return $null
     }
     $wv2 = Get-WebView2Version
     if (-not $wv2 -and $job.webview2Installer) {
-        Write-Progress-Line 'webview2-install'
+        Write-Progress-Line 'webview2-install' @{ deadRegistration = $script:wv2Dead }
+        if ($script:wv2Dead) {
+            # After the UAC restart this driver is not elevated; reg.exe is (silently).
+            foreach ($key in ($wv2Keys | Where-Object { Test-Path $_ })) {
+                Start-Process -FilePath 'reg.exe' -ArgumentList ('delete "' + ($key -replace ':', '') + '" /f') -Verb RunAs -WindowStyle Hidden -Wait
+            }
+            Write-Progress-Line 'webview2-registration' @{ removed = -not ($wv2Keys | Where-Object { Test-Path $_ }) }
+        }
         $p = Start-Process -FilePath (Join-Path 'C:\installer' $job.webview2Installer) -ArgumentList '/silent', '/install' -Wait -PassThru
         $wv2 = Get-WebView2Version
         if (-not $wv2) { $wv2 = "install exit code $($p.ExitCode), version not registered" }
@@ -413,6 +430,9 @@ try {
         }
     }
 
+    # Two equal captures in a row - but not of a blank window: a viewer waits
+    # for its page a while (WebView2's first start), and that is still, too.
+    # Measured: blank viewers 0.93-0.96, the fullest-white real picture 0.89.
     function Wait-Settled($hwnd, [int]$timeoutMs) {
         Assert-Window $hwnd
         $deadline = (Get-Date).AddMilliseconds($timeoutMs)
@@ -422,6 +442,7 @@ try {
             try {
                 $cur = [TcShots.Win32]::CaptureBitmap($hwnd)
                 $diff = [TcShots.Win32]::Difference($prev, $cur)
+                if ($diff -eq 0 -and [TcShots.Win32]::DominantColourShare($cur) -gt 0.915) { $diff = 1 }
                 $prev.Dispose(); $prev = $cur
             } catch {
                 # the window is still being laid out; measure again
