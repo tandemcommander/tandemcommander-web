@@ -79,7 +79,7 @@
       if (e.key === 'Escape') { closeMenu(); }
     });
 
-    var mq = window.matchMedia('(min-width: 860px)');
+    var mq = window.matchMedia('(min-width: 1000px)');
     var onChange = function (e) { if (e.matches) { closeMenu(); } };
     if (mq.addEventListener) { mq.addEventListener('change', onChange); } else { mq.addListener(onChange); }
   }

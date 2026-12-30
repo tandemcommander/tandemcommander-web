@@ -12,6 +12,7 @@
     "whatsNew": "Novinky",
     "project": "Projekt",
     "download": "Stažení",
+    "community": "Komunita",
     "mainLabel": "Hlavní",
     "mobileMenuLabel": "Hlavní nabídka",
     "menuLabel": "Nabídka",
@@ -27,6 +28,8 @@
     "lead": "Dva panely, funkční klávesové zkratky a pluginy - pracovní styl, na který jsou zvyklí tisíce uživatelů. Znovuzrozené z otevřeného kódu Open Salamander, dnes plně podporuje Unicode, zvládá dlouhé cesty, drží adresáře v záložkách panelů, připojí se přes SFTP, na F3 zobrazí zdrojový kód i Markdown, ukazuje stav cloudové synchronizace - a přináší i experimentální tmavý motiv. Nainstalujete ho, nebo ho jako portable verzi nosíte na USB disku. Projekt je živý a průběžně vylepšován.",
     "ctaDownload": "Stáhnout pro Windows",
     "ctaSource": "Prohlédnout zdrojový kód",
+    "ctaCommunity": "Komunita - diskusní fórum",
+    "ctaReportBug": "Nahlásit chybu",
     "note": "Instalátor nebo portable ZIP · Windows 11 · x64 · zdarma pod GPLv2",
     "portableNew": "Novinka: portable verze - bez instalace"
   },
@@ -120,6 +123,13 @@
     "wingetCopy": "Kopírovat",
     "wingetCopied": "Zkopírováno"
   },
+  "community": {
+    "title": "Komunita Tandem Commanderu.",
+    "text": "Tandem Commander má diskusní fórum pro dotazy, tipy a nápady, s českou a slovenskou sekcí i sekcí v angličtině. Číst ho může každý.",
+    "bugQuestion": "Našli jste chybu?",
+    "bugLink": "Nahlaste ji prosím na GitHubu",
+    "button": "Otevřít fórum"
+  },
   "footer": {
     "tagline": "Rychlý dvoupanelový správce souborů pro Windows, ovládaný především klávesnicí.",
     "headingProgram": "Program",
@@ -129,6 +139,7 @@
     "linkIssues": "Issues",
     "linkLicense": "Licence GPLv2",
     "linkLinkedin": "LinkedIn",
+    "linkForum": "Diskusní fórum",
     "note": "Svobodný software, vyvíjený otevřeně. Issues i pull requesty jsou vítány.",
     "linkReleases": "Historie vydání",
     "privacy": "Ochrana soukromí",

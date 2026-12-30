@@ -90,8 +90,8 @@ if(!isNaN(until.getTime())&&new Date().getTime()<until.getTime()){m.load();}
 <link rel="preload" href="/fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 
 <link rel="stylesheet" href="/js/vendor/photoswipe/photoswipe.css">
-<link rel="stylesheet" href="/css/main.css?v=62980facbd">
-<script defer src="/js/main.js?v=5bce32de68" data-gallery-module="/js/gallery.js?v=ac511016ba"></script>
+<link rel="stylesheet" href="/css/main.css?v=aaf0d04d63">
+<script defer src="/js/main.js?v=b2de32001c" data-gallery-module="/js/gallery.js?v=ac511016ba"></script>
 <script defer src="/js/consent.js?v=6f2f8048bd"></script>
 </head>
 <body>
@@ -106,6 +106,7 @@ if(!isNaN(until.getTime())&&new Date().getTime()<until.getTime()){m.load();}
       <a href="#gallery" class="nav-link">Gallery</a>
       <a href="#project" class="nav-link">Project</a>
       <a href="#download" class="nav-link">Download</a>
+      <a href="#community" class="nav-link">Community</a>
       <div class="theme-toggle" role="group" aria-label="Theme">
         <button type="button" class="theme-btn theme-btn--light" data-set-theme="light">Light</button>
         <button type="button" class="theme-btn theme-btn--dark" data-set-theme="dark">Dark</button>
@@ -126,6 +127,7 @@ if(!isNaN(until.getTime())&&new Date().getTime()<until.getTime()){m.load();}
     <a href="#gallery" class="mobile-link">Gallery</a>
     <a href="#project" class="mobile-link">Project</a>
     <a href="#download" class="mobile-link">Download</a>
+    <a href="#community" class="mobile-link">Community</a>
     <div class="theme-toggle theme-toggle--mobile" role="group" aria-label="Theme">
       <button type="button" class="theme-btn theme-btn--light" data-set-theme="light">Light</button>
       <button type="button" class="theme-btn theme-btn--dark" data-set-theme="dark">Dark</button>
@@ -143,10 +145,11 @@ if(!isNaN(until.getTime())&&new Date().getTime()<until.getTime()){m.load();}
     <div class="hero-copy">
       <img src="/assets/tandem-commander-icon.svg" alt="" aria-hidden="true" class="hero-icon" width="64" height="64">
       <h1 class="hero-title">Tandem <span class="accent">Commander</span><span class="hero-sub">the modern two-pane file manager</span></h1>
-      <p class="hero-lead">Two panels, function keys along the bottom, a plugin for everything - the working style power users build their habits on, running natively on Windows 11. Born from the open source Open Salamander codebase and written in C++, it now speaks full Unicode, handles long paths, keeps directories open in panel tabs, connects over SFTP, shows source code and Markdown on F3, mirrors your cloud sync status - and ships in a dark theme as well as the light one. Install it, or carry it on a USB stick as a portable edition.</p>
-      <div class="hero-cta">
+      <p class="hero-lead">Two panels, function keys along the bottom, a plugin for everything - the working style power users build their habits on, running natively on Windows 11. Born from the open source Open Salamander codebase and written in C++, it now speaks full Unicode, handles long paths, keeps directories open in panel tabs, connects over SFTP, shows source code and Markdown on F3, mirrors your cloud sync status - and ships in a dark theme as well as the light one. Install it, or carry it on a USB stick as a portable edition.</p><div class="hero-cta">
         <a href="#download" class="btn btn--primary">Download for Windows<span class="btn-badge">v0.8.0</span></a>
         <a href="https://github.com/tandemcommander/tandemcommander" class="btn btn--secondary">Browse the source</a>
+        <a href="https://tandemcommander.discourse.group/" class="btn btn--secondary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l1.8-3.2A8 8 0 1 1 21 12z"></path><path d="M9 10.5h8"></path><path d="M9 14h5"></path></svg>Community - discussion forum</a>
+        <a href="https://github.com/tandemcommander/tandemcommander/issues" class="btn btn--secondary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9a4 4 0 0 1 8 0"></path><rect x="7" y="9" width="10" height="11" rx="5"></rect><path d="M12 13v7"></path><path d="M3.5 14H7"></path><path d="M17 14h3.5"></path><path d="M4.5 7 7.5 10"></path><path d="m19.5 7-3 3"></path><path d="m4.5 21 3-3"></path><path d="m19.5 21-3-3"></path></svg>Report a bug</a>
       </div>
       <p class="hero-note">Installer or portable ZIP · Windows 11 · x64 · free under GPLv2</p>
     </div>
@@ -1066,6 +1069,16 @@ if(!isNaN(until.getTime())&&new Date().getTime()<until.getTime()){m.load();}
   </div>
 </section>
 
+<section id="community" class="section section--community">
+  <div class="community-inner">
+    <div class="community-copy">
+      <h2 class="section-title section-title--md">The Tandem Commander community.</h2>
+      <p class="community-text">Tandem Commander has a community forum for questions, tips and ideas, with a section in English and one in Czech and Slovak. Anyone can read it. Found a bug? <a href="https://github.com/tandemcommander/tandemcommander/issues">Please report it on GitHub</a>.</p>
+    </div>
+    <a href="https://tandemcommander.discourse.group/" class="btn btn--secondary community-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l1.8-3.2A8 8 0 1 1 21 12z"></path><path d="M9 10.5h8"></path><path d="M9 14h5"></path></svg>Open the forum</a>
+  </div>
+</section>
+
 <span class="visually-hidden" data-gallery-strings
       data-close-title="Close enlarged view"
       data-prev-title="Previous picture"
@@ -1104,6 +1117,7 @@ if(!isNaN(until.getTime())&&new Date().getTime()<until.getTime()){m.load();}
         <span class="footer-plain">Pavel Stupka</span>
         <a href="mailto:pavel.stupka@gmail.com" class="footer-link">pavel.stupka@gmail.com</a>
         <a href="https://www.linkedin.com/in/pavelstupka/" class="footer-link">LinkedIn</a>
+        <a href="https://tandemcommander.discourse.group/" class="footer-link">Community forum</a>
       </div>
     </div>
     <div class="footer-bottom">

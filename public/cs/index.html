@@ -72,8 +72,8 @@ if(!isNaN(until.getTime())&&new Date().getTime()<until.getTime()){m.load();}
 <link rel="preload" href="/fonts/archivo-latin-ext-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 
 <link rel="stylesheet" href="/js/vendor/photoswipe/photoswipe.css">
-<link rel="stylesheet" href="/css/main.css?v=62980facbd">
-<script defer src="/js/main.js?v=5bce32de68" data-gallery-module="/js/gallery.js?v=ac511016ba"></script>
+<link rel="stylesheet" href="/css/main.css?v=aaf0d04d63">
+<script defer src="/js/main.js?v=b2de32001c" data-gallery-module="/js/gallery.js?v=ac511016ba"></script>
 <script defer src="/js/consent.js?v=6f2f8048bd"></script>
 </head>
 <body>
@@ -88,6 +88,7 @@ if(!isNaN(until.getTime())&&new Date().getTime()<until.getTime()){m.load();}
       <a href="#gallery" class="nav-link">Galerie</a>
       <a href="#project" class="nav-link">Projekt</a>
       <a href="#download" class="nav-link">Stažení</a>
+      <a href="#community" class="nav-link">Komunita</a>
       <div class="theme-toggle" role="group" aria-label="Motiv">
         <button type="button" class="theme-btn theme-btn--light" data-set-theme="light">Světlý</button>
         <button type="button" class="theme-btn theme-btn--dark" data-set-theme="dark">Tmavý</button>
@@ -108,6 +109,7 @@ if(!isNaN(until.getTime())&&new Date().getTime()<until.getTime()){m.load();}
     <a href="#gallery" class="mobile-link">Galerie</a>
     <a href="#project" class="mobile-link">Projekt</a>
     <a href="#download" class="mobile-link">Stažení</a>
+    <a href="#community" class="mobile-link">Komunita</a>
     <div class="theme-toggle theme-toggle--mobile" role="group" aria-label="Motiv">
       <button type="button" class="theme-btn theme-btn--light" data-set-theme="light">Světlý</button>
       <button type="button" class="theme-btn theme-btn--dark" data-set-theme="dark">Tmavý</button>
@@ -125,10 +127,11 @@ if(!isNaN(until.getTime())&&new Date().getTime()<until.getTime()){m.load();}
     <div class="hero-copy">
       <img src="/assets/tandem-commander-icon.svg" alt="" aria-hidden="true" class="hero-icon" width="64" height="64">
       <h1 class="hero-title">Tandem <span class="accent">Commander</span><span class="hero-sub">moderní dvoupanelový správce souborů</span></h1>
-      <p class="hero-lead">Dva panely, funkční klávesové zkratky a pluginy - pracovní styl, na který jsou zvyklí tisíce uživatelů. Znovuzrozené z otevřeného kódu Open Salamander, dnes plně podporuje Unicode, zvládá dlouhé cesty, drží adresáře v záložkách panelů, připojí se přes SFTP, na F3 zobrazí zdrojový kód i Markdown, ukazuje stav cloudové synchronizace - a přináší i experimentální tmavý motiv. Nainstalujete ho, nebo ho jako portable verzi nosíte na USB disku. Projekt je živý a průběžně vylepšován.</p>
-      <div class="hero-cta">
+      <p class="hero-lead">Dva panely, funkční klávesové zkratky a pluginy - pracovní styl, na který jsou zvyklí tisíce uživatelů. Znovuzrozené z otevřeného kódu Open Salamander, dnes plně podporuje Unicode, zvládá dlouhé cesty, drží adresáře v záložkách panelů, připojí se přes SFTP, na F3 zobrazí zdrojový kód i Markdown, ukazuje stav cloudové synchronizace - a přináší i experimentální tmavý motiv. Nainstalujete ho, nebo ho jako portable verzi nosíte na USB disku. Projekt je živý a průběžně vylepšován.</p><div class="hero-cta">
         <a href="#download" class="btn btn--primary">Stáhnout pro Windows<span class="btn-badge">v0.8.0</span></a>
         <a href="https://github.com/tandemcommander/tandemcommander" class="btn btn--secondary">Prohlédnout zdrojový kód</a>
+        <a href="https://tandemcommander.discourse.group/" class="btn btn--secondary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l1.8-3.2A8 8 0 1 1 21 12z"></path><path d="M9 10.5h8"></path><path d="M9 14h5"></path></svg>Komunita - diskusní fórum</a>
+        <a href="https://github.com/tandemcommander/tandemcommander/issues" class="btn btn--secondary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9a4 4 0 0 1 8 0"></path><rect x="7" y="9" width="10" height="11" rx="5"></rect><path d="M12 13v7"></path><path d="M3.5 14H7"></path><path d="M17 14h3.5"></path><path d="M4.5 7 7.5 10"></path><path d="m19.5 7-3 3"></path><path d="m4.5 21 3-3"></path><path d="m19.5 21-3-3"></path></svg>Nahlásit chybu</a>
       </div>
       <p class="hero-note">Instalátor nebo portable ZIP · Windows 11 · x64 · zdarma pod GPLv2</p>
     </div>
@@ -1048,6 +1051,16 @@ if(!isNaN(until.getTime())&&new Date().getTime()<until.getTime()){m.load();}
   </div>
 </section>
 
+<section id="community" class="section section--community">
+  <div class="community-inner">
+    <div class="community-copy">
+      <h2 class="section-title section-title--md">Komunita Tandem Commanderu.</h2>
+      <p class="community-text">Tandem Commander má diskusní fórum pro dotazy, tipy a nápady, s českou a slovenskou sekcí i sekcí v angličtině. Číst ho může každý. Našli jste chybu? <a href="https://github.com/tandemcommander/tandemcommander/issues">Nahlaste ji prosím na GitHubu</a>.</p>
+    </div>
+    <a href="https://tandemcommander.discourse.group/" class="btn btn--secondary community-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l1.8-3.2A8 8 0 1 1 21 12z"></path><path d="M9 10.5h8"></path><path d="M9 14h5"></path></svg>Otevřít fórum</a>
+  </div>
+</section>
+
 <span class="visually-hidden" data-gallery-strings
       data-close-title="Zavřít zvětšený náhled"
       data-prev-title="Předchozí obrázek"
@@ -1086,6 +1099,7 @@ if(!isNaN(until.getTime())&&new Date().getTime()<until.getTime()){m.load();}
         <span class="footer-plain">Pavel Stupka</span>
         <a href="mailto:pavel.stupka@gmail.com" class="footer-link">pavel.stupka@gmail.com</a>
         <a href="https://www.linkedin.com/in/pavelstupka/" class="footer-link">LinkedIn</a>
+        <a href="https://tandemcommander.discourse.group/" class="footer-link">Diskusní fórum</a>
       </div>
     </div>
     <div class="footer-bottom">

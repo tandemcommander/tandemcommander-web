@@ -12,6 +12,7 @@
     "whatsNew": "What's new",
     "project": "Project",
     "download": "Download",
+    "community": "Community",
     "mainLabel": "Main",
     "mobileMenuLabel": "Main menu",
     "menuLabel": "Menu",
@@ -27,6 +28,8 @@
     "lead": "Two panels, function keys along the bottom, a plugin for everything - the working style power users build their habits on, running natively on Windows 11. Born from the open source Open Salamander codebase and written in C++, it now speaks full Unicode, handles long paths, keeps directories open in panel tabs, connects over SFTP, shows source code and Markdown on F3, mirrors your cloud sync status - and ships in a dark theme as well as the light one. Install it, or carry it on a USB stick as a portable edition.",
     "ctaDownload": "Download for Windows",
     "ctaSource": "Browse the source",
+    "ctaCommunity": "Community - discussion forum",
+    "ctaReportBug": "Report a bug",
     "note": "Installer or portable ZIP · Windows 11 · x64 · free under GPLv2",
     "portableNew": "New: portable edition - no installation needed"
   },
@@ -120,6 +123,13 @@
     "wingetCopy": "Copy",
     "wingetCopied": "Copied"
   },
+  "community": {
+    "title": "The Tandem Commander community.",
+    "text": "Tandem Commander has a community forum for questions, tips and ideas, with a section in English and one in Czech and Slovak. Anyone can read it.",
+    "bugQuestion": "Found a bug?",
+    "bugLink": "Please report it on GitHub",
+    "button": "Open the forum"
+  },
   "footer": {
     "tagline": "A fast, keyboard-friendly two-pane file manager for Windows.",
     "headingProgram": "Program",
@@ -129,6 +139,7 @@
     "linkIssues": "Issues",
     "linkLicense": "GPLv2 licence",
     "linkLinkedin": "LinkedIn",
+    "linkForum": "Community forum",
     "note": "Free software, built in the open. Issues and pull requests are welcome.",
     "linkReleases": "Release history",
     "privacy": "Privacy",

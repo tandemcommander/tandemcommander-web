@@ -18,12 +18,14 @@ src/                           # SOURCES - this is what you edit
   _includes/
     layout.njk                 # <head> (meta/SEO/OG/hreflang), fonts, theme + language bootstrap,
                                #   measurement bootstrap + consent box when analytics is on
-    sections/                  # one file per page section (header, hero, …); no hardcoded text
+    sections/                  # one file per page section (header, hero, …); no hardcoded text;
+                               #   community.njk = the forum block after the downloads (spec 016)
     components/consent.njk     # cookie bar, Accept / Reject (specs 013, 014)
     scripts/analytics-head.js  # inline <head> script: loads the Google tag only after consent (spec 014)
   pages/privacy.njk            # privacy policy (/privacy/, /cs/privacy/)
   _data/
     site.json                  # single source of shared values: version, URLs, contact,
+                               #   community forum address (community.forumUrl),
                                #   installer size in bytes (written by `release:apply`)
     releases.js                # release records for the templates (loads + validates content/releases)
     pages.json                 # page paths per language - drives the generated sitemap

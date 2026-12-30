@@ -14,6 +14,9 @@
     "issuesUrl": "https://github.com/tandemcommander/tandemcommander/issues",
     "releasesUrl": "https://github.com/tandemcommander/tandemcommander/releases"
   },
+  "community": {
+    "forumUrl": "https://tandemcommander.discourse.group/"
+  },
   "winget": {
     "id": "PavelStupka.TandemCommander",
     "command": "winget install --id PavelStupka.TandemCommander -e",
